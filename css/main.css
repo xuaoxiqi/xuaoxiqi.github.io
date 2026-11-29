@@ -662,6 +662,10 @@ nav#navBarBottom {
 	isolation: isolate;
 }
 
+.page-hero--research {
+	height: auto;
+}
+
 .page-hero::before,
 .page-hero::after {
 	content: "";
