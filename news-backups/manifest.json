@@ -1,7 +1,20 @@
 {
     "version":  1,
-    "updatedAt":  "2026-11-19T02:11:06Z",
+    "updatedAt":  "2026-11-29T09:45:48Z",
     "archives":  [
+                     {
+                         "slug":  "pST24eiZoMHVtJseewHcTg",
+                         "title":  "“热湍流中自驱动体的主动推进“——徐翱副教授受邀作工程科学学院本学期科学前沿讲座第三讲",
+                         "source":  "国科大工程科学学院",
+                         "publishedAt":  "2026-11-21",
+                         "originalUrl":  "https://mp.weixin.qq.com/s/pST24eiZoMHVtJseewHcTg",
+                         "archivedAt":  "2026-11-29",
+                         "package":  "./news-backups/pST24eiZoMHVtJseewHcTg.zip",
+                         "cover":  "./images/news/pST24eiZoMHVtJseewHcTg/cover.jpg",
+                         "bytes":  10715865,
+                         "files":  17,
+                         "sha256":  "29e5cfec69c44075f9c01c02449fe86b1aee3b241fb69b92073f4efdab4a16c4"
+                     },
                      {
                          "slug":  "4-0zDsFSWik1ILKrxK-x1w",
                          "title":  "讲座|工程科学学院科学前沿讲座“热湍流中自驱动体的主动推进”",

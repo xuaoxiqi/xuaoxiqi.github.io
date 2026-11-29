@@ -1,6 +1,23 @@
 [
   {
     "category": "Academic Event",
+    "title": "学术报告｜国科大科学前沿讲座：热湍流中自驱动体的主动推进",
+    "title_en": "Academic Talks | UCAS Science Frontiers Lecture: Active Propulsion of Self-Propelled Bodies in Thermal Turbulence",
+    "summary": "At UCAS’s Science Frontiers Lecture, Ao Xu presented reinforcement-learning strategies for energy-efficient navigation in thermal turbulence and thermal soaring by fixed-wing UAVs.",
+    "reports": [
+      {
+        "date": "November 21, 2026",
+        "datetime": "2026-11-21",
+        "title": "“热湍流中自驱动体的主动推进“——徐翱副教授受邀作工程科学学院本学期科学前沿讲座第三讲",
+        "source": "国科大工程科学学院",
+        "image": "./images/news/pST24eiZoMHVtJseewHcTg/cover.jpg",
+        "archive": "pST24eiZoMHVtJseewHcTg",
+        "url": "https://mp.weixin.qq.com/s/pST24eiZoMHVtJseewHcTg"
+      }
+    ]
+  },
+  {
+    "category": "Academic Event",
     "title": "学术报告｜国科大：热湍流中自驱动体的主动推进",
     "title_en": "Academic Talks | UCAS: Active Propulsion of Self-Propelled Bodies in Thermal Turbulence",
     "summary": "Ao Xu gave a seminar at UCAS on active propulsion of self-propelled bodies in thermal turbulence, including reinforcement-learning control for energy-efficient propulsion.",
