@@ -1511,6 +1511,23 @@ body.page-research nav#navBarBottom {
     color: var(--accent-color);
 }
 
+.page-research .research-narrative {
+    margin: 16px 0 20px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.page-research .research-narrative h4 {
+    margin: 0 0 14px;
+    scroll-margin-top: 150px;
+    color: var(--primary-color);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.page-research .research-narrative p { margin: 0 0 14px; }
+.page-research .research-narrative p:last-child { margin-bottom: 0; }
+
 .page-research .research-representative {
     margin: 12px 0 18px;
     padding: 2px 0 2px 16px;
