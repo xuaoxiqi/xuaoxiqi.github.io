@@ -1,10 +1,11 @@
 ## Thermal Soaring Animation
 
 Place new animation files in the repository root using the name
-`Thermal_Soaring_YYYY-MM-DD-HH-mm.html`, for example
-`Thermal_Soaring_2026-11-28-17-11.html`. Use zero-padded date and time fields.
+`Thermal_Soaring_YYYY-MM-DD-HH-mm_en.html`, for example
+`Thermal_Soaring_2026-11-28-17-11_en.html`. Use zero-padded date and time fields.
 During each Jekyll build, `research.html` automatically embeds the newest
-timestamped file from `site.static_files`.
+timestamped English file from `site.static_files`. Chinese files ending in
+`_zh.html` are not selected for the Research page.
 Keep these standalone HTML files without YAML front matter.
 Older versions may be kept or removed; no Research page edit is needed.
 Commit and publish the new file through the normal website workflow.

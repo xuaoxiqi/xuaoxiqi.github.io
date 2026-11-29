@@ -61,12 +61,12 @@ hero_stats:
         {% assign soaring_timestamp = 0 %}
         {% assign soaring_path = '' %}
         {% for file in site.static_files %}
-            {% assign timestamp = file.path | remove: '/Thermal_Soaring_' | remove: '.html' %}
+            {% assign timestamp = file.path | remove: '/Thermal_Soaring_' | remove: '_en.html' %}
             {% assign date_parts = timestamp | split: '-' %}
             {% assign timestamp_digits = timestamp | remove: '-' %}
             {% assign timestamp_number = timestamp_digits | plus: 0 %}
             {% assign normalized_timestamp = timestamp_number | append: '' %}
-            {% assign expected_path = '/Thermal_Soaring_' | append: timestamp | append: '.html' %}
+            {% assign expected_path = '/Thermal_Soaring_' | append: timestamp | append: '_en.html' %}
             {% if file.path == expected_path and timestamp_digits == normalized_timestamp and date_parts.size == 5 %}
                 {% if date_parts[0].size == 4 and date_parts[1].size == 2 and date_parts[2].size == 2 and date_parts[3].size == 2 and date_parts[4].size == 2 and timestamp_number > soaring_timestamp %}
                     {% assign soaring_timestamp = timestamp_number %}
