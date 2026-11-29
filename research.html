@@ -41,20 +41,37 @@ hero_stats:
             understanding how particles are transported by turbulent flows, and how autonomous agents can actively
             exploit those flows. My interests include:
         </p>
-        <p class="interest-text research-methods"><strong>Simulation and modeling.</strong> Direct numerical simulation (DNS) and the lattice Boltzmann method (LBM), alongside wall-modeled large-eddy simulation (<a href="./research_WMLES.html">WMLES</a>) for high-Reynolds-number flows and near-wall stress closure.</p>
+        <p class="research-throughline">The three directions below connect the organization of turbulent flow to passive particle transport and active flow sensing and navigation.</p>
         {% include research-framework.html %}
+        <p class="interest-text research-methods"><strong>Simulation and modeling.</strong> Direct numerical simulation (DNS) and the lattice Boltzmann method (LBM), alongside wall-modeled large-eddy simulation (<a href="./research_WMLES.html">WMLES</a>) for high-Reynolds-number flows and near-wall stress closure.</p>
     </section>
 
     <div class="research-directions">
         <article class="research-direction-card research-direction-card--physics" aria-labelledby="shear-buoyancy-transport">
             <header class="research-direction-header">
                 <p class="research-direction-label"><strong>Shared flow physics.</strong></p>
-                <h3 id="shear-buoyancy-transport">Turbulent Flow Organization and Transport Under Shear and Buoyancy</h3>
+                <h3 id="shear-buoyancy-transport">Flow Organization and Transport</h3>
                 <p class="research-direction-summary"> Thermal plumes, wind shear, and coherent structures that govern momentum and heat transport in turbulent convection.
                 </p>
             </header>
-            <div class="research-narrative">
-
+            <div class="research-at-a-glance">
+                <section class="research-question" aria-labelledby="flow-question">
+                    <h4 id="flow-question">Scientific Question</h4>
+                    <p>How do shear, buoyancy, thermal forcing, and boundary constraints reorganize large-scale flow and alter heat and momentum transport?</p>
+                </section>
+                <section class="research-findings" aria-labelledby="flow-findings">
+                    <h4 id="flow-findings">Key Findings</h4>
+                    <ul>
+                        <li><strong>Flow organization controls transport.</strong> Shear configuration changes heat transfer even at comparable flow intensity, while thermal-forcing timescales shape roll evolution and phase-resolved energy budgets.</li>
+                        <li><strong>Roll-associated stresses explain the velocity dip.</strong> Reynolds shear stress exceeding the total stress reverses the mean velocity gradient; stronger buoyancy need not deepen the dip.</li>
+                        <li><strong>Higher-Reynolds-number extension (submitted).</strong> A buoyancy-modified wall law supports WMLES, with evidence consistent with VLSM-like streamwise structures coexisting with buoyant rolls, without isolating their generation mechanisms.</li>
+                    </ul>
+                </section>
+            </div>
+            <details class="research-details">
+                <summary>Research Details</summary>
+                <div class="research-narrative">
+                <h4>Turbulent Flow Organization and Transport Under Shear and Buoyancy</h4>
                 <p>
                     In pressure-driven mixed-convection channels,
                     <a href="https://doi.org/10.1017/jfm.2017.216" target="_blank" rel="noopener noreferrer">Pirozzoli et al. (2017)</a>
@@ -101,9 +118,10 @@ hero_stats:
                     without isolating their respective generation mechanisms
                     (<a href="https://arxiv.org/html/2609.23311v1" target="_blank" rel="noopener noreferrer">WMLES preprint, submitted</a>).
                 </p>
-            </div>
+                </div>
+            </details>
             <div class="research-representative">
-                <p class="research-representative-label">Representative publications:</p>
+                <h4 class="research-representative-label">Representative Publications</h4>
                 <ol class="research-representative-list">
                     <li>B.R. Xu; <strong>A. Xu</strong><sup>*</sup>; H.D. Xi.
                         Buoyancy-induced velocity dip in turbulent open Poiseuille–Rayleigh–Bénard convection.
@@ -142,12 +160,28 @@ hero_stats:
         <article class="research-direction-card research-direction-card--particles" aria-labelledby="particle-deposition-residence">
             <header class="research-direction-header">
                 <p class="research-direction-label"><strong>Passive transport.</strong></p>
-                <h3 id="particle-deposition-residence">Particle Deposition and Residence Time in Large-Scale Circulation</h3>
+                <h3 id="particle-deposition-residence">Particle Transport and Deposition</h3>
                 <p class="research-direction-summary"> Entrainment, clustering, and wall deposition of dust and inertial particles, with applications to windblown dust and atmospheric aerosols.
                 </p>
             </header>
-            <div class="research-narrative">
-
+            <div class="research-at-a-glance">
+                <section class="research-question" aria-labelledby="particle-question">
+                    <h4 id="particle-question">Scientific Question</h4>
+                    <p>How does changing the direction or structure of the circulation alter where particles deposit and how long they remain suspended?</p>
+                </section>
+                <section class="research-findings" aria-labelledby="particle-findings">
+                    <h4 id="particle-findings">Key Findings</h4>
+                    <ul>
+                        <li><strong>Circulation redirects deposition.</strong> Reversing the large-scale roll switches the sidewall receiving more deposition, while the bottom remains dominant.</li>
+                        <li><strong>Different histories govern residence time.</strong> Identical particles can arrive early by settling directly or late after circulating; stronger shear promotes escape in the investigated cases.</li>
+                        <li><strong>A trajectory-based model.</strong> A DNS-calibrated two-stage model links early deposition and later escape to deposition curves and mean residence times.</li>
+                    </ul>
+                </section>
+            </div>
+            <details class="research-details">
+                <summary>Research Details</summary>
+                <div class="research-narrative">
+                <h4>Particle Deposition and Residence Time in Large-Scale Circulation</h4>
                 <p>
                     Inertial particles in thermal convection need not settle at their quiescent-fluid terminal velocity:
                     in intermediate settling regimes, repeated circulation within large-scale rolls can prolong their residence.
@@ -177,9 +211,10 @@ hero_stats:
                     the model estimates deposition curves and mean residence times over the investigated conditions
                     (<a href="https://arxiv.org/html/2407.12631v2" target="_blank" rel="noopener noreferrer">Journal of Fluid Mechanics 2024, figures 14–19</a>).
                 </p>
-            </div>
+                </div>
+            </details>
             <div class="research-representative">
-                <p class="research-representative-label">Representative publications:</p>
+                <h4 class="research-representative-label">Representative Publications</h4>
                 <ol class="research-representative-list">
                     <li><strong>A. Xu</strong><sup>*</sup>; S. Tao; L. Shi; H.D. Xi.
                         Transport and deposition of dilute microparticles in turbulent thermal convection.
@@ -203,12 +238,28 @@ hero_stats:
         <article class="research-direction-card research-direction-card--agents" aria-labelledby="active-flow-sensing-navigation">
             <header class="research-direction-header">
                 <p class="research-direction-label"><strong>Active exploitation.</strong></p>
-                <h3 id="active-flow-sensing-navigation">Sensing and Exploiting Flow Structures in Thermal Turbulence</h3>
+                <h3 id="active-flow-sensing-navigation">Flow Sensing and Autonomous Navigation</h3>
                 <p class="research-direction-summary"> Flow sensing and reconstruction, reinforcement-learning control, and energy harvesting, with autonomous thermal soaring as a target application.
                 </p>
             </header>
-            <div class="research-narrative">
-
+            <div class="research-at-a-glance">
+                <section class="research-question" aria-labelledby="agent-question">
+                    <h4 id="agent-question">Scientific Question</h4>
+                    <p>How can propulsion-limited agents exploit favorable flow without becoming trapped, and what can they infer from sparse mobile measurements?</p>
+                </section>
+                <section class="research-findings" aria-labelledby="agent-findings">
+                    <h4 id="agent-findings">Key Findings</h4>
+                    <ul>
+                        <li><strong>Navigation requires timely escape.</strong> Balancing travel time and propulsion energy enables agents to use roll-edge currents and transient cross-roll pathways; energy-only policies can remain trapped.</li>
+                        <li><strong>Local flow topology guides control.</strong> Lagrangian coherent structure analysis explains trajectory differences and informs a rule-based controller without a neural network at deployment.</li>
+                        <li><strong>Mobile observations reveal unsampled flow.</strong> Sparse trajectory measurements support field reconstruction; using these reconstructions to improve navigation and extend to thermal soaring remains future work.</li>
+                    </ul>
+                </section>
+            </div>
+            <details class="research-details">
+                <summary>Research Details</summary>
+                <div class="research-narrative">
+                <h4>Sensing and Exploiting Flow Structures in Thermal Turbulence</h4>
                 <p>
                     Large-scale circulation can retain inertial particles for long periods. For a self-propelled agent, the same circulation
                     offers favorable flow routes but can also trap it in repeated loops short of its destination.
@@ -246,7 +297,8 @@ hero_stats:
                     <strong>A next step is to test whether this reconstructed information helps agents identify cross-roll pathways earlier
                     and reach their targets with lower propulsion energy.</strong>
                 </p>
-            </div>
+                </div>
+            </details>
             <section class="research-flight-application" aria-labelledby="atmospheric-flight">
                 <h4 id="atmospheric-flight" class="research-application-title">Autonomous Thermal Soaring</h4>
                 <p class="interest-text">
@@ -278,7 +330,7 @@ hero_stats:
                 {% endif %}
             </section>
             <div class="research-representative">
-                <p class="research-representative-label">Related Publications</p>
+                <h4 class="research-representative-label">Representative Publications</h4>
                 <ol class="research-representative-list">
                     <li><strong>A. Xu</strong>; H.L. Wu; B.R. Xu; H.D. Xi<sup>*</sup>.
                         <a href="https://doi.org/10.1017/jfm.2026.11802" target="_blank" rel="noopener noreferrer">Learning to traverse convective flows at moderate to high Rayleigh numbers</a>.
