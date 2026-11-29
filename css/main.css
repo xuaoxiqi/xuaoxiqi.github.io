@@ -1551,7 +1551,6 @@ body.page-research nav#navBarBottom {
 }
 
 .page-research .research-paper-links a { overflow-wrap: anywhere; }
-.page-research .research-paper-links a + a { margin-left: 12px; }
 
 .page-research .research-overview { margin-bottom: 28px; }
 .page-research .research-overview > h3 { margin-top: 0; }
