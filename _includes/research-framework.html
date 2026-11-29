@@ -15,8 +15,8 @@
     </div>
 
     <!-- Schematic 1: Wall-Sheared Rayleigh-Bénard Turbulence -->
-    <div class="rd-base-fig">
-      <svg role="img" viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" aria-label="Wall-sheared thermal convection schematic">
+    <figure class="rd-base-fig">
+      <svg role="img" viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg" aria-label="Wall-sheared thermal convection schematic">
         <defs>
           <linearGradient id="warmPlume" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stop-color="#ea580c" stop-opacity="0.72"/>
@@ -61,12 +61,19 @@
               fill="url(#coolPlume)"/>
         <path d="M 200 20 Q 204 38 209 56" fill="none" stroke="#1d4ed8" stroke-width="1.2" marker-end="url(#arrCool)"/>
 
-        <text x="116" y="94" font-size="8.5" font-weight="600" fill="#64748b">Buoyant Thermal Plumes</text>
+        <text x="175" y="105" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748b">Buoyant Thermal Plumes</text>
       </svg>
-    </div>
+      <figcaption class="rd-mobile-legend">
+        <span>Wind shear U(z)</span>
+        <span>Buoyant thermal plumes</span>
+        <span class="rd-label-cold">Cold wall (T<sub>c</sub>)</span>
+        <span class="rd-label-warm">Hot wall (T<sub>h</sub>)</span>
+      </figcaption>
+    </figure>
   </div>
 
   <!-- Branching Connectors with Minimal Labels -->
+  <div class="rd-branches">
   <svg class="rd-branch-svg" viewBox="0 0 830 52" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <marker id="mDust" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
@@ -79,11 +86,12 @@
     <line x1="415" y1="0" x2="415" y2="22" stroke="#94a3b8" stroke-width="2"/>
     <path d="M 415 22 L 210 22 Q 202 22 202 30 L 202 46" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#mDust)"/>
     <path d="M 415 22 L 620 22 Q 628 22 628 30 L 628 46" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#mUav)"/>
-    <rect x="242" y="11" width="114" height="19" rx="9" fill="#fffbeb" stroke="#fde68a"/>
-    <text x="299" y="23.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Passive Response</text>
-    <rect x="474" y="11" width="116" height="19" rx="9" fill="#f0f9ff" stroke="#bae6fd"/>
-    <text x="532" y="23.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Active Exploitation</text>
   </svg>
+  <div class="rd-branch-labels">
+    <span>Passive Response</span>
+    <span>Active Exploitation</span>
+  </div>
+  </div>
 
   <!-- 2. TWO SYMMETRIC RESEARCH PILLARS -->
   <div class="rd-grid">
@@ -99,7 +107,7 @@
       </div>
 
       <!-- Schematic 2: Dust Entrainment, Clustering & Deposition -->
-      <div class="rd-fig-box">
+      <figure class="rd-fig-box">
         <svg role="img" viewBox="0 0 340 142" xmlns="http://www.w3.org/2000/svg" aria-label="Passive dust particle transport schematic">
           <defs>
             <linearGradient id="bgDust" x1="0" y1="0" x2="0" y2="1">
@@ -172,7 +180,14 @@
           <text x="278" y="64" font-size="9.5" font-weight="700" fill="#b45309">Deposition</text>
           <text x="90" y="135" font-size="8.5" font-weight="600" fill="#92400e">Heated Wall / Ground</text>
         </svg>
-      </div>
+        <figcaption class="rd-mobile-legend">
+          <span>Wind shear</span>
+          <span>Entrainment</span>
+          <span>Clustering</span>
+          <span>Deposition</span>
+          <span class="rd-label-ground">Heated wall / ground</span>
+        </figcaption>
+      </figure>
 
       <div class="rd-keywords">
         <span class="rd-kw">Entrainment</span>
@@ -198,7 +213,7 @@
       </div>
 
       <!-- Schematic 3: Thermal Soaring + Single-Trajectory Flow Sensing -->
-      <div class="rd-fig-box">
+      <figure class="rd-fig-box">
         <svg role="img" viewBox="0 0 340 142" xmlns="http://www.w3.org/2000/svg" aria-label="Autonomous UAV thermal soaring schematic">
           <defs>
             <linearGradient id="bgUav" x1="0" y1="0" x2="0" y2="1">
@@ -257,7 +272,14 @@
           <text x="278" y="39" font-size="9.5" font-weight="700" fill="#0369a1">Glide</text>
           <text x="90" y="135" font-size="8.5" font-weight="600" fill="#92400e">Solar-Heated Ground</text>
         </svg>
-      </div>
+        <figcaption class="rd-mobile-legend">
+          <span>Spiraling climb</span>
+          <span>Thermal updraft</span>
+          <span>Local flow sensing</span>
+          <span>Glide</span>
+          <span class="rd-label-ground">Solar-heated ground</span>
+        </figcaption>
+      </figure>
 
       <div class="rd-keywords">
         <span class="rd-kw">Flow Sensing</span>
