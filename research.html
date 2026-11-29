@@ -36,25 +36,27 @@ hero_stats:
         <h3 id="turbulence-transport">Turbulence and Transport</h3>
         <p class="interest-text">
             As an associate professor at Northwestern Polytechnical University, I study
-            <strong>turbulence structure and transport mechanisms</strong> in thermally driven and wall-sheared flows,
-            connecting fundamental flow physics with particle transport and autonomous flight. My interests include:
+            <strong>fluid-object interactions in thermal turbulence</strong>.
+            Wall-sheared thermal convection provides a shared physical framework for two complementary directions:
+            understanding how particles are transported by turbulent flows, and how autonomous agents can actively
+            exploit those flows. My interests include:
         </p>
         <ul class="research-focus-list">
-            <li><strong>Flow structures.</strong> Thermal plumes, coherent structures, and their interaction with wind shear in turbulent convection.</li>
-            <li><strong>Heat transport.</strong> Heat transfer mechanisms and active or passive flow controls to enhance or suppress heat transfer.</li>
-            <li><strong>Particle transport.</strong> Entrainment, clustering, and wall deposition of inertial particles, with applications to windblown dust and atmospheric aerosols.</li>
-            <li><strong>Autonomous agents.</strong> Flow sensing, reinforcement-learning control, and energy-efficient propulsion, with applications to gliding and thermal soaring.</li>
-            <li><strong>Turbulence modeling.</strong> Wall-modeled large-eddy simulation (<a href="./research_WMLES.html">WMLES</a>) of high-Reynolds-number flows, with a focus on near-wall momentum transfer and wall-stress closure.</li>
+            <li><strong>Shared flow physics.</strong> Thermal plumes, wind shear, and coherent structures that govern momentum and heat transport in turbulent convection.</li>
+            <li><strong>Passive transport.</strong> Entrainment, clustering, and wall deposition of dust and inertial particles, with applications to windblown dust and atmospheric aerosols.</li>
+            <li><strong>Active exploitation.</strong> Flow sensing and reconstruction, reinforcement-learning control, and energy harvesting, with autonomous thermal soaring as a target application.</li>
+            <li><strong>Simulation and modeling.</strong> Direct numerical simulation (DNS) and the lattice Boltzmann method (LBM), alongside wall-modeled large-eddy simulation (<a href="./research_WMLES.html">WMLES</a>) for high-Reynolds-number flows and near-wall stress closure.</li>
         </ul>
         {% include research-framework.html %}
 
-        <h4 id="atmospheric-flight" class="research-application-title">Flight Control in Atmospheric Turbulence</h4>
+        <h4 id="atmospheric-flight" class="research-application-title">Autonomous Thermal Soaring</h4>
         <p class="interest-text">
             Building on studies of self-propelling agents in thermal turbulence, I am interested in
-            <strong>autonomous flight in atmospheric turbulence</strong>, particularly gliding and thermal soaring.
-            This direction connects local flow sensing and reconstruction with reinforcement-learning control,
-            trajectory planning, and adaptive responses. I am interested in how gliding UAVs can exploit thermal
-            updrafts and wind shear to harvest atmospheric energy and extend unpowered flight.
+            <strong>autonomous thermal soaring</strong>: connecting flow sensing, reinforcement-learning control,
+            and atmospheric energy harvesting. This includes reconstructing local turbulent flow from a single
+            Lagrangian trajectory and developing control strategies that help gliding UAVs locate, enter, and
+            remain within thermal updrafts. The aim is to use flow-aware decisions to sustain soaring and extend
+            unpowered flight endurance.
         </p>
         {% assign soaring_timestamp = 0 %}
         {% assign soaring_path = '' %}
