@@ -1557,17 +1557,9 @@ body.page-research nav#navBarBottom {
 
 .page-research .research-overview { margin-bottom: 28px; }
 .page-research .research-overview > h3 { margin-top: 0; }
-.page-research .research-overview > .interest-text,
-.page-research .research-throughline {
-    max-width: 100ch;
+.page-research .research-overview > .interest-text {
     font-size: 1rem;
     line-height: 1.85;
-}
-.page-research .research-throughline { margin: 0; color: var(--text-muted); }
-.page-research .research-overview .research-methods {
-    margin: 24px 0 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
 }
 
 .page-research .research-directions {
@@ -1615,12 +1607,6 @@ body.page-research nav#navBarBottom {
     font-size: 16px;
     line-height: 1.8;
 }
-
-.page-research .research-direction-header,
-.page-research .research-at-a-glance,
-.page-research .research-details,
-.page-research .research-direction-card .research-narrative,
-.page-research .research-direction-card .research-representative { max-width: 100ch; }
 
 .page-research .research-at-a-glance {
     display: grid;
@@ -1686,12 +1672,22 @@ body.page-research nav#navBarBottom {
 
 .page-research .research-direction-card .research-representative-list {
     display: grid;
-    gap: 16px;
+    gap: 22px;
     padding-left: 24px;
 }
 
-.page-research .research-direction-card .research-representative-list > li { margin: 0; padding-left: 4px; }
+.page-research .research-direction-card .research-representative-list > li { min-width: 0; margin: 0; padding-left: 4px; }
 .page-research .research-direction-card .research-representative-list > li::marker { color: var(--direction-accent); }
+.page-research .research-paper-authors,
+.page-research .research-paper-venue { font-size: 0.9375rem; line-height: 1.8; }
+.page-research .research-paper-title {
+    margin: 3px 0;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
 .page-research .research-direction-card a { overflow-wrap: anywhere; }
 
 .page-research .research-flight-application {
