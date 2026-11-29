@@ -184,19 +184,58 @@ hero_stats:
                     </ol>
                 </div>
             </li>
-            <li><strong>Active exploitation.</strong> Flow sensing and reconstruction, reinforcement-learning control, and energy harvesting, with autonomous thermal soaring as a target application.</li>
+            <li><strong>Active exploitation.</strong> Flow sensing and reconstruction, reinforcement-learning control, and energy harvesting, with autonomous thermal soaring as a target application.
+                <section class="research-narrative" aria-labelledby="active-flow-sensing-navigation">
+                    <h4 id="active-flow-sensing-navigation">Sensing and Exploiting Flow Structures in Thermal Turbulence</h4>
+                    <p>
+                        Large-scale circulation can retain inertial particles for long periods. For a self-propelled agent, the same circulation
+                        offers favorable flow routes but can also trap it in repeated loops short of its destination.
+                        <a href="https://doi.org/10.1073/pnas.1606075113" target="_blank" rel="noopener noreferrer">Reddy et al. (2016)</a>
+                        studied how gliders use local flow cues to exploit thermal updrafts, followed by
+                        <a href="https://doi.org/10.1038/s41586-018-0533-0" target="_blank" rel="noopener noreferrer">autonomous thermal soaring in field experiments (2018)</a>.
+                        Our work addresses a different question in lateral migration:
+                        <strong>with limited propulsion, how can an agent use the flow to advance while avoiding entrapment in the circulation?</strong>
+                    </p>
+                    <p>
+                        We first investigated how self-propelled agents use local flow to reduce migration energy in Rayleigh–Bénard convection,
+                        then extended this approach to long-distance migration in thermal turbulence
+                        (<a href="https://doi.org/10.1063/5.0082845" target="_blank" rel="noopener noreferrer">Physics of Fluids 2022</a>;
+                        <a href="https://doi.org/10.1103/PhysRevFluids.8.023502" target="_blank" rel="noopener noreferrer">Physical Review Fluids 2023</a>).
+                    </p>
+                    <p>
+                        We subsequently compared how propulsion-limited inertial particles achieve a prescribed horizontal displacement
+                        across Rayleigh numbers. At moderate Rayleigh numbers, persistent transport barriers separate large-scale rolls;
+                        at higher Rayleigh numbers, these barriers fragment and transient cross-roll pathways emerge near thermal plumes.
+                        Penalizing propulsion energy alone can leave an agent circulating within one roll without completing the task,
+                        even when stronger propulsion is available. Policies balancing travel time and propulsion energy instead exploit
+                        currents along roll edges and use transient openings to cross between rolls. Lagrangian coherent structure analysis
+                        relates these trajectory differences to the transport barriers, and we distilled a rule-based controller that uses
+                        local flow topology without a neural network at deployment.
+                        <strong>Energy-efficient migration requires both riding favorable currents and actively leaving the circulation at the right locations</strong>
+                        (<a href="https://doi.org/10.1017/jfm.2026.11802" target="_blank" rel="noopener noreferrer">Journal of Fluid Mechanics 2026, 1039, A18</a>).
+                    </p>
+                    <p>
+                        How much can an agent infer about flow it has not yet encountered? In numerical thermal convection, we used local
+                        fluid-velocity and temperature measurements collected along a single moving trajectory to reconstruct velocity and
+                        temperature fields in unobserved regions, including tests with only one spatial sampling point at each instant.
+                        Adding physical constraints improved reconstruction of gradient-related quantities such as vorticity and temperature
+                        gradients. These results show how sparse mobile observations can reveal flow structures beyond the sampled path
+                        (<a href="https://doi.org/10.1017/jfm.2025.11033" target="_blank" rel="noopener noreferrer">Journal of Fluid Mechanics 2026, 1026, A46</a>).
+                        <strong>A next step is to test whether this reconstructed information helps agents identify cross-roll pathways earlier
+                        and reach their targets with lower propulsion energy.</strong>
+                    </p>
+                </section>
+            </li>
             <li><strong>Simulation and modeling.</strong> Direct numerical simulation (DNS) and the lattice Boltzmann method (LBM), alongside wall-modeled large-eddy simulation (<a href="./research_WMLES.html">WMLES</a>) for high-Reynolds-number flows and near-wall stress closure.</li>
         </ul>
         {% include research-framework.html %}
 
         <h4 id="atmospheric-flight" class="research-application-title">Autonomous Thermal Soaring</h4>
         <p class="interest-text">
-            Building on studies of self-propelling agents in thermal turbulence, I am interested in
-            <strong>autonomous thermal soaring</strong>: connecting flow sensing, reinforcement-learning control,
-            and atmospheric energy harvesting. This includes reconstructing local turbulent flow from a single
-            Lagrangian trajectory and developing control strategies that help gliding UAVs locate, enter, and
-            remain within thermal updrafts. The aim is to use flow-aware decisions to sustain soaring and extend
-            unpowered flight endurance.
+            These numerical studies motivate a longer-term interest in <strong>autonomous thermal soaring</strong>
+            by gliding UAVs, where local flow sensing and adaptive control can help locate and exploit thermal updrafts.
+            Extending reconstruction-guided navigation from simulated convection to autonomous flight remains a direction
+            for future investigation.
         </p>
         {% assign soaring_timestamp = 0 %}
         {% assign soaring_path = '' %}
