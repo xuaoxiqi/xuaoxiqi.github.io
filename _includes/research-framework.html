@@ -1,0 +1,284 @@
+<section class="rd-wrap" aria-labelledby="research-framework-title">
+  <h4 id="research-framework-title" class="rd-title">Fluid–Object Interactions in Thermal Turbulence</h4>
+
+  <!-- 1. SHARED PHYSICAL FOUNDATION -->
+  <div class="rd-base">
+    <div>
+      <div class="rd-kicker">Shared Physical Foundation</div>
+      <h5 class="rd-base-title">Wall-Sheared Thermal Turbulence</h5>
+      <div class="rd-tags">
+        <span class="rd-tag">Thermal Plumes</span>
+        <span class="rd-tag">Wind Shear</span>
+        <span class="rd-tag">Lagrangian Perspective</span>
+        <span class="rd-tag">DNS / LBM</span>
+      </div>
+    </div>
+
+    <!-- Schematic 1: Wall-Sheared Rayleigh-Bénard Turbulence -->
+    <div class="rd-base-fig">
+      <svg role="img" viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" aria-label="Wall-sheared thermal convection schematic">
+        <defs>
+          <linearGradient id="warmPlume" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#ea580c" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0.22"/>
+          </linearGradient>
+          <linearGradient id="coolPlume" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.18"/>
+          </linearGradient>
+          <marker id="arrSlate" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M1,1 L5,3 L1,5 Z" fill="#475569"/>
+          </marker>
+          <marker id="arrWarm" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M1,1 L5,3 L1,5 Z" fill="#c2410c"/>
+          </marker>
+          <marker id="arrCool" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M1,1 L5,3 L1,5 Z" fill="#1d4ed8"/>
+          </marker>
+        </defs>
+
+        <!-- Cold top & Hot bottom walls -->
+        <line x1="12" y1="12" x2="246" y2="12" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="12" y1="84" x2="246" y2="84" stroke="#ea580c" stroke-width="2.5"/>
+        <text x="252" y="15" font-size="9.5" font-weight="600" fill="#1d4ed8">T<tspan dy="2" font-size="7">c</tspan></text>
+        <text x="252" y="87" font-size="9.5" font-weight="600" fill="#c2410c">T<tspan dy="2" font-size="7">h</tspan></text>
+
+        <!-- Wind Shear Profile U(z) on Left -->
+        <line x1="22" y1="14" x2="22" y2="82" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="M 22 82 Q 30 48 64 18" fill="none" stroke="#475569" stroke-width="1.3"/>
+        <line x1="22" y1="26" x2="54" y2="26" stroke="#475569" stroke-width="1.2" marker-end="url(#arrSlate)"/>
+        <line x1="22" y1="45" x2="43" y2="45" stroke="#475569" stroke-width="1.2" marker-end="url(#arrSlate)"/>
+        <line x1="22" y1="64" x2="32" y2="64" stroke="#475569" stroke-width="1.2" marker-end="url(#arrSlate)"/>
+        <text x="25" y="21" font-size="8.5" font-weight="600" fill="#334155">Shear U(z)</text>
+
+        <!-- Rising Warm Mushroom Plume -->
+        <path d="M 96 83 C 108 81, 113 68, 120 52 C 110 46, 110 30, 126 26 C 141 22, 154 32, 148 46 C 144 53, 136 53, 132 58 C 127 70, 130 81, 142 83 Z"
+              fill="url(#warmPlume)"/>
+        <path d="M 119 76 Q 124 58 131 39" fill="none" stroke="#c2410c" stroke-width="1.2" marker-end="url(#arrWarm)"/>
+
+        <!-- Descending Cool Mushroom Plume -->
+        <path d="M 176 13 C 188 15, 192 28, 198 44 C 189 50, 189 65, 204 69 C 219 73, 232 63, 226 49 C 222 42, 214 42, 210 37 C 205 25, 208 15, 220 13 Z"
+              fill="url(#coolPlume)"/>
+        <path d="M 200 20 Q 204 38 209 56" fill="none" stroke="#1d4ed8" stroke-width="1.2" marker-end="url(#arrCool)"/>
+
+        <text x="116" y="94" font-size="8.5" font-weight="600" fill="#64748b">Buoyant Thermal Plumes</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Branching Connectors with Minimal Labels -->
+  <svg class="rd-branch-svg" viewBox="0 0 830 52" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <marker id="mDust" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+        <path d="M1,1 L6,3.5 L1,6 Z" fill="#b45309"/>
+      </marker>
+      <marker id="mUav" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+        <path d="M1,1 L6,3.5 L1,6 Z" fill="#0369a1"/>
+      </marker>
+    </defs>
+    <line x1="415" y1="0" x2="415" y2="22" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M 415 22 L 210 22 Q 202 22 202 30 L 202 46" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#mDust)"/>
+    <path d="M 415 22 L 620 22 Q 628 22 628 30 L 628 46" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#mUav)"/>
+    <rect x="242" y="11" width="114" height="19" rx="9" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="299" y="23.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Passive Response</text>
+    <rect x="474" y="11" width="116" height="19" rx="9" fill="#f0f9ff" stroke="#bae6fd"/>
+    <text x="532" y="23.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Active Exploitation</text>
+  </svg>
+
+  <!-- 2. TWO SYMMETRIC RESEARCH PILLARS -->
+  <div class="rd-grid">
+
+    <!-- LEFT PILLAR: PASSIVE TRANSPORT -->
+    <article class="rd-card rd-card--dust">
+      <div class="rd-card-head">
+        <div>
+          <h5 class="rd-card-title">Passive Transport</h5>
+          <p class="rd-card-sub">Dust &amp; Inertial Particles</p>
+        </div>
+        <span class="rd-pill-badge">Passive</span>
+      </div>
+
+      <!-- Schematic 2: Dust Entrainment, Clustering & Deposition -->
+      <div class="rd-fig-box">
+        <svg role="img" viewBox="0 0 340 142" xmlns="http://www.w3.org/2000/svg" aria-label="Passive dust particle transport schematic">
+          <defs>
+            <linearGradient id="bgDust" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#fffbeb"/>
+            </linearGradient>
+            <linearGradient id="plumeShared" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#ea580c" stop-opacity="0.45"/>
+              <stop offset="70%" stop-color="#fb923c" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#fdba74" stop-opacity="0.06"/>
+            </linearGradient>
+            <marker id="arrAmber" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M1,1 L5,3 L1,5 Z" fill="#b45309"/>
+            </marker>
+            <marker id="arrGray" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M1,1 L5,3 L1,5 Z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="340" height="142" fill="url(#bgDust)"/>
+
+          <!-- Ground / Wall -->
+          <rect x="0" y="122" width="340" height="20" fill="#fef3c7"/>
+          <line x1="0" y1="122" x2="340" y2="122" stroke="#d97706" stroke-width="2"/>
+
+          <!-- Wind Shear Hint -->
+          <line x1="16" y1="22" x2="66" y2="22" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrGray)"/>
+          <line x1="16" y1="33" x2="50" y2="33" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrGray)"/>
+          <text x="16" y="15" font-size="9" font-weight="600" fill="#64748b">Wind Shear</text>
+
+          <!-- Bent Thermal Plume -->
+          <path d="M 68 122 C 88 118, 98 92, 114 68 C 102 58, 106 34, 132 28 C 156 22, 174 36, 166 56 C 160 68, 148 68, 142 76 C 132 94, 130 118, 148 122 Z"
+                fill="url(#plumeShared)"/>
+
+          <!-- Vortex Eddy Ring -->
+          <path d="M 204 48 A 23 23 0 1 1 196 86" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrGray)"/>
+
+          <!-- Entrainment Trajectory -->
+          <path d="M 94 120 Q 112 88 134 48" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3 2.5" marker-end="url(#arrAmber)"/>
+
+          <!-- Deposition Trajectories -->
+          <path d="M 244 64 Q 262 86 270 117" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3 2.5" marker-end="url(#arrAmber)"/>
+          <path d="M 272 78 Q 288 94 296 117" fill="none" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 2.5" marker-end="url(#arrAmber)"/>
+
+          <!-- Inertial Dust Particles -->
+          <!-- Rising / Entrained -->
+          <circle cx="97" cy="113" r="2.6" fill="#b45309"/>
+          <circle cx="108" cy="96" r="2.2" fill="#d97706"/>
+          <circle cx="121" cy="73" r="2.5" fill="#b45309"/>
+          <circle cx="131" cy="54" r="2.0" fill="#d97706"/>
+          <!-- Clustered around Plume / Vortex Rim -->
+          <circle cx="174" cy="40" r="2.4" fill="#92400e"/>
+          <circle cx="182" cy="36" r="2.0" fill="#b45309"/>
+          <circle cx="189" cy="43" r="2.6" fill="#92400e"/>
+          <circle cx="197" cy="39" r="2.1" fill="#d97706"/>
+          <circle cx="206" cy="44" r="2.5" fill="#92400e"/>
+          <circle cx="215" cy="47" r="2.0" fill="#b45309"/>
+          <circle cx="181" cy="47" r="1.9" fill="#d97706"/>
+          <!-- Settling & Deposited -->
+          <circle cx="256" cy="84" r="2.4" fill="#b45309"/>
+          <circle cx="282" cy="94" r="2.2" fill="#d97706"/>
+          <circle cx="268" cy="120" r="2.4" fill="#92400e"/>
+          <circle cx="278" cy="120" r="2.1" fill="#b45309"/>
+          <circle cx="294" cy="120" r="2.5" fill="#92400e"/>
+          <circle cx="305" cy="120" r="2.0" fill="#b45309"/>
+
+          <!-- Crisp Minimal Labels -->
+          <text x="16" y="102" font-size="9.5" font-weight="700" fill="#b45309">Entrainment</text>
+          <text x="172" y="23" font-size="9.5" font-weight="700" fill="#92400e">Clustering</text>
+          <text x="278" y="64" font-size="9.5" font-weight="700" fill="#b45309">Deposition</text>
+          <text x="90" y="135" font-size="8.5" font-weight="600" fill="#92400e">Heated Wall / Ground</text>
+        </svg>
+      </div>
+
+      <div class="rd-keywords">
+        <span class="rd-kw">Entrainment</span>
+        <span class="rd-kw-sep">&middot;</span>
+        <span class="rd-kw">Clustering</span>
+        <span class="rd-kw-sep">&middot;</span>
+        <span class="rd-kw">Wall Deposition</span>
+      </div>
+
+      <div class="rd-card-foot">
+        <strong>Target:</strong> Windblown Dust &amp; Atmospheric Aerosols
+      </div>
+    </article>
+
+    <!-- RIGHT PILLAR: AUTONOMOUS THERMAL SOARING -->
+    <article class="rd-card rd-card--uav">
+      <div class="rd-card-head">
+        <div>
+          <h5 class="rd-card-title">Autonomous Thermal Soaring</h5>
+          <p class="rd-card-sub">Active Agents &amp; Gliding UAVs</p>
+        </div>
+        <span class="rd-pill-badge">Active</span>
+      </div>
+
+      <!-- Schematic 3: Thermal Soaring + Single-Trajectory Flow Sensing -->
+      <div class="rd-fig-box">
+        <svg role="img" viewBox="0 0 340 142" xmlns="http://www.w3.org/2000/svg" aria-label="Autonomous UAV thermal soaring schematic">
+          <defs>
+            <linearGradient id="bgUav" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#f0f9ff"/>
+            </linearGradient>
+            <marker id="arrBlue" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M1,1 L5,3 L1,5 Z" fill="#0369a1"/>
+            </marker>
+            <marker id="arrUpWarm" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M1,1 L5,3 L1,5 Z" fill="#ea580c"/>
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="340" height="142" fill="url(#bgUav)"/>
+
+          <!-- Heated Ground -->
+          <rect x="0" y="122" width="340" height="20" fill="#fef3c7" fill-opacity="0.7"/>
+          <line x1="0" y1="122" x2="340" y2="122" stroke="#d97706" stroke-width="2"/>
+
+          <!-- Same Style Rising Thermal Plume -->
+          <path d="M 74 122 C 90 118, 98 92, 108 66 C 96 54, 100 30, 124 24 C 148 18, 166 32, 158 54 C 152 66, 142 66, 138 74 C 132 92, 134 118, 152 122 Z"
+                fill="url(#plumeShared)"/>
+          <line x1="118" y1="110" x2="122" y2="86" stroke="#ea580c" stroke-width="1.3" stroke-opacity="0.65" marker-end="url(#arrUpWarm)"/>
+
+          <!-- Spiraling Climb Trajectory (Back arcs) -->
+          <path d="M 88 98 C 88 89, 150 86, 150 77" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M 92 71 C 92 62, 152 59, 152 50" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+          <!-- Spiraling Climb (Front arcs) & Exiting Glide Trajectory -->
+          <path d="M 150 77 C 150 86, 92 80, 92 71" fill="none" stroke="#0369a1" stroke-width="1.8"/>
+          <path d="M 152 50 C 152 59, 98 53, 104 42 C 114 25, 172 25, 224 38 L 306 52"
+                fill="none" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrBlue)"/>
+
+          <!-- Single-Trajectory Sensing Halo around Glider -->
+          <circle cx="224" cy="38" r="24" fill="#0284c7" fill-opacity="0.08" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <!-- Mini Reconstructed Flow Vectors inside Halo -->
+          <line x1="208" y1="47" x2="215" y2="41" stroke="#38bdf8" stroke-width="1.1"/>
+          <line x1="234" y1="29" x2="241" y2="25" stroke="#38bdf8" stroke-width="1.1"/>
+          <line x1="212" y1="25" x2="220" y2="24" stroke="#38bdf8" stroke-width="1.1"/>
+
+          <!-- Gliding UAV Silhouette -->
+          <g transform="translate(224, 38) rotate(9)">
+            <!-- Swept High-Aspect Wings -->
+            <path d="M 2 0 L -7 -16 L -2 -16 L 7 0 Z" fill="#0369a1"/>
+            <path d="M 2 0 L -6 16 L -1 16 L 7 0 Z" fill="#0284c7"/>
+            <!-- Slender Fuselage & T-Tail -->
+            <path d="M -14 0 L 14 0" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M -12 0 L -15 -6 L -11 -6 L -9 0 Z" fill="#0f172a"/>
+          </g>
+
+          <!-- Crisp Minimal Labels -->
+          <text x="14" y="34" font-size="9.5" font-weight="700" fill="#0369a1">Spiraling Climb</text>
+          <text x="14" y="110" font-size="9" font-weight="600" fill="#c2410c">Thermal Updraft</text>
+          <text x="184" y="76" font-size="9.5" font-weight="700" fill="#0284c7">Local Flow Sensing</text>
+          <text x="278" y="39" font-size="9.5" font-weight="700" fill="#0369a1">Glide</text>
+          <text x="90" y="135" font-size="8.5" font-weight="600" fill="#92400e">Solar-Heated Ground</text>
+        </svg>
+      </div>
+
+      <div class="rd-keywords">
+        <span class="rd-kw">Flow Sensing</span>
+        <span class="rd-kw-sep">&rarr;</span>
+        <span class="rd-kw">RL Control</span>
+        <span class="rd-kw-sep">&rarr;</span>
+        <span class="rd-kw">Energy Harvesting</span>
+      </div>
+
+      <div class="rd-card-foot">
+        <strong>Target:</strong> Long-Endurance Unpowered UAV Flight
+      </div>
+    </article>
+
+  </div>
+
+  <!-- 3. ONE-LINE SYNTHESIS -->
+  <div class="rd-unify">
+    Same Thermal Turbulence Physics:
+    <span class="c-dust">Governed by Flow</span> (Dust)
+    &nbsp;&longrightarrow;&nbsp;
+    <span class="c-uav">Exploiting Flow</span> (Soaring UAVs)
+  </div>
+</section>

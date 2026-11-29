@@ -218,6 +218,7 @@ U_1^{n+1}=U_1^n+\nu\frac{\Delta t}{\Delta y^2}
 为什么粗网格需要专门处理壁面？</h3>
 <p>高雷诺数湍流的近壁速度分布在很薄的区域内变化迅速。网格足够细时，差分可以准确近似壁面梯度；若第一层中心距离壁面较远，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mi>/</mi><msub><mi>d</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">U_1/d_w</annotation></semantics></math>
 反映的只是从壁面到采样点之间的平均斜率。</p>
+<p><strong>Note.</strong> 传统粗网格离散通常利用壁面与第一层流体节点之间的速度差估算壁面剪切应力，相当于采用线性的近壁速度近似；采用平衡壁面模型的 WMLES 则利用对数律等近壁速度关系，从采样速度反求壁面剪切应力，并将其作为壁面动量通量参与离散方程的更新。</p>
 <figure class="diagram">
 <div class="diagram-frame">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 375" role="img" aria-label="粗网格下真实的弯曲近壁速度分布与壁面到第一层中心的直线差分近似。两者具有相同U1但壁面斜率不同。">

@@ -36,27 +36,25 @@ hero_stats:
         <h3 id="turbulence-transport">Turbulence and Transport</h3>
         <p class="interest-text">
             As an associate professor at Northwestern Polytechnical University, I study
-            <strong>turbulence structure and transport mechanisms</strong>, with a focus on:
+            <strong>turbulence structure and transport mechanisms</strong> in thermally driven and wall-sheared flows,
+            connecting fundamental flow physics with particle transport and autonomous flight. My interests include:
         </p>
         <ul class="research-focus-list">
-            <li><strong>Flow structures.</strong> Vortex evolution in turbulent thermal convection, particularly during flow reversal.</li>
+            <li><strong>Flow structures.</strong> Thermal plumes, coherent structures, and their interaction with wind shear in turbulent convection.</li>
             <li><strong>Heat transport.</strong> Heat transfer mechanisms and active or passive flow controls to enhance or suppress heat transfer.</li>
-            <li><strong>Mass transport.</strong> Controlling mixing to limit pollutant dispersion or enhance chemically reactive flows.</li>
+            <li><strong>Particle transport.</strong> Entrainment, clustering, and wall deposition of inertial particles, with applications to windblown dust and atmospheric aerosols.</li>
+            <li><strong>Autonomous agents.</strong> Flow sensing, reinforcement-learning control, and energy-efficient propulsion, with applications to gliding and thermal soaring.</li>
             <li><strong>Turbulence modeling.</strong> Wall-modeled large-eddy simulation (<a href="./research_WMLES.html">WMLES</a>) of high-Reynolds-number flows, with a focus on near-wall momentum transfer and wall-stress closure.</li>
         </ul>
-        <figure class="interest-img-container">
-            <a href="./images/research/turbulent_research.png" target="_blank" rel="noopener noreferrer" aria-label="View turbulence research figure at full size">
-                <img src="./images/research/turbulent_research.png" alt="Overview of research on turbulence structures, heat transport and mass transport">
-            </a>
-        </figure>
+        {% include research-framework.html %}
 
         <h4 id="atmospheric-flight" class="research-application-title">Flight Control in Atmospheric Turbulence</h4>
         <p class="interest-text">
-            Beyond fundamental research on turbulence and transport, I am also interested in
-            <strong>flight control in atmospheric turbulence</strong>, particularly gliding and thermal soaring.
-            This direction connects the physics of turbulent updrafts with flow sensing, trajectory planning,
-            and adaptive control. I am interested in how aircraft can exploit atmospheric energy to sustain
-            unpowered flight and improve flight efficiency.
+            Building on studies of self-propelling agents in thermal turbulence, I am interested in
+            <strong>autonomous flight in atmospheric turbulence</strong>, particularly gliding and thermal soaring.
+            This direction connects local flow sensing and reconstruction with reinforcement-learning control,
+            trajectory planning, and adaptive responses. I am interested in how gliding UAVs can exploit thermal
+            updrafts and wind shear to harvest atmospheric energy and extend unpowered flight.
         </p>
         {% assign soaring_timestamp = 0 %}
         {% assign soaring_path = '' %}
