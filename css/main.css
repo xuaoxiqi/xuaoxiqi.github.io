@@ -1246,9 +1246,12 @@ nav#navBarBottom {
 .page-about .bio-text {
 	text-align: justify;
 	font-size: 15px;
-	margin-bottom: 25px;
 	font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
 }
+
+.page-about .bio-text > p { margin: 0; }
+
+.page-about .bio-text > p + p { margin-top: 18px; }
 
 .page-about .bio-text strong { color: var(--primary-color); }
 
@@ -1323,12 +1326,15 @@ nav#navBarBottom {
 }
 .page-about .role-icon { font-size: 20px; margin-right: 15px; }
 
-.page-about .cn-bio-section {
+.page-about .bio-card {
 	background-color: #fff;
 	padding: 25px;
 	border-radius: 8px;
 	border: 1px solid var(--border-color);
 	box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.page-about .bio-card + .bio-card {
 	margin-top: 30px;
 }
 
