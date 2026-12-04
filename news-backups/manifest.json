@@ -1,7 +1,20 @@
 {
     "version":  1,
-    "updatedAt":  "2026-11-29T09:45:48Z",
+    "updatedAt":  "2026-12-04T08:58:28Z",
     "archives":  [
+                     {
+                         "slug":  "yPToDLUhRimgOhTh3Ffo8g",
+                         "title":  "西工大航空学院/极端力学研究院徐翱在JFM发表论文，揭示剪切热湍流中的浮力诱导速度下凹机制",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2026-12-04",
+                         "originalUrl":  "https://mp.weixin.qq.com/s/yPToDLUhRimgOhTh3Ffo8g",
+                         "archivedAt":  "2026-12-04",
+                         "package":  "./news-backups/yPToDLUhRimgOhTh3Ffo8g.zip",
+                         "cover":  "./images/news/yPToDLUhRimgOhTh3Ffo8g/cover.jpg",
+                         "bytes":  227989,
+                         "files":  5,
+                         "sha256":  "226067d15cff0e63dd4a1ecad0acefe55de2bfbec4f834d605c662e13fc973f1"
+                     },
                      {
                          "slug":  "pST24eiZoMHVtJseewHcTg",
                          "title":  "“热湍流中自驱动体的主动推进“——徐翱副教授受邀作工程科学学院本学期科学前沿讲座第三讲",

@@ -1,5 +1,22 @@
 [
   {
+    "category": "Research Highlight",
+    "title": "科研进展｜剪切热湍流中的浮力诱导速度下凹机制（JFM）",
+    "title_en": "Research Highlights | Buoyancy-Induced Velocity Dip in Sheared Thermal Turbulence (JFM)",
+    "summary": "Simulations of open mixed convection reveal how large-scale buoyant rolls redistribute Reynolds shear stress, reversing the mean velocity gradient and producing a velocity dip without sidewalls.",
+    "reports": [
+      {
+        "date": "December 4, 2026",
+        "datetime": "2026-12-04",
+        "title": "西工大航空学院/极端力学研究院徐翱在JFM发表论文，揭示剪切热湍流中的浮力诱导速度下凹机制",
+        "source": "极端力学研究院",
+        "image": "./images/news/yPToDLUhRimgOhTh3Ffo8g/cover.jpg",
+        "archive": "yPToDLUhRimgOhTh3Ffo8g",
+        "url": "https://mp.weixin.qq.com/s/yPToDLUhRimgOhTh3Ffo8g"
+      }
+    ]
+  },
+  {
     "category": "Academic Event",
     "title": "学术报告｜国科大科学前沿讲座：热湍流中自驱动体的主动推进",
     "title_en": "Academic Talks | UCAS Science Frontiers Lecture: Active Propulsion of Self-Propelled Bodies in Thermal Turbulence",
