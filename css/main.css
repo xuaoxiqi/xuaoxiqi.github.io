@@ -1968,6 +1968,15 @@ body.page-research nav#navBarBottom {
     .page-research .thermal-soaring-frame { height: 1700px; }
 }
 
+/* Give the animation's title and controls room on narrow phones. */
+@media (max-width: 480px) {
+    .page-research .thermal-soaring-frame {
+        --frame-width: clamp(100%, 320px, 96vw);
+        width: var(--frame-width);
+        margin-inline: calc((100% - var(--frame-width)) / 2);
+    }
+}
+
 #articlePost.page-research a:hover {
     font-weight: inherit;
 }
