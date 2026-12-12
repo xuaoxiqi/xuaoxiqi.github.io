@@ -21,6 +21,7 @@
     <link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/3.0/" />
     
     <link rel="stylesheet" type="text/css" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="all" />
+    <script defer src="{{ '/js/navigation.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     
     {% if page.title == 'Homepage' %}
     <link rel="stylesheet" href="{{ '/css/home.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
@@ -49,68 +50,29 @@
 <body class="page-{{ page_class }}">
     
     <!-- TOP NAVIGATION -->
-    {% if page_class == 'home' %}{% include home-icons.html %}{% endif %}
+    {% include home-icons.html %}
+    {% assign nav_section = page.section | default: page.title | split: '_' | first %}
+    {% assign nav_items = 'Research,Facilities,Teaching,Gallery,News,Publications,About' | split: ',' %}
     <nav id="navBarTop" aria-label="Main navigation">
-        {% if page_class == 'home' %}
         <a class="mobile-home" href="{{ '/' | relative_url }}" aria-label="Home"><svg class="icon" aria-hidden="true"><use href="#icon-house"></use></svg></a>
-        {% endif %}
-        <!-- Left Side: Navigation Links -->
-        <ul class="navBarListLeft" id="site-links">
+        <ul id="site-links">
             <li>
-                {% if page_class == 'home' %}
-                <a href="{{ '/' | relative_url }}" class="active-nav" aria-current="page">
+                <a href="{{ '/' | relative_url }}"{% if page_class == 'home' %} class="active-nav" aria-current="page"{% endif %}>
                     <svg class="icon" aria-hidden="true"><use href="#icon-house"></use></svg>Home
                 </a>
-                {% else %}
-                <a href="{{ '/' | relative_url }}" style="padding: 0;">
-                    <img src="./images/home.png" alt="home" title="Home" class="navDock" height="28" style="display:block;">
-                </a>
-                {% endif %}
             </li>
-            
-            <!-- Research Link -->
+            {% for item in nav_items %}
             <li>
-                <a href="./research.html" class="{% if page.title == 'Research' %}active-nav{% endif %}">Research</a>
+                <a href="{{ item | downcase | prepend: '/' | append: '.html' | relative_url }}"{% if nav_section == item %} class="active-nav" aria-current="{% if page.title == item %}page{% else %}location{% endif %}"{% endif %}>{{ item }}</a>
             </li>
-            
-            <!-- Facilities Link -->
-            <li>
-                <a href="./facilities.html" class="{% if page.title == 'Facilities' %}active-nav{% endif %}">Facilities</a>
-            </li>
-            
-            <!-- Teaching Link -->
-            <li>
-                <a href="./teaching.html" class="{% if page.title == 'Teaching' or page.section == 'Teaching' %}active-nav{% endif %}">Teaching</a>
-            </li>
-            
-            <!-- Gallery Link -->
-            <li>
-                <a href="./gallery.html" class="{% if page.title == 'Gallery' %}active-nav{% endif %}">Gallery</a>
-            </li>
-
-            <!-- News Link -->
-            <li>
-                <a href="./news.html" class="{% if page.title == 'News' %}active-nav{% endif %}">News</a>
-            </li>
-            
-            <!-- Publications Link -->
-            <li>
-                <a href="./publications.html" class="{% if page.title == 'Publications' %}active-nav{% endif %}">Publications</a>
-            </li>
-            
-            <!-- About Link -->
-            <li>
-                <a href="./about.html" class="{% if page.title == 'About' %}active-nav{% endif %}">About</a>
-            </li>
+            {% endfor %}
         </ul>
-        {% if page_class == 'home' %}
-        <a class="nav-email" href="mailto:{{ page.email }}">
-            <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>{{ page.email }}
+        <a class="nav-email" href="mailto:{{ site.email }}">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>{{ site.email }}
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Toggle navigation">
             <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
-        {% endif %}
     </nav>
     
     <!-- PAGE CONTENT INJECTION -->

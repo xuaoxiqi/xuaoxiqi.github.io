@@ -37,15 +37,6 @@ td {
 }
 tr:hover {background-color: #f5f5f5}
 
-nav#navBarTop {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 64px;
-	z-index: 32;	
-}
-
 nav#navBarBottom {
 	position: fixed;
 	bottom: 0;
@@ -392,6 +383,7 @@ div.div0 {
 
 /* === Global Theme (from _layouts/main.html) === */
 :root {
+	--gutter: max(24px, (100% - 1512px) / 2);
 	--primary-rgb: 17, 60, 114; /* #113c72 */
 	--accent-rgb: 26, 110, 209; /* #1a6ed1 */
 	--primary-color: rgb(var(--primary-rgb));
@@ -426,31 +418,114 @@ body {
 	font-family: 'Droid Sans', 'Segoe UI', Tahoma, sans-serif;
 	color: var(--text-dark);
 	margin: 0;
-	padding-top: 80px;
 	padding-bottom: 60px;
 	-webkit-font-smoothing: antialiased;
 }
 
-nav#navBarTop {
-	position: fixed;
+/* Shared header and inline icons */
+#navBarTop .icon, .home-container .icon {
+	width: 1em;
+	height: 1em;
+	flex: none;
+	vertical-align: middle;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	fill: none;
+}
+
+#navBarTop {
+	position: sticky;
 	top: 0;
-	left: 0;
-	width: 100%;
-	height: auto;
-	min-height: 60px;
-	background-color: var(--primary-color) !important;
-	background-image: linear-gradient(105deg, var(--nav-start), #104982 65%, var(--nav-end));
-	box-shadow: 0 2px 9px rgba(14, 54, 100, 0.15);
 	z-index: 1000;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 5px 20px;
-	font-size: 16px;
-	flex-wrap: wrap;
-	opacity: 1;
+	min-height: 64px;
+	padding: 0 var(--gutter);
+	background: linear-gradient(105deg, var(--nav-start), #104982 65%, var(--nav-end)) var(--primary-color);
+	color: var(--text-light);
+	font: 600 16px/1.2 "Segoe UI", Arial, sans-serif;
 }
 
+#site-links {
+	display: flex;
+	align-items: center;
+	gap: clamp(20px, 2.75vw, 41px);
+	margin: 0;
+	padding: 0;
+}
+
+#site-links li { padding: 0; color: inherit; }
+#site-links .icon { font-size: 20px; }
+#navBarTop .nav-email { white-space: nowrap; }
+#navBarTop .nav-email .icon { font-size: 18px; }
+
+#navBarTop a, #navBarTop button {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 64px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+#navBarTop a:is(:hover, :focus-visible, .active-nav) {
+	box-shadow: inset 0 -3px var(--highlight-accent);
+}
+#navBarTop a:hover { background: rgba(255,255,255,.15); }
+#navBarTop :focus-visible { outline: 3px solid #9ce2ff; outline-offset: -3px; }
+#navBarTop .mobile-home, #navBarTop .menu-button { display: none; }
+
+@media (max-width: 1250px) {
+	:root { --gutter: 18px; }
+	#site-links { gap: 20px; }
+}
+
+@media (max-width: 965px) {
+	#navBarTop { min-height: 56px; font-size: 15px; }
+	#navBarTop a, #navBarTop button { min-height: 44px; }
+	#navBarTop.has-menu .mobile-home, #navBarTop.has-menu .menu-button {
+		display: flex;
+		width: 40px;
+		font-size: 22px;
+	}
+	#navBarTop .menu-button { justify-content: flex-end; }
+
+	/* Without JavaScript all destinations remain reachable in normal flow. */
+	#navBarTop:not(.has-menu) { position: static; flex-direction: column; }
+	#site-links {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4px 16px;
+		width: 100%;
+		background: #103d72;
+		padding: 10px var(--gutter) 20px;
+	}
+	#navBarTop.has-menu #site-links {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		max-height: calc(100vh - 56px);
+		overflow-y: auto;
+		box-shadow: 0 12px 18px rgba(var(--primary-rgb), .17);
+	}
+	#navBarTop.has-menu:not(.expanded) #site-links { display: none; }
+}
+
+@media (max-width: 760px) {
+	:root { --gutter: 14px; }
+}
+@media (max-width: 365px) {
+	:root { --gutter: 10px; }
+}
+
+/* Footer */
 .navBarListLeft, .navBarListRight {
 	list-style: none;
 	margin: 0;
@@ -462,9 +537,6 @@ nav#navBarTop {
 	flex-wrap: wrap;
 }
 
-.navBarListLeft { flex-wrap: wrap; }
-
-#navBarTop a,
 #navBarBottom a {
 	color: var(--text-light) !important;
 	text-decoration: none;
@@ -475,15 +547,12 @@ nav#navBarTop {
 	opacity: 0.96;
 }
 
-#navBarTop a:hover,
-#navBarTop a:focus-visible,
 #navBarBottom a:hover {
 	background-color: rgba(255,255,255,0.15) !important;
 	color: #ffffff !important;
 	opacity: 1;
 }
 
-#navBarTop a.active-nav,
 #navBarBottom a.active-nav {
 	color: var(--highlight-active) !important;
 	font-weight: 800 !important;
@@ -521,7 +590,7 @@ nav#navBarBottom {
 #navBarBottom .navBarListRight { color: inherit; }
 
 @media (min-width: 1000px) {
-	nav#navBarTop, nav#navBarBottom { padding-inline: 28px; }
+	nav#navBarBottom { padding-inline: 28px; }
 }
 
 #divPost, .main-container {
@@ -553,19 +622,13 @@ nav#navBarBottom {
 	margin-right: 2%;
 }
 
+@media (min-width: 966px) {
+	/* Keep the header aligned when moving between short and long pages. */
+	html { overflow-y: scroll; }
+	#divPost { margin-top: 40px; }
+}
+
 @media (max-width: 950px) {
-	body {
-		padding-top: 0;
-	}
-
-	nav#navBarTop {
-		position: sticky;
-		justify-content: center;
-		padding: 10px;
-		flex-direction: column;
-		gap: 10px;
-	}
-
 	.navBarListLeft {
 		justify-content: center;
 		gap: 8px;
@@ -576,28 +639,13 @@ nav#navBarBottom {
 		display: flex !important;
 	}
 
-	#navBarTop a,
 	#navBarBottom a { padding: 5px 8px; font-size: 15px; }
-	#navBarTop a.active-nav,
 	#navBarBottom a.active-nav { font-size: 15px !important; }
 }
 
 @media (max-width: 600px) {
-	nav#navBarTop {
-		gap: 6px;
-		padding: 8px;
-	}
-
-	nav#navBarTop .navBarListLeft {
-		gap: 4px;
-	}
-
-	nav#navBarTop .navBarListRight {
-		display: none !important;
-	}
-
-	nav a,
-	nav a.active-nav {
+	nav:where(:not(#navBarTop)) a,
+	nav:where(:not(#navBarTop)) a.active-nav {
 		font-size: 14px !important;
 		padding: 4px 6px;
 	}
