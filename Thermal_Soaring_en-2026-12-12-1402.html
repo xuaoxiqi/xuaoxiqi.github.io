@@ -7,23 +7,23 @@
 <title>Thermal Soaring · Fixed-Wing UAV | Ao Xu</title>
 <meta name="description" content="How can an unpowered aircraft climb? Explore a six-scene flight with synchronized altitude, vertical speed, air-relative and ground tracks, and flight mechanics.">
 <style>
-:root{color-scheme:dark;--bg:#081521;--panel:#102336;--line:#294055;--inset:#0b1c2c;--white:#f1f7fe;--muted:#a6bccd;--soft:#7f9bb1;--teal:#61e4cf;--sky:#8ecafa;--gold:#ffc174;--salmon:#ffa48b;--violet:#c5b2ff;--gap:14px;--num:'Segoe UI',Arial,sans-serif;--pad:19px;--stage:clamp(495px,calc(100dvh - 248px),720px)}
+:root{color-scheme:dark;--bg:#113c72;--panel:#102e54;--line:#2b5079;--inset:#08244b;--white:#f1f7fe;--muted:#b7cde7;--soft:#9bbce3;--accent:#76d4ff;--climb:#7aebc3;--sky:#bdcee3;--gold:#ffc174;--salmon:#ffa48b;--violet:#c5b2ff;--gap:14px;--num:'Segoe UI',Arial,sans-serif;--pad:19px;--stage:clamp(495px,calc(100dvh - 248px),720px)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(100% 80% at 42% 0%,#11293c80,transparent),var(--bg);color:var(--white);font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 #app{max-width:1720px;margin:auto;padding:0 clamp(17px,2.4vw,42px)}
 html:fullscreen #app{max-width:none}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.12vw,34px);font-weight:650;letter-spacing:-.04em;line-height:1.14}h2{font-size:clamp(22px,2vw,31px);line-height:1.18;letter-spacing:-.025em;font-weight:620}h3{font-size:16px;line-height:1.15;font-weight:610;letter-spacing:-.015em}
 button{background:none;border:0;color:inherit;font:inherit;font-weight:560;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border-radius:8px;white-space:nowrap;transition:color .15s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-button:hover{background-color:#223d53;color:white}button:active{filter:brightness(.93)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:hover{background-color:#1f4f84;color:white}button:active{filter:brightness(.93)}
 svg:not(.mark){width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;display:block}svg.defs{position:absolute;width:0;height:0}
 [hidden]{display:none!important}
 header,.brand,.brand>div,nav,.switch,.cardhead,h3,.storyMetrics,.sceneTools,.playrow,.actionbuttons,.timeline,.physical,.mapfoot,.mapfoot>span,.data,.notetop{display:flex;align-items:center}
-header{height:87px;justify-content:space-between;gap:14px}.brand{gap:13px}.brand>div{gap:17px}.mark{width:51px;height:48px}.subtitle{text-transform:uppercase;font-size:11px;font-weight:650;letter-spacing:1.7px;color:#9eb4c8;border-left:1px solid #3b5265;padding:4px 0 4px 17px}
-nav{gap:9px}.round{width:39px;height:39px;color:#cadbe9;border:1px solid var(--line);border-radius:10px;background:#102234}
-.switch{gap:3px;background:#081826;border:1px solid #293e52;border-radius:10px;padding:3px}.switch button{font-size:13px;line-height:1;padding:0 13px;height:31px;border-radius:7px;color:#adc1d2;font-weight:580}
-.switch button[aria-pressed=true]{background:#264355;color:var(--white);box-shadow:inset 0 0 0 1px #39566a}
-.modes{margin-right:5px}.modes button{min-width:92px}.modes button[aria-pressed=true],#rates button[aria-pressed=true]{color:var(--teal);background:#163c43;box-shadow:inset 0 0 0 1px #28555a}
+header{height:87px;justify-content:space-between;gap:14px}.brand{gap:13px}.brand>div{gap:17px}.mark{width:51px;height:48px}.subtitle{text-transform:uppercase;font-size:11px;font-weight:650;letter-spacing:1.7px;color:#cfe2f7;border-left:1px solid #5a86b6;padding:4px 0 4px 17px}
+nav{gap:9px}.round{width:39px;height:39px;color:#e7f2ff;border:1px solid var(--line);border-radius:10px;background:#0b3263}
+.switch{gap:3px;background:#0a274c;border:1px solid #325981;border-radius:10px;padding:3px}.switch button{font-size:13px;line-height:1;padding:0 13px;height:31px;border-radius:7px;color:#b8cee8;font-weight:580}
+.switch button[aria-pressed=true]{background:#1d558d;color:var(--white);box-shadow:inset 0 0 0 1px #3774ac}
+.modes{margin-right:5px}.modes button{min-width:92px}.modes button[aria-pressed=true],#rates button[aria-pressed=true]{color:#fff;background:#175aa4;box-shadow:inset 0 0 0 1px #417eb9}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,30.5%,455px);grid-template-areas:"stage side" "controls controls" "instruments instruments";grid-template-rows:var(--stage) auto auto;column-gap:var(--gap)}
 .panel{border:1px solid var(--line);background:var(--panel);overflow:hidden;min-width:0;border-radius:16px}
 #stage{grid-area:stage;position:relative;isolation:isolate;border-color:#395467;background:#274965;container-type:inline-size}
@@ -43,48 +43,50 @@ canvas{display:block;width:100%;height:100%;min-width:0;min-height:0}
 aside{grid-area:side;display:grid;grid-template-rows:minmax(0,1.09fr) minmax(0,1fr);gap:var(--gap);min-width:0}
 .energy,.track,.panel article{display:flex;flex-direction:column;min-height:0}
 .cardhead{gap:9px;min-width:0;justify-content:space-between;flex-shrink:0}
-h3{gap:8px}h3 svg{color:var(--teal)}
+h3{gap:8px}h3 svg{color:#94c8f6}
 .energy{padding:17px var(--pad) 10px}
 .unit{font-size:13px;color:var(--muted);font-weight:500}
 #formula{display:grid;align-items:center;grid-template-columns:1fr .2fr 1fr .2fr 1.12fr;margin:13px -7px 14px;text-align:center;flex-shrink:0}
 #formula b{font-family:var(--num);font-size:clamp(24px,2.05vw,34px);display:block;line-height:1.13;font-weight:620;letter-spacing:-.025em}
-#formula i{font:400 22px var(--num);color:#91a9be;padding-bottom:18px}
-#formula span{display:block;font-size:12px;margin-top:4px;font-weight:500;color:var(--muted)}.warm{color:var(--gold)}.mint{color:var(--teal)}.ice{color:var(--sky)}.lilac{color:var(--violet)}
+#formula i{font:400 22px var(--num);color:#94b0cf;padding-bottom:18px}
+#formula span{display:block;font-size:12px;margin-top:4px;font-weight:500;color:var(--muted)}.warm{color:var(--gold)}.mint{color:var(--accent)}.ice{color:var(--sky)}.lilac{color:var(--violet)}
 .divider{height:1px;flex-shrink:0;background:var(--line)}.readings{margin:12px 0 6px;justify-content:flex-start}
 .measure{color:#dcebf8;white-space:nowrap;font-size:14px}.measure b{color:var(--white);font-size:18px;font-weight:630}.readings h3{margin-right:2px}
-#gainPill{margin-left:auto;font-size:13px;white-space:nowrap;color:var(--muted)}#gain{color:var(--teal);font-weight:600}
+#gainPill{margin-left:auto;font-size:13px;white-space:nowrap;color:var(--muted)}#gain{color:var(--accent);font-weight:600}
 .chart,.map{position:relative;flex:1;min-height:0}
 #altitude{cursor:crosshair}.chart canvas,.map canvas,#instruments canvas{position:absolute;inset:0}
 .track>.cardhead{margin:12px var(--pad) 9px}.frame{padding:2px;border-radius:8px}.frame button{padding:0 10px;height:25px;font-size:12px}
-.map{margin:0 10px;border:1px solid #213b50;border-radius:10px;overflow:hidden;background:#0a1c2d}
-.mapfoot{padding:9px var(--pad) 12px;color:#bcd0e0;justify-content:space-between;font-size:12px;min-height:37px}
+.map{margin:0 10px;border:1px solid #274c74;border-radius:10px;overflow:hidden;background:#0a2344}
+.mapfoot{padding:9px var(--pad) 12px;color:#b8cfe8;justify-content:space-between;font-size:12px;min-height:37px}
 .mapfoot>span{gap:6px;white-space:nowrap}
 .target,.ring{display:inline-block;width:10px;height:10px;border:1.5px solid var(--gold);border-radius:50%}.target{background:var(--gold);box-shadow:0 0 9px #ffa6496e}.ring{border-color:#d9ebff;background:none}
-#mapWind svg{width:16px;height:16px;color:#99c4df}
+#mapWind svg{width:16px;height:16px;color:#b8dcff}
 .transport{grid-area:controls;margin-top:var(--gap)}
+/* Shared scientific-blue surround. The flight scene has its own palette. */
+.energy,.track,.transport,#instruments article{background:linear-gradient(135deg,#12355f 0%,var(--panel) 68%,#0e2b51 100%);border-color:#305680}
 #chapters{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);padding:0 12px;gap:5px}
-#chapters button{height:48px;color:#a9bfd2;font-size:14px;font-weight:550;gap:10px;border-radius:0;position:relative}
+#chapters button{height:48px;color:#b8cfe8;font-size:14px;font-weight:550;gap:10px;border-radius:0;position:relative}
 #chapters button::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px}
-#chapters button span{font:600 12px var(--num);color:#7e99b2;letter-spacing:.05em}
-#chapters button[aria-current=step]{color:var(--teal);background:linear-gradient(0deg,#53e5ce11,transparent)}
-#chapters button[aria-current=step] span{color:var(--teal)}#chapters button[aria-current=step]::after{background:var(--teal)}
-.playrow{gap:20px;padding:13px 20px}.actionbuttons{gap:9px}.actionbuttons button{width:35px;height:35px;border-radius:50%;color:#c3d6e8}
-.actionbuttons .primary{color:#092732;background:var(--teal);width:40px;height:40px}.primary:hover{background:#85f5df}
+#chapters button span{font:600 12px var(--num);color:#95afce;letter-spacing:.05em}
+#chapters button[aria-current=step]{color:#f4faff;background:linear-gradient(0deg,#55adff21,transparent)}
+#chapters button[aria-current=step] span{color:var(--accent)}#chapters button[aria-current=step]::after{background:var(--accent)}
+.playrow{gap:20px;padding:13px 20px}.actionbuttons{gap:9px}.actionbuttons button{width:35px;height:35px;border-radius:50%;color:#cfe2f7}
+.actionbuttons .primary{color:#062653;background:var(--accent);width:40px;height:40px}.primary:hover{background:#ace4ff}
 .timeline{flex:1;min-width:0;gap:15px;font-size:13px;font-family:var(--num);font-weight:600}.endtime{color:var(--muted)}
-.slider{flex:1;position:relative;height:32px;display:flex;align-items:center}.ticks{inset:0 7px;position:absolute;pointer-events:none}.ticks i{position:absolute;height:9px;width:1px;top:calc(50% - 4.5px);background:#93acbf;z-index:1;opacity:.74}
-#seek{width:100%;height:100%;appearance:none;background:none;margin:0;cursor:pointer;accent-color:var(--teal);touch-action:pan-y}
-#seek::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,var(--teal) var(--done,0%),#304b60 var(--done,0%))}
-#seek::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#edfffc;margin-top:-5px;box-shadow:0 0 0 3px #63ddc944;position:relative;z-index:2}
-#seek::-moz-range-track{height:5px;border-radius:4px;background:#304b60}#seek::-moz-range-progress{background:var(--teal);height:5px}#seek::-moz-range-thumb{background:white;width:14px;height:14px;border:0;border-radius:50%}
+.slider{flex:1;position:relative;height:32px;display:flex;align-items:center}.ticks{inset:0 7px;position:absolute;pointer-events:none}.ticks i{position:absolute;height:9px;width:1px;top:calc(50% - 4.5px);background:#9ebadc;z-index:1;opacity:.74}
+#seek{width:100%;height:100%;appearance:none;background:none;margin:0;cursor:pointer;accent-color:var(--accent);touch-action:pan-y}
+#seek::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--done,0%),#3b6089 var(--done,0%))}
+#seek::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#f2fbff;margin-top:-5px;box-shadow:0 0 0 3px #76d4ff44;position:relative;z-index:2}
+#seek::-moz-range-track{height:5px;border-radius:4px;background:#3b6089}#seek::-moz-range-progress{background:var(--accent);height:5px}#seek::-moz-range-thumb{background:white;width:14px;height:14px;border:0;border-radius:50%}
 #rates button{height:26px;min-width:42px;font-size:13px;padding:0 8px}
-.physical{color:var(--muted);gap:9px;font-size:13px;border-left:1px solid #365168;padding-left:19px;white-space:nowrap}.physical b{font-weight:650;color:var(--white);margin-left:3px}
-#compression{color:#b3cadd;font-size:12px;background:#20384e;min-width:48px;text-align:center;padding:4px 5px;border-radius:6px}
+.physical{color:var(--muted);gap:9px;font-size:13px;border-left:1px solid #325374;padding-left:19px;white-space:nowrap}.physical b{font-weight:650;color:var(--white);margin-left:3px}
+#compression{color:#cfe2f7;font-size:12px;background:#204674;min-width:48px;text-align:center;padding:4px 5px;border-radius:6px}
 #instruments{grid-area:instruments;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
 #instruments article{height:clamp(215px,23dvh,275px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;padding:15px 16px 12px}#instruments h3{font-size:15px}
 #instruments canvas{position:relative}.value{font-weight:620;white-space:nowrap;font-size:14px}
-.data{font-size:12px;justify-content:space-between;color:#adc4d7;gap:5px}.data span{white-space:nowrap}.data b{font-weight:550;color:var(--white)}sub{font-size:75%}
-dialog{background:#102336;padding:0;width:min(590px,94vw);color:#c2d6e7;border:1px solid #3b566b;border-radius:17px;max-height:85dvh;box-shadow:0 25px 90px #010910aa;scrollbar-color:#486076 transparent;overscroll-behavior:contain}
-dialog::backdrop{background:#020b14b5;backdrop-filter:blur(5px)}.notetop{position:sticky;top:0;background:#102336;border-bottom:1px solid var(--line);padding:16px 24px;color:white;justify-content:space-between;z-index:2}.notetop h2{font-size:23px}.notebody{padding:20px 24px 28px;font-size:15px;line-height:1.6}.notebody h3{margin:22px 0 8px;color:var(--teal);font-size:17px}.equation{background:#0b1928;padding:10px;font-size:16px;color:var(--gold);border-radius:8px;text-align:center;margin:12px 0}.notebody p+p{margin-top:12px}kbd{font-size:13px;background:#263c51;padding:1px 5px;color:white;border-radius:3px}
+.data{font-size:12px;justify-content:space-between;color:#bdd6f5;gap:5px}.data span{white-space:nowrap}.data b{font-weight:550;color:var(--white)}sub{font-size:75%}
+dialog{background:#102e54;padding:0;width:min(590px,94vw);color:#cfe2f7;border:1px solid #34618e;border-radius:17px;max-height:85dvh;box-shadow:0 25px 90px #020e25aa;scrollbar-color:#4977ab transparent;overscroll-behavior:contain}
+dialog::backdrop{background:#020e25b5;backdrop-filter:blur(5px)}.notetop{position:sticky;top:0;background:#102e54;border-bottom:1px solid var(--line);padding:16px 24px;color:white;justify-content:space-between;z-index:2}.notetop h2{font-size:23px}.notebody{padding:20px 24px 28px;font-size:15px;line-height:1.6}.notebody h3{margin:22px 0 8px;color:var(--accent);font-size:17px}.equation{background:#092347;padding:10px;font-size:16px;color:var(--gold);border-radius:8px;text-align:center;margin:12px 0}.notebody p+p{margin-top:12px}kbd{font-size:13px;background:#2b4f78;padding:1px 5px;color:white;border-radius:3px}
 @media(min-width:1101px){
  body.advanced{--stage:clamp(450px,calc(77dvh - 292px),620px)}
  body.advanced .energy{padding-top:13px}body.advanced #formula{margin-top:8px;margin-bottom:10px}
@@ -198,8 +200,8 @@ dialog::backdrop{background:#020b14b5;backdrop-filter:blur(5px)}.notetop{positio
 <header>
 <div class="brand">
 <svg class="mark" viewBox="0 0 54 45" fill="none" aria-hidden="true">
-<path d="M45 24C37 35 6 38 5 30 4 22 35 17 40 22 47 30 20 42 10 40" stroke="#54d7c8" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M2 14 22 12 40 4 26 14 13 17Z" fill="#73e6d2"/><path d="M19 13 44 10 51 7 48 12 23 16 7 13Z" fill="#fafdfc"/><path d="M22 14 4 24 13 23 32 14Z" fill="#d5f5fb"/>
+<path d="M45 24C37 35 6 38 5 30 4 22 35 17 40 22 47 30 20 42 10 40" stroke="#76d4ff" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M2 14 22 12 40 4 26 14 13 17Z" fill="#99e0ff"/><path d="M19 13 44 10 51 7 48 12 23 16 7 13Z" fill="#fafdfc"/><path d="M22 14 4 24 13 23 32 14Z" fill="#cfe2f7"/>
 </svg>
 <div><h1>Thermal Soaring</h1><div class="subtitle">Fixed-wing UAV</div></div>
 </div>
@@ -1043,6 +1045,7 @@ const World=(()=>{
 
 
 const Panels=(()=>{
+  const plot={track:'#83fff1',accent:'#76d4ff',soft:'#aec8e5',faint:'#91afd3'};
   const endTau=Flight.times[6];
   const pxTime=(x,w)=>endTau*clamp((x-31)/(w-40));
   function altitude(s){
@@ -1052,24 +1055,24 @@ const Panels=(()=>{
     const X=v=>31+(w-40)*v/endTau,Y=z=>(short?6:9)+(h-(short?23:31))*(744-z)/166;
     const x=X(s.tau),y=Y(s.p[2]),bot=h-(short?17:21);
     for(const z of (h<60?[740,580]:[740,660,580])){
-      path(c,[[31,Y(z)],[w-8,Y(z)]],'#294257',1);
-      label(c,z,22,Y(z),C.soft,11,'right',450);
+      path(c,[[31,Y(z)],[w-8,Y(z)]],'#28496e',1);
+      label(c,z,22,Y(z),plot.soft,11,'right',450);
     }
     for(const sec of [0,60,120,180]){
-      label(c,sec+'s',X(sec),h-(short?6:8),C.soft,11,'center',450);
+      label(c,sec+'s',X(sec),h-(short?6:8),plot.soft,11,'center',450);
     }
-    label(c,'218s',w-1,h-(short?6:8),C.soft,11,'right',450);
+    label(c,'218s',w-1,h-(short?6:8),plot.soft,11,'right',450);
     c.save();c.setLineDash([3,4]);
-    path(c,[[31,Y(620)],[w-8,Y(620)]],'#486274',1);
-    path(c,[[x,4],[x,bot]],'#74e9d591',1);
+    path(c,[[31,Y(620)],[w-8,Y(620)]],'#52789e',1);
+    path(c,[[x,4],[x,bot]],'#76d4ff78',1);
     c.restore();
     const pts=[];
     for(let i=0;i<s.tau*traceHz;i+=2)pts.push([X(trace[i].tau),Y(trace[i].z)]);
     pts.push([x,y]);
-    const grd=c.createLinearGradient(0,0,0,bot);grd.addColorStop(0,'#5ee8d060');grd.addColorStop(1,'#5ee8d00a');
+    const grd=c.createLinearGradient(0,0,0,bot);grd.addColorStop(0,'#57bdff4c');grd.addColorStop(1,'#57bdff0a');
     path(c,[[31,bot],...pts,[x,bot]],null,0,grd,true);
-    path(c,pts,C.mint,2.35);
-    dot(c,x,y,7,'#61e4cf25');dot(c,x,y,3.8,C.mint,'#d1fff9',1.4);
+    path(c,pts,plot.accent,2.35);
+    dot(c,x,y,7,'#76d4ff25');dot(c,x,y,3.8,plot.accent,'#e6f7ff',1.4);
   }
   function map(s,readout){
     const {ctx:c,w,h}=board('map');if(w<50||h<50)return;
@@ -1093,7 +1096,7 @@ const Panels=(()=>{
     const gap=scale*size;
     const [gx,gy]=pt(0,0);
     c.save();
-    c.strokeStyle='#1a3348';c.lineWidth=.85;c.beginPath();
+    c.strokeStyle='#1a3658';c.lineWidth=.85;c.beginPath();
     for(let xx=gx%gap;xx<w;xx+=gap){c.moveTo(xx,0);c.lineTo(xx,h)}
     for(let yy=gy%gap;yy<h;yy+=gap){c.moveTo(0,yy);c.lineTo(w,yy)}
     c.stroke();
@@ -1115,7 +1118,7 @@ const Panels=(()=>{
     for(let i=0;i<s.tau*traceHz;i++){
       const a=trace[i];pts.push(pt(sim.air?a.ax:a.x,a.y));
     }
-    const pos=pt(px,y);pts.push(pos);path(c,pts,'#0618288f',4);path(c,pts,C.mint,1.95);
+    const pos=pt(px,y);pts.push(pos);path(c,pts,'#031630bb',4);path(c,pts,plot.track,1.95);
     if(s.phase===2||s.phase===3){
       const [mx,my]=pt(cx,cy);
       dot(c,mx,my,9,'','#e3efff',1.2);
@@ -1129,10 +1132,10 @@ const Panels=(()=>{
       }
     }
     planeIcon(c,...pos,-s.yaw,clamp(h/235,.63,.89));
-    label(c,'+Y',22,12,C.soft,10,'center',540);
-    path(c,[[22,20],[22,39],[42,39]],C.faint,1.1);label(c,'+X',52,39,C.soft,10);
-    path(c,[[13,h-16],[13,h-12],[13+gap,h-12],[13+gap,h-16]],C.soft,1.3);
-    label(c,size+' m',13+gap/2,h-24,C.soft,10);
+    label(c,'+Y',22,12,plot.soft,10,'center',540);
+    path(c,[[22,20],[22,39],[42,39]],plot.faint,1.1);label(c,'+X',52,39,plot.soft,10);
+    path(c,[[13,h-16],[13,h-12],[13+gap,h-12],[13+gap,h-16]],plot.soft,1.3);
+    label(c,size+' m',13+gap/2,h-24,plot.soft,10);
     if(s.phase===3){
       label(c,'Offset  '+Math.round(readout.offset)+' m',w-10,15,'#ffd18c',12,'right',650,3);
     }else if(!sim.air&&s.phase===2){
@@ -1147,14 +1150,14 @@ const Panels=(()=>{
     const x=w*.27,y=h*.38,len=Math.min(w*.61,169,(h*.62-29)/.40),a=s.alpha*4;
     const center=[x,y],tip=[x+len*Math.cos(a),y+len*Math.sin(a)];
     path(c,[[x-w*.21,y],[x+len+12,y]],'#dceafa',2.4);
-    arrow(c,center,tip,C.mint,2.6,10);
+    arrow(c,center,tip,plot.accent,2.6,10);
     const r=len*.53;
     c.beginPath();c.arc(x,y,r,0,a);c.lineWidth=2;c.strokeStyle=C.gold;c.stroke();
     label(c,'α',x+r+12,y+r*Math.sin(.52*a)+2,C.gold,15);
     label(c,'Chord line',x+len,y-14,C.white,12,'right');
-    label(c,'Vₐ',tip[0]+7,tip[1]+1,C.mint,14,'left');
+    label(c,'Vₐ',tip[0]+7,tip[1]+1,plot.accent,14,'left');
     dot(c,x,y,3.5,C.white);
-    label(c,'Longitudinal section  ·  Angle ×4',w/2,h-12,C.soft,11);
+    label(c,'Longitudinal section  ·  Angle ×4',w/2,h-12,plot.soft,11);
   }
   function velocity(s){
     const {ctx:c,w,h}=board('velview');
@@ -1162,19 +1165,19 @@ const Panels=(()=>{
     const mx=Math.max(G,A,30),scale=Math.min((w-39)/mx,(h-47)/(8*Math.max(s.sink,Math.abs(s.climb),1.2)));
     const y=(h-19)*.49,x=(w-scale*mx)/2;
     const o=[x,y],a=[x+A*scale,y+s.sink*scale*4],b=[x+G*scale,y-s.climb*scale*4];
-    c.save();c.setLineDash([3,4]);path(c,[[8,y],[w-8,y]],'#668298',1);c.restore();
-    arrow(c,o,b,C.violet,3.5,10);arrow(c,o,a,C.mint,2,9);
+    c.save();c.setLineDash([3,4]);path(c,[[8,y],[w-8,y]],'#709ac6',1);c.restore();
+    arrow(c,o,b,C.violet,3.5,10);arrow(c,o,a,plot.accent,2,9);
     if(hypot(a[0]-b[0],a[1]-b[1])>1)arrow(c,a,b,C.gold,2.3,9);
     dot(c,...o,3.1,C.white);
-    label(c,'Vₐ',x+(a[0]-x)*.47,mix(y,a[1],.47)+14,C.mint,14);
+    label(c,'Vₐ',x+(a[0]-x)*.47,mix(y,a[1],.47)+14,plot.accent,14);
     label(c,'Vg',x+(b[0]-x)*.47,mix(y,b[1],.47)-14,C.violet,14);
     label(c,'w',Math.min(w-6,Math.max(a[0],b[0])+9),mix(a[1],b[1],.5),C.gold,13);
-    label(c,'Along-track projection  ·  Vertical ×4',w/2,h-12,C.soft,11);
+    label(c,'Along-track projection  ·  Vertical ×4',w/2,h-12,plot.soft,11);
   }
   function roll(s){
     const {ctx:c,w,h}=board('rollview'),x=w/2,y=h*.5,span=Math.min(w*.395,h*.61);
     const a=s.bank,dx=span*Math.cos(a),dy=span*Math.sin(a);
-    c.save();c.setLineDash([4,4]);path(c,[[6,y],[w-6,y]],'#5d798c',1);c.restore();
+    c.save();c.setLineDash([4,4]);path(c,[[6,y],[w-6,y]],'#739ac9',1);c.restore();
     const a0=[x-dx,y-dy],b0=[x+dx,y+dy];
     path(c,[a0,b0],'#edf4fa',5);c.save();c.translate(x,y);c.rotate(a);
     path(c,[[0,0],[0,-14]],'#bcd4e6',3);path(c,[[-19,-12],[19,-12]],'#bcd4e6',2);c.restore();
@@ -1182,21 +1185,21 @@ const Panels=(()=>{
     const v1=[x+v*Math.sin(a),y-v*Math.cos(a)],v2=[x,y+v*.95];
     arrow(c,[x,y],v1,C.sky,2.5,9);arrow(c,[x,y],v2,C.gold,2.5,9);
     label(c,'Lift',v1[0]+9,v1[1],C.sky,12,'left');label(c,'mg',x+10,v2[1]-1,C.gold,12,'left');
-    dot(c,x,y,6,'#d4e5f1');dot(c,x,y,3,'#25506c');
+    dot(c,x,y,6,'#d4e5f1');dot(c,x,y,3,'#29578f');
   }
   function yaw(s){
     const {ctx:c,w,h}=board('yawview'),x=w/2,y=h*.52,r=Math.min(w*.31,h*.414);
-    dot(c,x,y,r,'#0e1f31','#365269',1);
+    dot(c,x,y,r,'#092145','#365d88',1);
     for(let i=0;i<24;i++){
       const a=i*PI/12,p=n=>[x+r*n*Math.cos(a),y+r*n*Math.sin(a)];
-      path(c,[p(i%6?.93:.83),p(1)],'#5b7e94',1);
+      path(c,[p(i%6?.93:.83),p(1)],'#638ab4',1);
     }
     const course=Math.atan2(s.v[1],s.v[0]);
     planeIcon(c,x,y,-s.yaw,r*.031,'#c6d8e6');
     const tip=a=>[x+r*Math.cos(a),y-r*Math.sin(a)];
     arrow(c,[x,y],tip(course),C.violet,3.3,10);
-    arrow(c,[x,y],tip(s.yaw),C.mint,2,8);
-    label(c,'+X',x+r+17,y,C.soft,11);label(c,'+Y',x+16,y-r-1,C.soft,11);
+    arrow(c,[x,y],tip(s.yaw),plot.accent,2,8);
+    label(c,'+X',x+r+17,y,plot.soft,11);label(c,'+Y',x+16,y-r-1,plot.soft,11);
   }
   function draw(s,readout){altitude(s);map(s,readout);if(sim.advanced){pitch(s);velocity(s);roll(s);yaw(s)}}
   return {draw,pxTime};
@@ -1213,7 +1216,10 @@ const Story=(()=>{
   const set=(id,v)=>{const el=$(id);if(el.textContent!==v)el.textContent=v};
   const pressed=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
   const icon=(id,name)=>$(id).querySelector('use').setAttribute('href','#'+name);
-  const color=(id,v)=>$(id).style.color=v<-.00499?C.coral:C.mint;
+  const color=(id,v)=>{
+    const value=Number(v.toFixed(id==='gain'?1:2));
+    $(id).style.color=value>0?'var(--climb)':value<0?'var(--salmon)':'var(--white)';
+  };
   function live(s,force,ms){
     if(lastScene!==s.phase){
       lastScene=s.phase;force=true;

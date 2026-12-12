@@ -1972,6 +1972,41 @@ body.page-research nav#navBarBottom {
     line-height: 1.5;
 }
 
+.page-research .thermal-soaring-links,
+.page-research .thermal-soaring-links > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 14px;
+}
+
+.page-research .thermal-soaring-links {
+    column-gap: 32px;
+    margin: 0 0 14px;
+    font-size: 0.94rem;
+}
+
+.page-research .thermal-soaring-links strong {
+    color: var(--primary-color);
+    min-width: 7em;
+}
+
+#articlePost .thermal-soaring-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    border: 0;
+    color: var(--link-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--accent-border);
+}
+
+#articlePost .thermal-soaring-links a:hover {
+    text-decoration-color: currentColor;
+}
+
 .page-research .thermal-soaring-frame {
     display: block;
     width: 100%;
