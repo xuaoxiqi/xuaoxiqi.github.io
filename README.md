@@ -1,17 +1,15 @@
 ## Thermal Soaring Animation
 
-Use one Beijing time stamp for each release. Place the standalone HTML files
-and narrated videos in the repository root with these names.
+Publish only the interactive HTML files in the repository root. Use one
+Beijing time stamp for the two language versions.
 
 - `Thermal_Soaring_en-YYYY-MM-DD-HHmm.html`
 - `Thermal_Soaring_zh-YYYY-MM-DD-HHmm.html`
-- `Thermal_Soaring_en-YYYY-MM-DD-HHmm.mp4`
-- `Thermal_Soaring_zh-YYYY-MM-DD-HHmm.mp4`
 
 For example, use `Thermal_Soaring_en-2026-12-12-1402.html` for the English
 animation. Keep both HTML files free of YAML front matter. Jekyll embeds the
-newest English animation on `research.html` and links the available files
-with the same time stamp. Remove superseded files when publishing a release.
+newest English animation on `research.html` and links the Chinese version
+when it has the same time stamp. Remove superseded files when publishing.
 
 The local `_/preview-research.cjs` preview also discovers versions on each page
 request, so refreshing the page picks up newly added files. Opening the raw

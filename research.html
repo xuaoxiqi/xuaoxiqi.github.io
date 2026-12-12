@@ -383,8 +383,6 @@ hero_stats:
                 {%- endfor %}
                 {% if soaring_path != '' %}
                 {% assign soaring_zh = soaring_path | replace: '_en-', '_zh-' %}
-                {% assign video_en = soaring_path | replace: '.html', '.mp4' %}
-                {% assign video_zh = soaring_zh | replace: '.html', '.mp4' %}
                 <div class="thermal-soaring-links">
                     <span>
                         <strong>Interactive</strong>
@@ -393,17 +391,6 @@ hero_stats:
                         <a href="{{ soaring_zh | relative_url }}" lang="zh-CN" aria-label="中文交互动画" target="_blank" rel="noopener">中文</a>
                         {% endif %}
                     </span>
-                    {% if soaring_files contains video_en or soaring_files contains video_zh %}
-                    <span>
-                        <strong>Narrated MP4</strong>
-                        {% if soaring_files contains video_en %}
-                        <a href="{{ video_en | relative_url }}" aria-label="MP4 with English narration" target="_blank" rel="noopener">English</a>
-                        {% endif %}
-                        {% if soaring_files contains video_zh %}
-                        <a href="{{ video_zh | relative_url }}" lang="zh-CN" aria-label="中文配音 MP4" target="_blank" rel="noopener">中文</a>
-                        {% endif %}
-                    </span>
-                    {% endif %}
                 </div>
                 <iframe class="thermal-soaring-frame" src="{{ soaring_path | relative_url }}"
                 title="Thermal soaring: gliding, thermal entry, circling ascent, and flight control"

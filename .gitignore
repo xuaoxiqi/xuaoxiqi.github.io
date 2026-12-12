@@ -1,3 +1,7 @@
 _/
 _site/
 *.asv
+
+# Keep thermal soaring videos and editable scenes out of public releases.
+Thermal_Soaring_*.mp4
+Thermal_Soaring_*.blend*
