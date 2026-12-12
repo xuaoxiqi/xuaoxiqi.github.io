@@ -3,106 +3,156 @@ layout: main
 description: 徐翱（Ao Xu）是西北工业大学流体力学教师，主要研究湍流结构与输运、计算流体力学及数据驱动流体力学。
 title: Homepage
 seo_title: 徐翱 (Ao Xu) | 西北工业大学 | 流体力学、湍流与传热
+email: axu@nwpu.edu.cn
+featured_papers:
+  - title: Learning to traverse convective flows at moderate to high Rayleigh numbers
+    caption: Traversing convective flows
+    year: 2026
+    link: https://doi.org/10.1017/jfm.2026.11802
+    image: 046_JFM2026_LearningTraverseConvective.jpg
+    view: trajectory
+    alt: A trajectory through a convective flow field
+  - title: Temporal modulation on mixed convection in turbulent channels
+    caption: Mixed convection in channels
+    year: 2025
+    link: https://doi.org/10.1017/jfm.2025.22
+    image: 042_JFM2025_TemporalModulationMixed.jpg
+    view: structures
+    alt: Three-dimensional turbulent structures in a channel with mixed convection
+  - title: Wall-modelled large-eddy simulation of turbulent channel flow with unstable stratification
+    caption: Wall-modelled LES
+    year: 2026
+    accepted: true
+    link: https://arxiv.org/abs/2609.23311
+    image: 048_JFM2026_WallModelledLarge.jpg
+    view: structures
+    alt: Large-eddy simulation of turbulent structures in an unstably stratified channel
+  - title: Buoyancy-induced velocity dip in turbulent open Poiseuille–Rayleigh–Bénard convection
+    caption: Buoyancy-induced velocity dip
+    year: 2026
+    link: https://doi.org/10.1017/jfm.2026.12291
+    image: 047_JFM2026_BuoyancyInducedVelocity.jpg
+    view: convection
+    alt: Buoyancy-driven flow structures in an open channel
+  - title: Particle transport and deposition in wall-sheared thermal turbulence
+    caption: Particle transport and deposition
+    year: 2024
+    link: https://doi.org/10.1017/jfm.2024.936
+    image: 041_JFM2024_ParticleTransportDeposition.jpg
+    view: particles
+    alt: Particle distribution in a wall-sheared turbulent temperature field
 ---
 
-<div itemscope itemtype="https://schema.org/Person" itemid="https://xuaoxiqi.github.io/#person" class="home-container page-home">
-    
-    <!-- LEFT SIDEBAR -->
-    <aside class="sidebar">
-        <img src="./images/Ao Xu.jpg" alt="Ao Xu (徐翱)" class="profile-photo" itemprop="image">
-        
-        <h1 class="profile-name" itemprop="name">Ao Xu (徐翱)</h1>
-        <meta itemprop="alternateName" content="徐翱">
-        <div class="profile-title" itemprop="jobTitle">Associate Professor</div>
-        
-        <!-- Editor Role -->
-        <div class="profile-role-badge">
-            Associate Editor<br>
-            <span style="font-weight:normal; font-size:11px;">Int. J. Heat Mass Transf.</span>
+<main class="home-container" itemscope itemtype="https://schema.org/Person" itemid="https://xuaoxiqi.github.io/#person">
+    <aside class="sidebar" aria-label="Profile">
+        <div class="profile">
+            <img class="profile-photo" src="./images/Ao Xu.jpg" alt="Ao Xu (徐翱)" itemprop="image" width="166" height="166">
+            <div class="bio">
+                <h1><span itemprop="name">Ao Xu</span> <span lang="zh-CN" itemprop="alternateName">徐翱</span></h1>
+                <div class="position" itemprop="jobTitle">Associate Professor of Fluid Mechanics</div>
+                <div class="affiliation" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                    <div itemprop="department">Institute of Extreme Mechanics</div>
+                    <div itemprop="name">Northwestern Polytechnical University</div>
+                </div>
+                <a class="profile-email" itemprop="email" href="mailto:{{ page.email }}">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>{{ page.email }}
+                </a>
+            </div>
+            <a class="editor" itemprop="subjectOf" href="https://www.journals.elsevier.com/international-journal-of-heat-and-mass-transfer/editorial-board" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#icon-book-open"></use></svg> Associate Editor
+                <em>International Journal of Heat and Mass Transfer</em>
+            </a>
         </div>
-        
-        <!-- Updated Affiliation per Screenshot -->
-        <div class="profile-affil" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-            <div itemprop="department">Institute of Extreme Mechanics</div>
-            <div itemprop="name">Northwestern Polytechnical University</div>
-        </div>
-
-        <div style="font-weight:bold; color:var(--primary-color); margin-bottom:15px; text-align:left; font-size:15px;">Quick Links</div>
-        <ul class="quick-links">
-            <li><a href="./research.html"><span class="link-icon">🚀</span> Research Projects</a></li>
-            <li><a href="./publications.html"><span class="link-icon">📄</span> Publications</a></li>
-            <li><a href="./news.html"><span class="link-icon">📰</span> News &amp; Media</a></li>
-            <li><a href="./teaching.html"><span class="link-icon">🎓</span> Teaching & Students</a></li>
-            <li><a href="./about.html"><span class="link-icon">📬</span> Contact Info</a></li>
-        </ul>
-
-        <div class="map-container">
-            <script async type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?d=cHepENClALwVYxbtmmjC4Ecrm4OT_EcUvLWypPKKp5o&cl=ffffff&w=a"></script>
-        </div>
+        <section class="profiles" aria-labelledby="academic-profiles">
+            <h2 id="academic-profiles"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>Academic Profiles</h2>
+            <ul class="identity-links">
+                <li><a itemprop="sameAs" href="https://scholar.google.com/citations?user=HO_Bf4IAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/googleScholar.png" alt=""><span>Google Scholar</span></a></li>
+                <li><a itemprop="sameAs" href="https://www.scopus.com/authid/detail.uri?authorId=56828706500" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/Scopus.png" alt=""><span>Scopus</span></a></li>
+                <li><a itemprop="sameAs" href="https://www.webofscience.com/wos/author/rid/J-4000-2015" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/Researcher.jpg" alt=""><span>Web of Science</span></a></li>
+                <li><a itemprop="sameAs" href="https://orcid.org/0000-0003-0648-2701" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--orcid" aria-hidden="true">iD</span><span>ORCID</span></a></li>
+                <li><a itemprop="sameAs" href="https://teacher.nwpu.edu.cn/aoxu.html" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--npu" aria-hidden="true">NPU</span><span>NPU Faculty</span></a></li>
+                <li><a itemprop="sameAs" href="https://iem.nwpu.edu.cn/info/1030/1090.htm" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--iem" aria-hidden="true">IEM</span><span>IEM Faculty</span></a></li>
+                <li><a itemprop="sameAs" href="https://github.com/xuaoxiqi" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/github.png" alt=""><span>GitHub</span></a></li>
+                <li><a itemprop="sameAs" href="https://www.linkedin.com/in/ao-xu-a29a7230" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/linkedin.png" alt=""><span>LinkedIn</span></a></li>
+            </ul>
+        </section>
     </aside>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
+        <section class="research-hero" aria-labelledby="research-interests">
+            <div class="hero-copy">
+                <h2 id="research-interests"><svg class="icon" aria-hidden="true"><use href="#icon-waves"></use></svg>Research Interests</h2>
+                <p>I investigate how shear and buoyancy organize turbulence, how the resulting flow structures transport inertial particles, and how autonomous agents sense and exploit these structures.</p>
+                <div class="interest-tags">
+                    <a href="./research.html#research-interests">Fluid Mechanics</a>
+                    <a href="./research.html#research-interests">Heat Transfer</a>
+                    <a href="./research.html#research-interests">Multiscale Modeling</a>
+                    <a href="./research.html#research-interests">Lattice Boltzmann Method</a>
+                    <a href="./research.html#research-interests">High-Performance Computing</a>
+                </div>
+                <div class="actions">
+                    <a class="projects" href="./research.html">Research projects <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                    <a href="./publications.html">Publications <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                </div>
+            </div>
 
-        <section class="home-profiles-card" aria-label="Academic profiles">
-            <nav class="identity-links" aria-label="Academic and professional profiles">
-                <span class="identity-links__label">Academic Profiles</span>
-                <ul>
-                    <li><a itemprop="sameAs" href="https://scholar.google.com/citations?user=HO_Bf4IAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/googleScholar.png" alt=""><span>Google Scholar</span></a></li>
-                    <li><a itemprop="sameAs" href="https://www.scopus.com/authid/detail.uri?authorId=56828706500" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/Scopus.png" alt=""><span>Scopus</span></a></li>
-                    <li><a itemprop="sameAs" href="https://www.webofscience.com/wos/author/rid/J-4000-2015" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/Researcher.jpg" alt=""><span>Web of Science</span></a></li>
-                    <li><a itemprop="sameAs" href="https://orcid.org/0000-0003-0648-2701" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--orcid" aria-hidden="true">iD</span><span>ORCID</span></a></li>
-                    <li><a itemprop="sameAs" href="https://teacher.nwpu.edu.cn/aoxu.html" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--npu" aria-hidden="true">NPU</span><span>NPU Faculty Page</span></a></li>
-                    <li><a itemprop="sameAs" href="https://iem.nwpu.edu.cn/info/1030/1090.htm" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--iem" aria-hidden="true">IEM</span><span>IEM Faculty Page</span></a></li>
-                    <li><a itemprop="sameAs" href="https://github.com/xuaoxiqi" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/github.png" alt=""><span>GitHub</span></a></li>
-                    <li><a itemprop="sameAs" href="https://www.linkedin.com/in/ao-xu-a29a7230" target="_blank" rel="noopener noreferrer"><img class="identity-link__icon" src="./images/linkedin.png" alt=""><span>LinkedIn</span></a></li>
-                    <li><a itemprop="subjectOf" href="https://www.journals.elsevier.com/international-journal-of-heat-and-mass-transfer/editorial-board" target="_blank" rel="noopener noreferrer"><span class="identity-link__icon identity-link__mark identity-link__mark--ijhmt" aria-hidden="true">IJ</span><span>IJHMT Editorial Board</span></a></li>
-                </ul>
-            </nav>
+            <div class="hero-art" role="region" aria-roledescription="carousel" aria-label="Selected Journal of Fluid Mechanics papers">
+                <div id="featured-papers" aria-live="polite" aria-atomic="true">
+                    {% for paper in page.featured_papers %}
+                    <figure class="hero-figure {{ paper.view }}"{% unless forloop.first %} hidden{% endunless %}>
+                        <img src="./images/abstract/{{ paper.image }}" alt="{{ paper.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+                        <figcaption>
+                            <a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer"
+                               title="{{ paper.title | escape }}" aria-label="{{ paper.title | escape }}, Journal of Fluid Mechanics, {{ paper.year }}{% if paper.accepted %}, accepted, preprint{% endif %}">
+                                <span>{{ paper.caption }}</span>
+                                <span>· <i>J. Fluid Mech.</i> ({{ paper.year }}{% if paper.accepted %}, accepted{% endif %})</span>
+                                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                            </a>
+                        </figcaption>
+                    </figure>
+                    {% endfor %}
+                </div>
+                <div class="hero-controls" hidden>
+                    <button type="button" class="hero-prev" aria-label="Previous graphical abstract" aria-controls="featured-papers">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+                    </button>
+                    <span class="count" aria-hidden="true"></span>
+                    <button type="button" class="hero-next" aria-label="Next graphical abstract" aria-controls="featured-papers">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+                    </button>
+                </div>
+            </div>
         </section>
-        
-        <!-- Education -->
-        <h2>Education</h2>
-        <ul class="edu-list">
-            <li class="edu-item">
-                <div class="edu-icon">🎓</div>
-                <div class="edu-details">
-                    <h4><a href="https://hkust.edu.hk/" target="_blank" rel="noopener noreferrer">The Hong Kong University of Science and Technology (HKUST)</a></h4>
-                    <span class="edu-degree">Ph.D., Mechanical Engineering</span>
-                    <div class="edu-year">2013 - 2017</div>
-                </div>
-            </li>
-            <li class="edu-item">
-                <div class="edu-icon">🎓</div>
-                <div class="edu-details">
-                    <h4><a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a></h4>
-                    <span class="edu-degree">B.S., Theoretical and Applied Mechanics</span>
-                    <div class="edu-year">2009 - 2013</div>
-                </div>
-            </li>
-        </ul>
 
-        <!-- Research Interests -->
-        <h2>Research Interests</h2>
-        <div class="interest-tags">
-            <a href="./research.html" class="int-tag">Fluid Mechanics</a>
-            <a href="./research.html" class="int-tag">Heat Transfer</a>
-            <a href="./research.html" class="int-tag">Multiscale Modeling</a>
-            <a href="./research.html" class="int-tag">Lattice Boltzmann Method</a>
-            <a href="./research.html" class="int-tag">High Performance Computing</a>
-        </div>
+        <section class="education">
+            <h2><svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg>Education</h2>
+            <ul class="edu-list">
+                <li>
+                    <span class="year">2013–2017</span>
+                    <strong>Ph.D., Mechanical Engineering</strong>
+                    <a href="https://hkust.edu.hk/" target="_blank" rel="noopener noreferrer">The Hong Kong University of Science and Technology (HKUST)</a>
+                </li>
+                <li>
+                    <span class="year">2009–2013</span>
+                    <strong>B.S., Theoretical and Applied Mechanics</strong>
+                    <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a>
+                </li>
+            </ul>
+        </section>
 
-        <!-- Honors -->
-        <h2>Honors and Awards</h2>
-        <ul class="award-list">
-            <li class="award-item">Shaanxi Sanqin Talent Special Support Plan for Young Top Talents (2025)</li>
-            <li class="award-item">Acta Mechanica Sinica Best Paper Award among the papers during 1985-2025 (2025)</li>
-            <li class="award-item">First Prize of the Outstanding Scientific and Technological Research Achievement Award of Shaanxi Higher Education Institutions (Rank 2, 2024)</li>
-            <li class="award-item">Young Elite Scientists Sponsorship Program by the China Association for Science and Technology (2023)</li>
-            <li class="award-item">World's Top 2% of Scientists list by Stanford University (2022, 2023)</li>
-        </ul>
+        <section class="honors">
+            <h2><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg>Honors and Awards</h2>
+            <ul class="award-list">
+                <li><span class="year">2025</span><span>Shaanxi Sanqin Talent Special Support Plan for Young Top Talents</span></li>
+                <li><span class="year">2025</span><span><em>Acta Mechanica Sinica</em> Best Paper Award for papers published in 1985–2025</span></li>
+                <li><span class="year">2024</span><span>First Prize, Outstanding Scientific and Technological Research Achievement Award of Shaanxi Higher Education Institutions (Rank 2)</span></li>
+                <li><span class="year">2023</span><span>Young Elite Scientists Sponsorship Program, China Association for Science and Technology</span></li>
+                <li><span class="year">2022–23</span><span>World’s Top 2% of Scientists, Stanford University</span></li>
+            </ul>
+        </section>
+    </div>
 
-    </main>
-</div>
-
-<div class="div0"></div>
+    <div class="map-container">
+        <script async type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?d=cHepENClALwVYxbtmmjC4Ecrm4OT_EcUvLWypPKKp5o&cl=ffffff&w=a"></script>
+    </div>
+</main>

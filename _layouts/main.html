@@ -22,7 +22,12 @@
     
     <link rel="stylesheet" type="text/css" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="all" />
     
+    {% if page.title == 'Homepage' %}
+    <link rel="stylesheet" href="{{ '/css/home.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    <script defer src="{{ '/js/home.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    {% else %}
     <link rel='stylesheet' type='text/css' href='https://fonts.googleapis.com/css?family=Droid+Sans:400,700' />
+    {% endif %}
 
     <!-- Global theme styles live in css/main.css -->
 
@@ -44,14 +49,23 @@
 <body class="page-{{ page_class }}">
     
     <!-- TOP NAVIGATION -->
-    <nav id="navBarTop">
+    {% if page_class == 'home' %}{% include home-icons.html %}{% endif %}
+    <nav id="navBarTop" aria-label="Main navigation">
+        {% if page_class == 'home' %}
+        <a class="mobile-home" href="{{ '/' | relative_url }}" aria-label="Home"><svg class="icon" aria-hidden="true"><use href="#icon-house"></use></svg></a>
+        {% endif %}
         <!-- Left Side: Navigation Links -->
-        <ul class="navBarListLeft">
+        <ul class="navBarListLeft" id="site-links">
             <li>
-                <!-- Check if page title is Homepage to set active class -->
-                <a href="{{ '/' | relative_url }}" style="padding: 0;" class="{% if page.title == 'Homepage' %}active-nav{% endif %}">
+                {% if page_class == 'home' %}
+                <a href="{{ '/' | relative_url }}" class="active-nav" aria-current="page">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-house"></use></svg>Home
+                </a>
+                {% else %}
+                <a href="{{ '/' | relative_url }}" style="padding: 0;">
                     <img src="./images/home.png" alt="home" title="Home" class="navDock" height="28" style="display:block;">
                 </a>
+                {% endif %}
             </li>
             
             <!-- Research Link -->
@@ -89,6 +103,14 @@
                 <a href="./about.html" class="{% if page.title == 'About' %}active-nav{% endif %}">About</a>
             </li>
         </ul>
+        {% if page_class == 'home' %}
+        <a class="nav-email" href="mailto:{{ page.email }}">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>{{ page.email }}
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Toggle navigation">
+            <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+        {% endif %}
     </nav>
     
     <!-- PAGE CONTENT INJECTION -->
@@ -118,6 +140,13 @@
     </script>
     
     <!-- BOTTOM NAVIGATION / FOOTER -->
+    {% if page_class == 'home' %}
+    <footer id="navBarBottom">
+        <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu (徐翱)</span>
+        <span>Discussion on multiscale transport phenomena is welcomed.</span>
+        <span>Last updated {{ site.time | date: '%B %Y' }}</span>
+    </footer>
+    {% else %}
     <nav id="navBarBottom">
         <div class="navBarListLeft">            
             <div>    
@@ -131,6 +160,7 @@
             </div>
         </div>
     </nav>
+    {% endif %}
     
 </body>
 </html>
