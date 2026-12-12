@@ -1695,7 +1695,7 @@ body.page-research nav#navBarBottom {
 }
 
 .rd-base .rd-label { font-size: clamp(12px, 3.15cqw, 15px); }
-.rd-base .rd-temp { font: italic clamp(13px, 4cqw, 20px)/1 Cambria, Georgia, serif; }
+.rd-base .rd-temp, .rd-base .rd-variable { font: italic clamp(13px, 4cqw, 20px)/1 Cambria, Georgia, serif; }
 .rd-temp sub { font-size: .74em; }
 .rd-ground { color: #76461c; font-size: clamp(11.7px, 2.78cqw, 15px); font-weight: 500; }
 .rd-short { display: none; }
