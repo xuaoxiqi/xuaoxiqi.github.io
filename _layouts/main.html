@@ -24,6 +24,7 @@
     <script defer src="{{ '/js/navigation.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     
     {% if page.title == 'Homepage' %}
+    {% include home-person.html %}
     <link rel="stylesheet" href="{{ '/css/home.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     <script defer src="{{ '/js/home.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     {% else %}
