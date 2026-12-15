@@ -177,7 +177,6 @@ footer#navBarBottom {
     color: white;
 }
 .identity-link__mark--npu { background: #23558a; }
-.identity-link__mark--iem { background: #17766d; }
 .identity-link__mark--orcid { background: #91bb1e; border-radius: 50%; font-size: 12px; }
 
 .map-container { grid-column: 1; width: 100%; max-width: 364px; justify-self: center; }
