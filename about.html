@@ -1,23 +1,18 @@
 ---
 layout: main
-description: Profile of Ao Xu (徐翱), Associate Professor of fluid mechanics at Northwestern Polytechnical University, with education, research, teaching, and editorial service.
+description: Profile of Ao Xu (徐翱), tenured Associate Professor of Fluid Mechanics at Northwestern Polytechnical University, with research, teaching, editorial service, and contact information.
 title: About
 seo_title: 徐翱 (Ao Xu) | Biography | Northwestern Polytechnical University
-hero_eyebrow: Profile & Contact
-hero_title: About Ao Xu (徐翱)
-hero_intro: Associate Professor of fluid mechanics at Northwestern Polytechnical University
-hero_meta:
-  - Associate Editor of the International Journal of Heat and Mass Transfer
-hero_mark: A
+license: https://creativecommons.org/licenses/by/4.0/
 hero_stats:
-  - value: "25"
-    label: H-Index (Scopus)
-  - value: "2,100+"
-    label: Citations
   - value: "49"
     label: Publications
   - value: "29"
-    label: 1st/Corr. Author
+    label: First or corresponding author
+  - value: "2,100+"
+    label: Citations
+  - value: "25"
+    label: h-index (Scopus)
 ---
 
 <script type="application/ld+json">
@@ -79,15 +74,36 @@ hero_stats:
 }
 </script>
 
-<div id="divPost">
+<main class="about">
+    <header class="about-hero" id="profile">
+        <div class="about-inner">
+            <div class="portrait">
+                <img src="./images/Ao%20Xu.jpg" alt="Ao Xu (徐翱)" width="189" height="189">
+            </div>
+            <div>
+                <h1>Ao Xu <span lang="zh-CN">徐翱</span></h1>
+                <p class="position">Tenured Associate Professor of Fluid Mechanics</p>
+                <p class="affiliation">Northwestern Polytechnical University</p>
+                <ul class="profile-links" aria-label="Academic profiles">
+                    <li><a href="https://scholar.google.com/citations?user=HO_Bf4IAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></li>
+                    <li><a href="https://orcid.org/0000-0003-0648-2701" target="_blank" rel="noopener noreferrer">ORCID <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></li>
+                    <li><a href="https://www.scopus.com/authid/detail.uri?authorId=56828706500" target="_blank" rel="noopener noreferrer">Scopus <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
 
-    <article id="articlePost" class="page-about">
+    <dl class="about-inner about-card about-stats" aria-label="Publication and citation metrics">
+        {% for stat in page.hero_stats %}
+        <div>
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+        </div>
+        {% endfor %}
+    </dl>
 
-    {% include page-hero.html %}
-    
-    <!-- English Biography -->
-    <!-- English Text -->
-    <div class="bio-card bio-text">
+    <section class="about-inner about-card biography" aria-labelledby="biography">
+        <h2 id="biography">Biography</h2>
         <p>
             <strong>Dr. Ao Xu</strong> is a tenured Associate Professor of Fluid Mechanics at Northwestern Polytechnical University (NPU).
             He received his B.S. in Theoretical and Applied Mechanics from the University of Science and Technology of China (USTC) in 2013
@@ -95,92 +111,41 @@ hero_stats:
         </p>
         <p>
             His research centers on fundamental turbulence physics and coupled heat and mass transport, with particular emphasis on numerical modeling via the lattice Boltzmann method (LBM) and high-performance computing.
+        </p>
+        <p>
             He has published 49 peer-reviewed journal articles (29 as sole first or corresponding author), including 8 in the <em>Journal of Fluid Mechanics</em>, 2 in <em>Physical Review Fluids</em>, 6 in <em>Physics of Fluids</em>, and 7 in the <em>International Journal of Heat and Mass Transfer</em>.
             His invited review on the lattice Boltzmann method in <em>Acta Mechanica Sinica</em> was selected as a 40th Anniversary Excellent Paper.
         </p>
         <p>
             His work has been supported by the National Natural Science Foundation of China (NSFC) and recognized by the Young Elite Scientists Sponsorship Program of CAST (2023) as well as the World's Top 2% Scientists list (2022, 2023).
             He currently serves as an Associate Editor for the <em>International Journal of Heat and Mass Transfer</em> (Elsevier).
-            He welcomes inquiries regarding research collaborations and prospective international Ph.D. or postdoctoral positions.
         </p>
-    </div>
+    </section>
 
-    <!-- Chinese Biography (Original Content Preserved) -->
-    <div class="bio-card">
-        <p class="cn-text">
-            <strong>徐翱</strong>，西北工业大学长聘副教授。
-            2013年于中国科学技术大学获理论与应用力学学士学位，2017年于香港科技大学获机械工程学博士学位。
-            现围绕流体力学核心问题“湍流结构与输运”开展基础研究。
-            共发表SCI论文49篇（其中唯一第一作者或唯一通讯作者论文29篇），SCI他引2102次，H指数25；
-            论文引用者包括中、美、英等国的院士13位、APS/ASME/AIAA等国际知名学会的会士15位。
-            作为唯一第一作者或唯一通讯作者发表《Journal of Fluid Mechanics》8篇、《Physical Review Fluids》2篇、《Physics of Fluids》6篇、《International Journal of Heat and Mass Transfer》7篇；
-            受邀为中国力学学会旗舰期刊《Acta Mechanica Sinica》撰写关于格子玻尔兹曼数值模拟方法及其应用的综述文章，并入选AMS创刊40周年优秀论文。
-            主持国家自然科学基金面上项目和青年项目、国防科工局某重大工程青年项目、国防科技重点实验室基金等科研项目。
-            入选中国科协青年人才托举工程（2023）、中国力学学会青年人才蓄水池项目（2021）、陕西省三秦英才特殊支持计划青年拔尖人才（2025）、西北工业大学翱翔新星人才计划（2021），
-            获陕西高等学校科学技术研究优秀成果奖一等奖（第二完成人，2024）、西北工业大学优秀青年教师一等奖（2023），
-            进入全球前2%顶尖科学家榜单（2022、2023年度科学影响力排行榜）。
-            在中国力学大会-2025（流体力学分会场）、第十二届和第十三届全国流体力学学术会议（湍流与稳定性分会场）做邀请报告。
-            现任国际期刊《International Journal of Heat and Mass Transfer》副编辑（Associate Editor）。
-        </p>
-        <p class="cn-text cn-teaching-text">         教学方面，长期承担流体力学与连续介质力学相关本科生、研究生课程教学，担任《黏性流体力学》课程负责人，承担力学拔尖班《张量分析》《连续介质力学》《流体力学贯通课—流体力学基础》3门核心课程教学，为学校“力学拔尖学生培养基地2.0”骨干成员，参与教育部力学“101计划”核心课程与实践项目建设，并担任“101计划”流体力学课程教学虚拟教研室主要成员。
-        注重将基础理论、科研前沿与数值计算相结合，自主开发流体力学动画演示和系列微课，相关课程资源开放共享，课程视频在B站播放量超过1万次。
-        指导国家级、省级大学生创新训练项目8项共38人；指导本科毕业论文18人，学生获全国航空航天类专业本科毕业设计二等奖和优秀奖、校级优秀本科毕业论文等荣誉。
-        累计指导硕士生10人、博士生5人，所指导学生获研究生国家奖学金2人次、校优秀硕士学位论文2篇、校优秀毕业生3人、校级优秀研究生7人次。
-        曾任航空工程国际班班主任，所带班级被评选为学校先进班级。
-        主持校级课程建设项目1项，参与校级高等教育研究基金1项；获校级教学创新竞赛三等奖、航空学院教学创新竞赛一等奖。
-        </p>
-    </div>
+    <section class="about-inner about-card biography" lang="zh-CN" aria-labelledby="biography-cn">
+        <h2 id="biography-cn">个人简介</h2>
+        <p><strong>徐翱</strong>，西北工业大学长聘副教授。2013年于中国科学技术大学获理论与应用力学学士学位，2017年于香港科技大学获机械工程学博士学位。现围绕流体力学核心问题“湍流结构与输运”开展基础研究。</p>
+        <p>共发表SCI论文49篇（其中唯一第一作者或唯一通讯作者论文29篇），SCI他引2102次，H指数25；论文引用者包括中、美、英等国的院士13位、APS/ASME/AIAA等国际知名学会的会士15位。作为唯一第一作者或唯一通讯作者发表《<em>Journal of Fluid Mechanics</em>》8篇、《<em>Physical Review Fluids</em>》2篇、《<em>Physics of Fluids</em>》6篇、《<em>International Journal of Heat and Mass Transfer</em>》7篇；受邀为中国力学学会旗舰期刊《<em>Acta Mechanica Sinica</em>》撰写关于格子玻尔兹曼数值模拟方法及其应用的综述文章，并入选AMS创刊40周年优秀论文。</p>
+        <p>主持国家自然科学基金面上项目和青年项目、国防科工局某重大工程青年项目、国防科技重点实验室基金等科研项目。</p>
+        <p>入选中国科协青年人才托举工程（2023）、中国力学学会青年人才蓄水池项目（2021）、陕西省三秦英才特殊支持计划青年拔尖人才（2025）、西北工业大学翱翔新星人才计划（2021），获陕西高等学校科学技术研究优秀成果奖一等奖（第二完成人，2024）、西北工业大学优秀青年教师一等奖（2023），进入全球前2%顶尖科学家榜单（2022、2023年度科学影响力排行榜）。</p>
+        <p>在中国力学大会-2025（流体力学分会场）、第十二届和第十三届全国流体力学学术会议（湍流与稳定性分会场）做邀请报告。现任国际期刊《<em>International Journal of Heat and Mass Transfer</em>》副编辑（Associate Editor）。</p>
+        <p class="teaching"><strong>教学方面，</strong>长期承担流体力学与连续介质力学相关本科生、研究生课程教学，担任《黏性流体力学》课程负责人，承担力学拔尖班《张量分析》《连续介质力学》《流体力学贯通课—流体力学基础》3门核心课程教学，为学校“力学拔尖学生培养基地2.0”骨干成员，参与教育部力学“101计划”核心课程与实践项目建设，并担任“101计划”流体力学课程教学虚拟教研室主要成员。注重将基础理论、科研前沿与数值计算相结合，自主开发流体力学动画演示和系列微课，相关课程资源开放共享，课程视频在B站播放量超过1万次。</p>
+        <p>指导国家级、省级大学生创新训练项目8项共38人；指导本科毕业论文18人，学生获全国航空航天类专业本科毕业设计二等奖和优秀奖、校级优秀本科毕业论文等荣誉。累计指导硕士生10人、博士生5人，所指导学生获研究生国家奖学金2人次、校优秀硕士学位论文2篇、校优秀毕业生3人、校级优秀研究生7人次。</p>
+        <p>曾任航空工程国际班班主任，所带班级被评选为学校先进班级。主持校级课程建设项目1项，参与校级高等教育研究基金1项；获校级教学创新竞赛三等奖、航空学院教学创新竞赛一等奖。</p>
+    </section>
 
-    <h2>Education</h2>
-
-    <ul class="about-education">
-        <li>
-            <strong>B.S., Theoretical and Applied Mechanics</strong>,
-            <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a>,
-            <span>2009–2013</span>
-        </li>
-        <li>
-            <strong>Ph.D., Mechanical Engineering</strong>,
-            <a href="https://hkust.edu.hk/" target="_blank" rel="noopener noreferrer">The Hong Kong University of Science and Technology (HKUST)</a>,
-            <span>2013–2017</span>
-        </li>
-    </ul>
-
-    <!-- Contact Section -->
-    <h2>Contact</h2>
-    
-    <div class="contact-grid">
-        <div class="contact-card">
-            <div class="contact-icon">📧</div>
-            <div class="contact-info">
-                <span class="contact-label">Work Email</span>
-                <b>axu@nwpu.edu.cn</b>
+    <section class="about-inner about-card contact" aria-labelledby="contact">
+        <h2 id="contact"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>Contact</h2>
+        <p>He welcomes inquiries regarding research collaborations and prospective international Ph.D. or postdoctoral positions.</p>
+        <dl>
+            <div>
+                <dt>Work email</dt>
+                <dd><a href="mailto:{{ site.email }}">{{ site.email }} <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></dd>
             </div>
-        </div>
-        
-        <div class="contact-card">
-            <div class="contact-icon">🎓</div>
-            <div class="contact-info">
-                <span class="contact-label">Alumni Email</span>
-                <b>axu@connect.ust.hk</b>
+            <div>
+                <dt>Alumni email</dt>
+                <dd><a href="mailto:axu@connect.ust.hk">axu@connect.ust.hk <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></dd>
             </div>
-        </div>
-    </div>
-
-    <!-- Licensing Section -->
-    <div class="licensing-box">
-        <p>Copyright © 2013-2026 <a href="mailto:xuaoxiqi@gmail.com">Ao Xu (徐翱)</a></p>
-        <p style="margin-top:10px;">
-            Unless otherwise stated, all contents on this site are released under a <br>
-            <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer"><b>Creative Commons Attribution 4.0 International License</b></a>.
-        </p>
-        <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">
-            <img src="https://i.creativecommons.org/l/by/4.0/88x31.png" height="28" alt="Creative Commons License" />
-        </a>
-    </div>
-        
-    </article>
-    
-    <div class="div0"></div>
-    
-</div>
+        </dl>
+    </section>
+</main>

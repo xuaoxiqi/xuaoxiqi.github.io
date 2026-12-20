@@ -18,7 +18,7 @@
     <link rel="icon" type="image/vnd.microsoft.icon" href="./favicon.ico" sizes="57x57" />
     
     <link rel="author" type="text/html" href="https://www.linkedin.com/in/ao-xu-a29a7230" />
-    <link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/3.0/" />
+    <link rel="license" type="text/html" href="{{ page.license | default: 'https://creativecommons.org/licenses/by-sa/3.0/' }}" />
     
     <link rel="stylesheet" type="text/css" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="all" />
     <script defer src="{{ '/js/navigation.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
@@ -27,6 +27,8 @@
     {% include home-person.html %}
     <link rel="stylesheet" href="{{ '/css/home.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     <script defer src="{{ '/js/home.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    {% elsif page.title == 'About' %}
+    <link rel="stylesheet" href="{{ '/css/about.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     {% else %}
     <link rel='stylesheet' type='text/css' href='https://fonts.googleapis.com/css?family=Droid+Sans:400,700' />
     {% endif %}
@@ -108,6 +110,13 @@
         <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu (徐翱)</span>
         <span>Discussion on multiscale transport phenomena is welcomed.</span>
         <span>Last updated {{ site.time | date: '%B %Y' }}</span>
+    </footer>
+    {% elsif page_class == 'about' %}
+    <footer class="about-inner about-footer">
+        <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu <span lang="zh-CN">徐翱</span></span>
+        <a rel="license noopener noreferrer" href="{{ page.license }}" target="_blank">
+            Creative Commons Attribution 4.0 International <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+        </a>
     </footer>
     {% else %}
     <nav id="navBarBottom">
