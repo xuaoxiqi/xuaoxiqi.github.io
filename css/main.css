@@ -2527,8 +2527,8 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 	fill: none;
 	vertical-align: middle;
 }
-#articlePost.page-teaching a:not(.featured-course) { padding-bottom: 0; }
 #articlePost.page-teaching a {
+	padding-bottom: 0;
 	border-bottom: 0;
 	color: var(--link-color);
 	font-weight: inherit;
@@ -2549,7 +2549,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 
 /* Use the same content width across the full-width bands. */
 .page-teaching .teaching-hero,
-.page-teaching .course-shortcuts,
 .page-teaching article > section { padding-inline: var(--teaching-gutter); }
 .page-teaching article > section { padding-block: 54px; }
 .page-teaching article > :is(.student-section, .courses-section, .hkust-section) { background: var(--teaching-paper); }
@@ -2580,23 +2579,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 .page-teaching .teaching-totals > div + div { padding-left: 34px; border-left: 1px solid #ffffff50; }
 .page-teaching .teaching-totals dt { color: #e2f2fc; font-size: 15px; font-weight: 500; }
 .page-teaching .teaching-totals dd { font: 400 40px/1.03 var(--teaching-serif); font-variant-numeric: lining-nums tabular-nums; }
-
-.page-teaching .course-shortcuts {
-	display: grid;
-	grid-template-columns: 1fr 1fr auto;
-	align-items: center;
-	padding-block: 28px;
-	border-bottom: 1px solid var(--border-color);
-}
-.page-teaching .course-shortcuts > a + a { padding-left: 32px; border-left: 1px solid var(--teaching-rule); }
-.page-teaching .course-shortcuts .teaching-jump { align-self: stretch; }
-.page-teaching .featured-course { display: flex; align-items: center; gap: 20px; padding-right: 36px; }
-.page-teaching .featured-course strong { display: block; color: var(--primary-color); font-size: 20px; font-weight: 600; }
-.page-teaching .featured-course [lang] { font-size: 15px; color: #395572; }
-.page-teaching .featured-course small { display: block; margin-top: 5px; font-size: 14px; color: var(--teaching-muted); }
-.page-teaching .featured-course .icon { margin-left: auto; width: 24px; height: 24px; }
-#articlePost.page-teaching .featured-course:hover { text-decoration: none; }
-.page-teaching .featured-course:is(:hover, :focus-visible) strong { color: var(--link-color); text-decoration: underline; }
 
 .page-teaching h2, .page-teaching .heading-line {
 	display: flex;
@@ -2854,9 +2836,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 	.page-teaching .teaching-flow { width: 53%; right: -6%; }
 	.page-teaching .teaching-totals > div { padding-right: 21px; }
 	.page-teaching .teaching-totals > div + div { padding-left: 21px; }
-	.page-teaching .featured-course { padding-right: 20px; gap: 15px; }
-	.page-teaching .featured-course img { width: 92px; height: auto; }
-	.page-teaching .course-shortcuts > a + a { padding-left: 20px; }
 	.page-teaching .student-card { padding-inline: 12px; }
 	.page-teaching .student-grid { gap: 12px; }
 	.page-teaching .supervision-item { grid-template-columns: 114px auto 73px 95px; }
@@ -2870,9 +2849,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 	.page-teaching .teaching-totals > div + div { padding-left: 16px; }
 	.page-teaching .teaching-totals dt { font-size: 14px; }
 	.page-teaching .teaching-hero p { font-size: 15px; }
-	.page-teaching .featured-course img { width: 75px; }
-	.page-teaching .featured-course strong { font-size: 17px; }
-	.page-teaching .featured-course .icon { width: 19px; }
 	.page-teaching .student-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.page-teaching #master-students { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	.page-teaching .teaching-columns { column-gap: 32px; }
@@ -2893,9 +2869,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 	.page-teaching .teaching-totals dt { max-width: 95px; }
 	.page-teaching .teaching-totals > div { flex-direction: column; }
 	.page-teaching .teaching-totals dd { order: -1; }
-	.page-teaching .course-shortcuts { grid-template-columns: 1fr 1fr; padding-block: 17px 0; }
-	.page-teaching .course-shortcuts .teaching-jump { grid-column: 1 / -1; border: 0; justify-self: center; padding: 0; }
-	.page-teaching .featured-course:nth-child(2) { padding-right: 0; }
 	.page-teaching #master-students { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.page-teaching .graduate-item { grid-template-columns: 152px 1fr; gap: 14px 24px; }
 	.page-teaching .graduate-thumb { grid-row: span 2; }
@@ -2922,12 +2895,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 	.page-teaching .teaching-flow { width: 48%; top: 31%; right: -6%; }
 	.page-teaching .teaching-totals > div { flex: 1; }
 	.page-teaching .teaching-totals dt { max-width: none; }
-	.page-teaching .course-shortcuts { display: block; padding-block: 0; }
-	.page-teaching .course-shortcuts > a + a { padding-left: 0; border: 0; border-top: 1px solid var(--teaching-rule); }
-	.page-teaching .featured-course { padding-block: 15px; padding-right: 0; }
-	.page-teaching .featured-course img { width: 88px; }
-	.page-teaching .featured-course small { margin-top: 2px; }
-	.page-teaching .course-shortcuts .teaching-jump { width: 100%; justify-content: center; padding-top: 0; }
 	.page-teaching h2, .page-teaching .heading-line { margin-bottom: 21px; flex-wrap: wrap; gap: 6px 12px; }
 	.page-teaching h2 { font-size: 28px; }
 	.page-teaching h2 [lang] { font-size: 15px; }
@@ -2977,10 +2944,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 @media (max-width: 485px) {
 	.page-teaching .teaching-totals { display: grid; grid-template-columns: 1.28fr .95fr 1fr; }
 	.page-teaching .teaching-totals dt { line-height: 1.35; }
-	.page-teaching .featured-course { gap: 12px; }
-	.page-teaching .featured-course img { width: 65px; }
-	.page-teaching .featured-course strong { font-size: 16px; }
-	.page-teaching .featured-course small { font-size: 13px; }
 	.page-teaching .heading-line { gap: 3px; }
 	.page-teaching .heading-line h2 { flex-basis: 100%; }
 	.page-teaching .heading-line .teaching-jump { min-height: 40px; }
@@ -2995,8 +2958,6 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 @media (max-width: 365px) {
 	.page-teaching h1 { font-size: 28px; }
 	.page-teaching .teaching-totals dt { font-size: 12px; }
-	.page-teaching .featured-course img { width: 51px; }
-	.page-teaching .featured-course { gap: 8px; }
 	.page-teaching .teaching-count { margin-left: 8px; font-size: 13px; }
 	.page-teaching .student-grid, .page-teaching #master-students { grid-template-columns: 1fr; }
 	.page-teaching .student-name-cn { display: inline; }
