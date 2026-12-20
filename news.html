@@ -3,83 +3,46 @@ layout: main
 description: News, media coverage, and research highlights from Ao Xu's group at Northwestern Polytechnical University.
 title: News
 seo_title: News | Ao Xu (徐翱) | Northwestern Polytechnical University
-hero_eyebrow: Research · Recognition · Community
 hero_title: News & Media
 hero_intro: Selected coverage of our research, people, and academic activities.
-hero_meta:
-  - Research Highlights
-  - Academic Talks
-  - Conferences & Exchanges
-  - Honors & Awards
-hero_mark: N
-# News stories and their original reports are maintained in _data/news.json.
+# _data/news.json is ordered by each story's earliest report date.
 ---
 
-<div id="divPost">
+{% assign news = site.data.news %}
+{% assign reports = "" | split: "," %}
+{% for item in news %}{% assign reports = reports | concat: item.reports %}{% endfor %}
+{% capture collection_stats %}
+    <div><dt>Stories</dt><dd>{{ news | size }}</dd></div>
+    <div><dt>Reports</dt><dd>{{ reports | size }}</dd></div>
+    <div><dt>Sources</dt><dd>{{ reports | map: 'source' | uniq | size }}</dd></div>
+{% endcapture %}
+{% include page-hero.html %}
 
-    <main id="articlePost" class="page-news">
-
-        {% assign news = site.data.news %}
-        {% assign news_reports = "" | split: "," %}
-        {% for item in news %}{% assign news_reports = news_reports | concat: item.reports %}{% endfor %}
-        {% assign news_count = news | size %}
-        {% assign news_report_count = news_reports | size %}
-        {% assign news_source_count = news_reports | map: "source" | uniq | size %}
-        {% assign dated_reports = news_reports | sort: "datetime" %}
-        {% assign oldest_report = dated_reports | first %}
-        {% assign newest_report = dated_reports | last %}
-        {% assign newest_news_year = newest_report.datetime | slice: 0, 4 %}
-        {% assign oldest_news_year = oldest_report.datetime | slice: 0, 4 %}
-        {% capture news_archive_span %}{{ oldest_news_year }}–{{ newest_news_year }}{% endcapture %}
-        {% include page-hero.html stat_1_value=news_count stat_1_label="Stories" stat_2_value=news_report_count stat_2_label="Reports" stat_3_value=news_source_count stat_3_label="Sources" stat_4_value=news_archive_span stat_4_label="Archive span" %}
-
-        <section class="news-feed" aria-labelledby="latest-news-heading">
-            <div class="news-section-heading">
-                <div>
-                    <p class="news-section-kicker">Media coverage</p>
-                    <h2 id="latest-news-heading">Latest coverage</h2>
+<main class="container content">
+    <section class="sheet news-list" aria-label="News stories">
+        {% for item in news %}
+        {% assign primary = item.reports | first %}
+        {% assign earliest = item.reports | sort: 'datetime' | first %}
+        <article class="story" itemscope itemtype="https://schema.org/NewsArticle">
+            <a href="{{ primary.url | escape }}" aria-label="{{ primary.title | escape }}" lang="zh-CN">
+                <img src="{{ primary.image | escape }}" itemprop="image" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </a>
+            <div>
+                <div class="meta">
+                    <time itemprop="datePublished" datetime="{{ earliest.datetime }}">{{ earliest.date }}</time>
+                    <span>{{ item.category | escape }}</span>
                 </div>
-                <p>Stories are ordered by their earliest report date.</p>
-            </div>
-
-            <div class="news-list">
-                {% for item in news %}
-                {% assign primary_report = item.reports | first %}
-                {% assign ordered_reports = item.reports | sort: "datetime" %}
-                {% assign first_report = ordered_reports | first %}
-                <article class="news-card{% if item.cover_fit == 'cover' %} news-card--cover-fill{% endif %}" itemscope itemtype="https://schema.org/NewsArticle">
-                    <meta itemprop="datePublished" content="{{ first_report.datetime }}">
-                    <a class="news-cover-link" href="{{ primary_report.url }}" target="_blank" rel="noopener noreferrer" aria-label="Read: {{ primary_report.title | escape }}">
-                        <div class="news-cover">
-                            <img src="{{ primary_report.image }}" alt="Cover from {{ primary_report.source | escape }}: {{ primary_report.title | escape }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-                            <span class="news-cover-label">Media coverage</span>
-                        </div>
+                <h2 itemprop="headline"><a href="{{ primary.url | escape }}" title="{{ item.title | escape }}">{{ item.title_en | split: ' | ' | last | escape }}</a></h2>
+                <p itemprop="description">{{ item.summary | escape }}</p>
+                <div class="reports" lang="zh-CN">
+                    {% for report in item.reports %}
+                    <a href="{{ report.url | escape }}" title="{{ report.title | escape }}" aria-label="{{ report.source | escape }} — {{ report.title | escape }} — {{ report.date }}">
+                        <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ report.source | escape }}</span></span><svg aria-hidden="true" class="icon"><use href="#icon-arrow-up-right"></use></svg>
                     </a>
-
-                    <div class="news-card-content">
-                        <h3 itemprop="headline">
-                            <a href="{{ primary_report.url }}" target="_blank" rel="noopener noreferrer"><span class="news-title-zh" lang="zh-CN">{{ item.title }}</span><span class="news-title-en" lang="en">{{ item.title_en }}</span></a>
-                        </h3>
-                        <p itemprop="description">{{ item.summary }}</p>
-
-                        <div class="news-card-actions" aria-label="Original reports">
-                            <p class="news-reports-label">Read original <span lang="zh-CN">/ 阅读原文</span></p>
-                            {% for report in ordered_reports %}
-                            <a class="news-read-more" href="{{ report.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ report.title | escape }} — {{ report.source | escape }} — {{ report.date }}">
-                                <span class="news-report-source" itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ report.source }}</span>{% if report.label %} · {{ report.label }}{% endif %}{% if report.source_note %}（{{ report.source_note }}）{% endif %}</span>
-                                <time class="news-report-date" datetime="{{ report.datetime }}">{{ report.datetime }}</time>
-                                <span class="news-external-arrow" aria-hidden="true">&nearr;</span>
-                            </a>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </article>
-                {% endfor %}
+                    {% endfor %}
+                </div>
             </div>
-        </section>
-
-    </main>
-
-    <div class="div0"></div>
-
-</div>
+        </article>
+        {% endfor %}
+    </section>
+</main>

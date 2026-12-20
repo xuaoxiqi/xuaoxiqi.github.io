@@ -119,166 +119,81 @@ storage_nodes:
       - { mount: /nfsdata7, tb: 17, used: 13 }
       - { mount: /nfsdata8, tb: 17, used: 75 }
       - { mount: /nfsdata9, tb: 17, used: 49 }
+hero_intro: We use our cluster to simulate turbulent flows, heat transfer, and particle transport at large scales.
+
+contents:
+  - { target: cluster, label: "Cluster Overview", icon: chart }
+  - { target: compute-nodes, label: "Compute Nodes", icon: chip }
+  - { target: management, label: "Management & I/O", icon: server }
+  - { target: storage, label: "Storage by Node", icon: server }
 ---
 
-{% include facilities-icons.html %}
-<main id="facilities">
-    <header class="cluster-hero">
-        <p class="cluster-eyebrow">Research Infrastructure</p>
-        <h1>Facilities</h1>
-        <p>Our cluster runs large-scale simulations of turbulent flows and heat transfer.</p>
-        <div class="cluster-links">
-            <a href="#compute-nodes-heading">CPU nodes <svg class="icon" aria-hidden="true"><use href="#facility-arrow-down"></use></svg></a>
-            <a href="#storage-overview-heading">Storage by node <svg class="icon" aria-hidden="true"><use href="#facility-arrow-down"></use></svg></a>
-        </div>
-    </header>
+{% assign compute_count = 0 %}
+{% assign compute_cores = 0 %}
+{% assign management_cores = 0 %}
+{% for group in page.cpu_groups %}
+    {% if group.key == "management" %}
+        {% assign management_count = group.nodes | size %}
+        {% for node in group.nodes %}{% assign management_cores = management_cores | plus: node.cores %}{% endfor %}
+    {% else %}
+        {% assign compute_count = compute_count | plus: group.nodes.size %}
+        {% for node in group.nodes %}{% assign compute_cores = compute_cores | plus: node.cores %}{% endfor %}
+    {% endif %}
+{% endfor %}
+{% include page-hero.html %}
 
-    <section class="cluster-overview panel" id="cpu-overview-heading" aria-label="Cluster overview" hidden>
-        <div>
-            <h2><svg class="icon" aria-hidden="true"><use href="#facility-cpu"></use></svg>Total CPU cores</h2>
-            <div class="metric">
-                <strong id="total-cores"></strong>
-                <span><span id="compute-cores"></span> compute cores</span>
-            </div>
-            <div class="segments" aria-hidden="true">
-                <span class="intel"></span><span class="amd"></span><span class="management"></span>
-            </div>
-            <div class="legend">
-                <span class="intel">Intel compute <b id="compute-intel-cores"></b></span>
-                <span class="amd">AMD compute <b id="compute-amd-cores"></b></span>
-                <span class="management">Management &amp; I/O <b id="io-master-cores"></b></span>
-            </div>
-        </div>
-        <div>
-            <h2><svg class="icon" aria-hidden="true"><use href="#facility-hard-drive"></use></svg>Total unique storage</h2>
-            <div class="metric">
-                <strong><span id="total-size-display"></span> <small>TB</small></strong>
-                <span>Used <span id="storage-percent"></span></span>
-            </div>
-            <div class="segments" aria-hidden="true">
-                <span class="used"></span><span class="free"></span>
-            </div>
-            <div class="legend">
-                <span class="used">Used <b id="storage-used"></b></span>
-                <span aria-hidden="true">+</span>
-                <span class="free">Free <b id="storage-free"></b></span>
-                <time datetime="{{ page.storage_date | date: '%Y-%m-%d' }}">As of {{ page.storage_date }}</time>
-            </div>
+<main class="container content">
+    <section class="sheet" aria-labelledby="cluster">
+        <h2 id="cluster">Cluster Overview</h2>
+        <dl class="facts">
+            <div><dt>Compute nodes</dt><dd>{{ compute_count }}</dd></div>
+            <div><dt>Compute cores</dt><dd id="compute-cores">{{ compute_cores }}</dd></div>
+            <div><dt>Management &amp; I/O cores</dt><dd>{{ management_cores }}</dd></div>
+            <div id="capacity" hidden><dt>Local storage</dt><dd><span id="total-size-display"></span> <small>TB</small></dd></div>
+        </dl>
+        <div class="usage" hidden>
+            <div><strong id="storage-used"></strong><span id="storage-free"></span></div>
+            <div class="meter"><i></i></div>
+            <p>Storage on {{ page.storage_date }}. Shared NFS mounts are counted only on their host node.</p>
         </div>
     </section>
 
-    <section aria-labelledby="compute-nodes-heading">
-        <header class="section-title">
-            <h2 id="compute-nodes-heading">CPU nodes</h2>
-            <p id="node-count" hidden>
-                <svg class="icon" aria-hidden="true"><use href="#facility-server"></use></svg>
-                <span></span>
-            </p>
-        </header>
-        <div class="panel cpu-groups">
-            <div class="columns heading-row" aria-hidden="true">
-                <span>Node group</span><span class="model">Processor family</span><span>Nodes</span><span>Cores per node</span><span>Total cores</span>
-            </div>
-            {% for group in page.cpu_groups %}
-            <details id="{{ group.id }}" data-group="{{ group.key }}">
-                <summary class="columns">
-                    <span class="name">{{ group.name | escape }}</span>
-                    <span class="model">{{ group.family }}</span>
-                    <span><span class="field-label">Nodes </span>{{ group.nodes | size }}</span>
-                    <span><span class="field-label">Cores per node </span><span class="range"></span></span>
-                    <strong><span class="field-label">Total cores </span><span class="core-total"></span></strong>
-                </summary>
-                <div class="specs">
-                    <table aria-label="{{ group.name | escape }} node specifications">
-                        <thead>
-                            <tr><th scope="col">Node name</th><th scope="col">CPU model</th><th scope="col">Cores</th><th scope="col">Sockets</th><th scope="col">Release year</th></tr>
-                        </thead>
-                        <tbody>
-                            {% for node in group.nodes %}
-                            <tr>
-                                <th scope="row">{{ node.name }}</th>
-                                <td class="model">{{ node.model }}</td>
-                                <td><span class="field-label">Cores </span><span class="cores">{{ node.cores }}</span></td>
-                                <td><span class="field-label">Sockets </span>{{ node.sockets }}</td>
-                                <td><span class="field-label">Release year </span>{{ node.year }}</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            </details>
-            {% endfor %}
-        </div>
+    <section class="sheet" aria-labelledby="compute-nodes">
+        <h2 id="compute-nodes">Compute Nodes</h2>
+        {% for group in page.cpu_groups %}
+        {% unless group.key == "management" %}{% include node-table.html %}{% endunless %}
+        {% endfor %}
     </section>
 
-    <section aria-labelledby="storage-overview-heading">
-        <header class="section-title">
-            <h2 id="storage-overview-heading">Storage by node</h2>
-            <p>
-                <svg class="icon" aria-hidden="true"><use href="#facility-calendar-days"></use></svg>
-                <time datetime="{{ page.storage_date | date: '%Y-%m-%d' }}">Usage recorded on {{ page.storage_date }}</time>
-            </p>
-        </header>
-        <div class="panel storage-nodes">
-            <div class="columns heading-row" aria-hidden="true">
-                <span>Node</span><span>Drives</span><span>Total (TB)</span><span>Used (TB)</span><span>Free (TB)</span><span>Capacity used</span>
-            </div>
-            {% assign kinds = "local,nfs" | split: "," %}
-            {% for host in page.storage_nodes %}
-            <details id="{{ host.name }}">
-                <summary class="columns">
-                    <span class="name">{{ host.name }}</span>
-                    <span><span class="field-label">Drives </span><span class="drive-count">{{ host.local | size }}</span></span>
-                    <span><span class="field-label">Total (TB) </span><span class="host-total"></span></span>
-                    <span><span class="field-label">Used (TB) </span><span class="host-used"></span></span>
-                    <strong><span class="field-label">Free (TB) </span><span class="host-free"></span></strong>
-                    <span class="usage"><span class="meter" aria-hidden="true"></span><span class="field-label">Used </span><span class="host-percent"></span></span>
-                </summary>
-                <div class="drive-panel">
-                    <div class="drive-choices" role="group" aria-label="Storage on {{ host.name }}">
-                        {% if host.nfs %}
-                        <input class="visually-hidden" id="{{ host.name }}-local" type="radio" name="{{ host.name }}-view" aria-controls="{{ host.name }}-local-section" checked>
-                        {% endif %}
-                        <label{% if host.nfs %} for="{{ host.name }}-local"{% endif %}>
-                            <svg class="icon" aria-hidden="true"><use href="#facility-hard-drive"></use></svg>
-                            Local drives ({{ host.local | size }})
-                        </label>
-                        {% if host.nfs %}
-                        <input class="visually-hidden nfs-choice" id="{{ host.name }}-nfs" type="radio" name="{{ host.name }}-view" aria-controls="{{ host.name }}-nfs-section">
-                        <label for="{{ host.name }}-nfs">
-                            <svg class="icon" aria-hidden="true"><use href="#facility-network"></use></svg>
-                            NFS mounts ({{ host.nfs | size }})
-                        </label>
-                        {% endif %}
-                        <span class="sort-note">Sorted by usage <svg class="icon" aria-hidden="true"><use href="#facility-arrow-down-wide-narrow"></use></svg></span>
-                    </div>
-                    {% for kind in kinds %}
-                    {% if host[kind] %}
-                    {% assign drives = host[kind] | sort: "used" | reverse %}
-                    <ul class="drive-list {{ kind }}" id="{{ host.name }}-{{ kind }}-section">
-                        {% for drive in drives %}
-                        <li class="drive{% if drive.used >= 90 %} high{% endif %}" data-size="{{ drive.tb }}" data-used="{{ drive.used }}"{% if drive.device %} data-device="{{ drive.device }}"{% endif %}>
-                            <div>
-                                <strong>{{ drive.mount | escape }}</strong>
-                                {% if drive.device %}<code>{{ drive.device | escape }}</code>{% endif %}
-                                <span class="capacity">{{ drive.tb }} TB</span>
-                            </div>
-                            <span class="usage" style="--used: {{ drive.used }}%">
-                                <span class="meter" aria-hidden="true"></span>Used {{ drive.used }}%
-                            </span>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                    {% endif %}
+    <section class="sheet" aria-labelledby="management">
+        <h2 id="management">Management &amp; I/O</h2>
+        {% for group in page.cpu_groups %}
+        {% if group.key == "management" %}{% include node-table.html %}{% endif %}
+        {% endfor %}
+    </section>
+
+    <section class="sheet" aria-labelledby="storage">
+        <h2 id="storage">Storage by Node</h2>
+        {% for host in page.storage_nodes %}
+        <h3>{{ host.name }}</h3>
+        <div class="scrolltable">
+            <table class="hardware" aria-label="{{ host.name }} storage">
+                <thead><tr><th>Mount point</th><th>Device</th><th>Capacity</th><th>Occupancy</th><th>Used</th></tr></thead>
+                <tbody>
+                    {% assign drives = host.local %}
+                    {% if host.nfs %}{% assign drives = drives | concat: host.nfs %}{% endif %}
+                    {% for drive in drives %}
+                    <tr{% if forloop.index <= host.local.size %} data-device="{{ host.name }}/{{ drive.device }}" data-size="{{ drive.tb }}" data-used="{{ drive.used }}"{% endif %}>
+                        <td data-col="Mount point">{{ drive.mount }}</td>
+                        <td data-col="Device">{{ drive.device | default: "NFS" }}</td>
+                        <td data-col="Capacity">{{ drive.tb }} TB</td>
+                        <td data-col="Occupancy"><span class="meter"><i style="width:{{ drive.used }}%"></i></span></td>
+                        <td data-col="Used">{{ drive.used }}%</td>
+                    </tr>
                     {% endfor %}
-                </div>
-            </details>
-            {% endfor %}
+                </tbody>
+            </table>
         </div>
-        <p class="storage-note">
-            <svg class="icon" aria-hidden="true"><use href="#facility-info"></use></svg>
-            <span>Totals include <span id="drive-count"></span>local drives and exclude NFS mounts.
-            Used and free space are estimates based on reported percentages. Totals are rounded after summing.</span>
-        </p>
+        {% endfor %}
     </section>
 </main>

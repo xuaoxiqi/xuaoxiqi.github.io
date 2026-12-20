@@ -1,0 +1,17 @@
+<h3>{{ group.name | escape }}<small>{{ group.family | escape }}</small></h3>
+<div class="scrolltable">
+    <table class="hardware" aria-label="{{ group.name | escape }}">
+        <thead><tr><th>Node</th><th>Processor</th><th>Sockets</th><th>Cores</th><th>Year</th></tr></thead>
+        <tbody>
+            {% for node in group.nodes %}
+            <tr>
+                <td data-col="Node">{{ node.name }}</td>
+                <td data-col="Processor">{{ node.model | escape }}</td>
+                <td data-col="Sockets">{{ node.sockets }}</td>
+                <td data-col="Cores">{{ node.cores }}</td>
+                <td data-col="Year">{{ node.year }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

@@ -68,17 +68,12 @@
     });
 
     for (const [key, value] of Object.entries(totals)) {
-        page.querySelectorAll(`[data-summary-stat="all-${key}"]`).forEach(el => {
+        document.querySelectorAll(`[data-summary-stat="all-${key}"]`).forEach(el => {
             el.textContent = format(value);
         });
     }
 
-    const siteNav = document.querySelector('#navBarTop');
-    function updateAnchorOffset() {
-        const height = siteNav ? siteNav.getBoundingClientRect().height : 0;
-        page.style.setProperty('--teaching-anchor-offset', `${height + 20}px`);
-    }
-    updateAnchorOffset();
-    if (siteNav && 'ResizeObserver' in window) new ResizeObserver(updateAnchorOffset).observe(siteNav);
-    window.addEventListener('resize', updateAnchorOffset);
+    document.getElementById('course-overview').hidden = false;
+    document.querySelector('[data-count="supervised-students"]').textContent =
+        page.querySelectorAll('.student-card, .graduate-item').length;
 })();

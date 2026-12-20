@@ -1,3 +1,13 @@
+{% assign nav_items = 'Research,Facilities,Teaching,Gallery,News,Publications,About' | split: ',' %}
+{% assign page_class = page.title | downcase | replace: ' ', '-' %}
+{% assign primary = false %}
+{% if page.title == 'Homepage' %}
+    {% assign page_class = 'home' %}
+    {% assign primary = true %}
+{% elsif nav_items contains page.title %}
+    {% assign primary = true %}
+{% endif %}
+{% assign version = site.time | date: '%Y%m%d%H%M%S' %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,29 +24,25 @@
     <link rel="canonical" href="{{ canonical_path | absolute_url }}" />
 
     <title>{% if page.seo_title %}{{ page.seo_title | escape }}{% else %}{{ page.title | escape }} | Ao Xu (徐翱){% endif %}</title>
-    
+
     <link rel="icon" type="image/vnd.microsoft.icon" href="./favicon.ico" sizes="57x57" />
-    
+
     <link rel="author" type="text/html" href="https://www.linkedin.com/in/ao-xu-a29a7230" />
     <link rel="license" type="text/html" href="{{ page.license | default: 'https://creativecommons.org/licenses/by-sa/3.0/' }}" />
-    
-    <link rel="stylesheet" type="text/css" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="all" />
-    <script defer src="{{ '/js/navigation.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
-    
-    {% if page.title == 'Homepage' %}
-    {% include home-person.html %}
-    <link rel="stylesheet" href="{{ '/css/home.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
-    <script defer src="{{ '/js/home.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
-    {% elsif page.title == 'About' %}
-    <link rel="stylesheet" href="{{ '/css/about.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
-    {% elsif page.title == 'Facilities' %}
-    <link rel="stylesheet" href="{{ '/css/facilities.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
-    <script defer src="{{ '/js/facilities.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
-    {% else %}
-    <link rel='stylesheet' type='text/css' href='https://fonts.googleapis.com/css?family=Droid+Sans:400,700' />
-    {% endif %}
 
-    <!-- Global theme styles live in css/main.css -->
+    {% if primary %}
+    <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}?v={{ version }}">
+    <link rel="stylesheet" href="{{ page_class | prepend: '/css/' | append: '.css' | relative_url }}?v={{ version }}">
+    {% if page_class == 'home' %}{% include home-person.html %}{% endif %}
+    {% else %}
+    <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ version }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Droid+Sans:400,700">
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/css/navigation.css' | relative_url }}?v={{ version }}">
+    <script defer src="{{ '/js/navigation.js' | relative_url }}?v={{ version }}"></script>
+    {% if primary and page_class != 'gallery' and page_class != 'news' and page_class != 'about' %}
+    <script defer src="{{ page_class | prepend: '/js/' | append: '.js' | relative_url }}?v={{ version }}"></script>
+    {% endif %}
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-130136738-1"></script>
@@ -48,17 +54,10 @@
     </script>
 
 </head>
-
-{% assign page_class = page.title | downcase | replace: ' ', '-' %}
-{% if page.title == 'Homepage' %}
-    {% assign page_class = 'home' %}
-{% endif %}
-<body class="page-{{ page_class }}">
-    
+<body id="top" class="{% if primary and page_class != 'home' %}site-page{% else %}page-{{ page_class }}{% endif %}">
     <!-- TOP NAVIGATION -->
     {% include home-icons.html %}
     {% assign nav_section = page.section | default: page.title | split: '_' | first %}
-    {% assign nav_items = 'Research,Facilities,Teaching,Gallery,News,Publications,About' | split: ',' %}
     <nav id="navBarTop" aria-label="Main navigation">
         <a class="mobile-home" href="{{ '/' | relative_url }}" aria-label="Home"><svg class="icon" aria-hidden="true"><use href="#icon-house"></use></svg></a>
         <ul id="site-links">
@@ -80,61 +79,27 @@
             <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
     </nav>
-    
-    <!-- PAGE CONTENT INJECTION -->
-    {{ content }}
 
-    <script>
-        (function () {
-            if (document.body.className.indexOf('page-') !== -1) {
-                return;
-            }
-            var path = window.location.pathname.replace(/\/$/, '/index.html');
-            var map = {
-                '/': 'home',
-                '/index.html': 'home',
-                '/about.html': 'about',
-                '/research.html': 'research',
-                '/publications.html': 'publications',
-                '/teaching.html': 'teaching',
-                '/facilities.html': 'facilities',
-                '/news.html': 'news'
-            };
-            var cls = map[path];
-            if (cls) {
-                document.body.classList.add('page-' + cls);
-            }
-        })();
-    </script>
-    
-    <!-- BOTTOM NAVIGATION / FOOTER -->
-    {% if page_class == 'home' %}
-    <footer id="navBarBottom">
-        <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu (徐翱)</span>
-        <span>Discussion on multiscale transport phenomena is welcomed.</span>
-        <span>Last updated {{ site.time | date: '%B %Y' }}</span>
-    </footer>
-    {% elsif page_class == 'facilities' %}
-    <footer class="facilities-footer">
-        <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu</span>
-        <span>Discussion on multiscale transport phenomena is welcomed.</span>
-        <a href="#facilities">Back to top <svg class="icon" aria-hidden="true"><use href="#facility-arrow-up"></use></svg></a>
-    </footer>
-    {% elsif page_class == 'about' %}
-    <footer class="about-inner about-footer">
-        <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu <span lang="zh-CN">徐翱</span></span>
-        <a rel="license noopener noreferrer" href="{{ page.license }}" target="_blank">
-            Creative Commons Attribution 4.0 International <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-        </a>
+    {% if primary %}
+    <div id="{{ page_class }}"{% unless page_class == 'home' %} class="paper"{% endunless %}>
+        {{ content }}
+    </div>
+    <footer>
+        <div class="container">
+            <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu (<span lang="zh-CN">徐翱</span>)</span>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <a href="#top">Back to top <svg aria-hidden="true" class="icon"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
     </footer>
     {% else %}
+    {{ content }}
     <nav id="navBarBottom">
-        <div class="navBarListLeft">            
-            <div>    
+        <div class="navBarListLeft">
+            <div>
                 ©2013-2026 Ao Xu (徐翱) | <strong>Discussion on multiscale transport phenomena is welcomed.</strong>
             </div>
         </div>
-        
+
         <div class="navBarListRight">
             <div>
                 Last updated: <b>{{ site.time | date: '%B %Y' }}</b>
@@ -142,6 +107,6 @@
         </div>
     </nav>
     {% endif %}
-    
+
 </body>
 </html>

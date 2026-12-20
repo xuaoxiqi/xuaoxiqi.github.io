@@ -1,0 +1,18 @@
+.album {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+}
+.photo { min-width: 0; }
+.photo figcaption { margin-top: 12px; font: 400 16px/1.58 var(--ui); }
+.photo .meta { margin-bottom: 5px; justify-content: space-between; gap: 1px 8px; }
+
+@media (max-width: 1060px) {
+    .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .album { row-gap: 25px; }
+}
+@media (max-width: 620px) {
+    .album { grid-template-columns: 1fr; }
+}

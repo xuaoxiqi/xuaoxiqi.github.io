@@ -3,28 +3,28 @@ layout: main
 description: Teaching and student supervision by Ao Xu (徐翱) at Northwestern Polytechnical University, with open resources for fluid and continuum mechanics.
 title: Teaching
 seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
+hero_title: 'Teaching<span class="wide-text"> &amp; Mentoring</span>'
+
+contents:
+  - { target: supervised-students, label: "Students", icon: people }
+  - { target: honors-awards, label: "Student Awards", icon: award }
+  - { target: teaching-npu, label: "Courses at NPU", icon: book-open }
+  - { target: undergraduate-supervision, label: "Undergraduate Work", icon: graduation-cap }
 ---
 
-<main id="divPost">
+{% capture intro %}
+    At NPU, I teach fluid mechanics and supervise graduate students.<br>
+    <span id="course-overview" hidden><span data-summary-stat="all-courses"></span> undergraduate courses,
+    <span data-summary-stat="all-hours"></span> teaching hours, and <span data-summary-stat="all-students"></span> enrollments.</span>
+{% endcapture %}
+{% include page-hero.html %}
+<main class="container content">
     <article id="articlePost" class="page-teaching">
 
-    <header class="teaching-hero" id="teaching-top">
-        <div>
-            <p>Ao Xu (<span lang="zh">徐翱</span>) <span class="institution">Northwestern Polytechnical University</span></p>
-            <h1>Teaching &amp; Mentoring</h1>
-            <dl class="teaching-totals" aria-label="Undergraduate teaching at NPU">
-                <div><dt>Undergraduate courses</dt><dd data-summary-stat="all-courses">--</dd></div>
-                <div><dt>Teaching hours</dt><dd data-summary-stat="all-hours">--</dd></div>
-                <div><dt>Student enrollments</dt><dd data-summary-stat="all-students">--</dd></div>
-            </dl>
-        </div>
-        <img class="teaching-flow" src="./images/teaching/airfoil-streamlines.png" alt="Streamlines around an airfoil" width="820" height="340">
-    </header>
 
-    <section aria-labelledby="supervised-students" class="student-section">
+    <section aria-labelledby="supervised-students" class="sheet student-section">
         <div class="heading-line">
-            <h2 id="supervised-students">Supervised Students <span lang="zh">研究生指导</span></h2>
-            <a class="teaching-jump" href="#honors-awards">Honors &amp; awards <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            <h2 id="supervised-students">Supervised Students</h2>
         </div>
 
         <h3 id="phd-candidates" data-student-list="#phd-students">Ph.D. Candidates</h3>
@@ -76,19 +76,19 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
 
             <!-- Zheng Zhao -->
             <li class="graduate-item">
-                <a href="images/students/2026-Master-ZZhao.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
+                <a href="images/students/2026-Master-ZZhao.jpg" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
                     <img src="images/students/2026-Master-ZZhao.jpg" alt="Photo with Zheng Zhao" loading="lazy">
                 </a>
                 <div class="graduate-details">
                     <div class="graduate-info">
-                        <a href="images/students/2026-Master-ZZhao.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
+                        <a href="images/students/2026-Master-ZZhao.jpg" rel="noopener noreferrer" class="graduate-name-link">
                             Zheng Zhao <span class="graduate-name-cn" lang="zh">(赵峥)</span>
                         </a>
                         <span class="graduate-years">Sep 2023 &ndash; Mar 2026</span>
                     </div>
                     <span class="thesis-title">The Lattice Boltzmann Simulation of Flow and Heat/Mass Transfer on Non-uniform Grids</span>
                     <div class="meta-note">
-                        <a href="./pdf/硕士学位论文-封面-2026-赵峥.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">非均匀网格下流动与传热传质的格子Boltzmann模拟</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                        <a href="./pdf/硕士学位论文-封面-2026-赵峥.pdf" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">非均匀网格下流动与传热传质的格子Boltzmann模拟</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
                 <div class="destination-block">
@@ -99,19 +99,19 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
 
             <!-- Rui-Qi Li -->
             <li class="graduate-item">
-                <a href="images/students/2025-Master-RQLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
+                <a href="images/students/2025-Master-RQLi.jpg" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
                     <img src="images/students/2025-Master-RQLi.jpg" alt="Photo with Rui-Qi Li" loading="lazy">
                 </a>
                 <div class="graduate-details">
                     <div class="graduate-info">
-                        <a href="images/students/2025-Master-RQLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
+                        <a href="images/students/2025-Master-RQLi.jpg" rel="noopener noreferrer" class="graduate-name-link">
                             Rui-Qi Li <span class="graduate-name-cn" lang="zh">(李瑞琦)</span>
                         </a>
                         <span class="graduate-years">Sep 2022 &ndash; Mar 2025</span>
                     </div>
                     <span class="thesis-title">Evolution of Flow Structures in Channel Turbulence Under the Influence of Time-Varying Wall Temperature</span>
                     <div class="meta-note">
-                        <a href="./pdf/硕士学位论文-封面-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">时变壁面温度影响下槽道湍流的流动结构演化</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                        <a href="./pdf/硕士学位论文-封面-2025-李瑞琦.pdf" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">时变壁面温度影响下槽道湍流的流动结构演化</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
                 <div class="destination-block">
@@ -122,19 +122,19 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
 
             <!-- Hua-Lin Wu -->
             <li class="graduate-item">
-                <a href="images/students/2024-Master-HLWu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
+                <a href="images/students/2024-Master-HLWu.jpg" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
                     <img src="images/students/2024-Master-HLWu.jpg" alt="Photo with Hua-Lin Wu" loading="lazy">
                 </a>
                 <div class="graduate-details">
                     <div class="graduate-info">
-                         <a href="images/students/2024-Master-HLWu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
+                         <a href="images/students/2024-Master-HLWu.jpg" rel="noopener noreferrer" class="graduate-name-link">
                             Hua-Lin Wu <span class="graduate-name-cn" lang="zh">(吴华林)</span>
                         </a>
                         <span class="graduate-years">Sep 2021 &ndash; Mar 2024</span>
                     </div>
                     <span class="thesis-title">Migration Strategies of Self-Propelled Particles in a Turbulent Flow Field</span>
                     <div class="meta-note">
-                        <a href="./pdf/硕士学位论文-封面-2024-吴华林.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">自驱动颗粒在湍流场中的迁移策略研究</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                        <a href="./pdf/硕士学位论文-封面-2024-吴华林.pdf" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">自驱动颗粒在湍流场中的迁移策略研究</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
                 <div class="destination-block">
@@ -145,19 +145,19 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
 
             <!-- Ben-Rui Xu -->
             <li class="graduate-item">
-                <a href="images/students/2024-Master-BRXu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
+                <a href="images/students/2024-Master-BRXu.jpg" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
                     <img src="images/students/2024-Master-BRXu.jpg" alt="Photo with Ben-Rui Xu" loading="lazy">
                 </a>
                 <div class="graduate-details">
                     <div class="graduate-info">
-                         <a href="images/students/2024-Master-BRXu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
+                         <a href="images/students/2024-Master-BRXu.jpg" rel="noopener noreferrer" class="graduate-name-link">
                             Ben-Rui Xu <span class="graduate-name-cn" lang="zh">(许本瑞)</span>
                         </a>
                         <span class="graduate-years">Sep 2021 &ndash; Mar 2024</span>
                     </div>
                     <span class="thesis-title">Coherent Structures of Shear Thermal Turbulence and Particle Sedimentations</span>
                     <div class="meta-note">
-                         <a href="./pdf/硕士学位论文-封面-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">剪切热湍流的拟序结构及颗粒沉降</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                         <a href="./pdf/硕士学位论文-封面-2024-许本瑞.pdf" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">剪切热湍流的拟序结构及颗粒沉降</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
                 <div class="destination-block">
@@ -168,19 +168,19 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
 
             <!-- Bo-Tao Li -->
             <li class="graduate-item">
-                <a href="images/students/2023-Master-BTLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
+                <a href="images/students/2023-Master-BTLi.jpg" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
                     <img src="images/students/2023-Master-BTLi.jpg" alt="Photo with Bo-Tao Li" loading="lazy">
                 </a>
                 <div class="graduate-details">
                     <div class="graduate-info">
-                         <a href="images/students/2023-Master-BTLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
+                         <a href="images/students/2023-Master-BTLi.jpg" rel="noopener noreferrer" class="graduate-name-link">
                             Bo-Tao Li <span class="graduate-name-cn" lang="zh">(李博韬)</span>
                         </a>
                         <span class="graduate-years">Sep 2020 &ndash; Mar 2023</span>
                     </div>
                     <span class="thesis-title">Parallel Computation of the Lattice Boltzmann Method for Complex Flows on Multi-GPUs</span>
                     <div class="meta-note">
-                        <a href="./pdf/硕士学位论文-封面-2023-李博韬.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">多GPU复杂流动格子Boltzmann方法的并行计算</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                        <a href="./pdf/硕士学位论文-封面-2023-李博韬.pdf" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">多GPU复杂流动格子Boltzmann方法的并行计算</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
                 <div class="destination-block">
@@ -202,7 +202,7 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
                     </div>
                     <span class="thesis-title">Boundary Layers and Forces on Bluff Bodies and Airfoils in Thermal Turbulence</span>
                     <div class="meta-note">
-                        <a href="./pdf/硕士学位论文-封面-2022-薛文灏.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">热湍流中边界层与钝体及翼型受力特性研究</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                        <a href="./pdf/硕士学位论文-封面-2022-薛文灏.pdf" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">热湍流中边界层与钝体及翼型受力特性研究</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
                 <div class="destination-block">
@@ -213,8 +213,8 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
         </ul>
     </section>
 
-    <section aria-labelledby="honors-awards" class="honors-section">
-        <h2 id="honors-awards">Students' Honors and Awards <span lang="zh">学生荣誉与奖励</span></h2>
+    <section aria-labelledby="honors-awards" class="sheet honors-section">
+        <h2 id="honors-awards">Students' Honors and Awards</h2>
 
         <!-- 1. National Scholarship -->
         <div class="award-category">
@@ -224,8 +224,8 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
                 <span lang="zh">研究生国家奖学金</span>
             </h3>
             <div class="cert-gallery">
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2022-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2022-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2022</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2023-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2023-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2022-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2022-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2022</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2023-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2023-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2023</span></div></a></div>
             </div>
         </div>
 
@@ -237,8 +237,8 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
                 <span lang="zh">学校“优秀硕士学位论文”</span>
             </h3>
             <div class="cert-gallery">
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀硕士学位论文-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2024-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2024</span></div></a></div>
-                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀硕士学位论文-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2025-李瑞琦.jpg" alt="" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>2025</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀硕士学位论文-2024-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2024-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2024</span></div></a></div>
+                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀硕士学位论文-2025-李瑞琦.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2025-李瑞琦.jpg" alt="" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>2025</span></div></a></div>
             </div>
         </div>
 
@@ -250,9 +250,9 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
                 <span lang="zh">学校“优秀毕业生”</span>
             </h3>
             <div class="cert-gallery portrait-certs">
-                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀毕业生-2023-李博韬.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2023-李博韬.jpg" alt="" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>2023</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀毕业生-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2024-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2024</span></div></a></div>
-                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀毕业生-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2025-李瑞琦.jpg" alt="" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>2025</span></div></a></div>
+                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀毕业生-2023-李博韬.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2023-李博韬.jpg" alt="" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀毕业生-2024-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2024-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2024</span></div></a></div>
+                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀毕业生-2025-李瑞琦.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2025-李瑞琦.jpg" alt="" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>2025</span></div></a></div>
             </div>
         </div>
 
@@ -264,13 +264,13 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
                 <span lang="zh">学校“优秀研究生”</span>
             </h3>
             <div class="cert-gallery portrait-certs student-certs">
-                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀研究生-2021-李博韬.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2021-李博韬.jpg" alt="" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>2021</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2022-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2022</span></div></a></div>
-                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2022-吴华林.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-吴华林.jpg" alt="" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>2022</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2023-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2023</span></div></a></div>
-                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2023-吴华林.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-吴华林.jpg" alt="" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>2023</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2025-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2025</span></div></a></div>
-                <div class="cert-item" data-recipient="zheng-zhao"><a href="./pdf/优秀研究生-2025-赵峥.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-赵峥.jpg" alt="" loading="lazy"></div><div class="cert-caption">Zheng Zhao <span>2025</span></div></a></div>
+                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀研究生-2021-李博韬.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2021-李博韬.jpg" alt="" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>2021</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2022-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2022</span></div></a></div>
+                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2022-吴华林.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-吴华林.jpg" alt="" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>2022</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2023-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2023-吴华林.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-吴华林.jpg" alt="" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2025-许本瑞.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2025</span></div></a></div>
+                <div class="cert-item" data-recipient="zheng-zhao"><a href="./pdf/优秀研究生-2025-赵峥.pdf" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-赵峥.jpg" alt="" loading="lazy"></div><div class="cert-caption">Zheng Zhao <span>2025</span></div></a></div>
             </div>
         </div>
 
@@ -307,8 +307,8 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
         </div>
     </section>
 
-    <section aria-labelledby="teaching-npu" class="courses-section">
-        <h2 id="teaching-npu">Teaching at NPU <span lang="zh">西北工业大学</span></h2>
+    <section aria-labelledby="teaching-npu" class="sheet courses-section">
+        <h2 id="teaching-npu">Teaching at NPU</h2>
         <div class="course-heading">
             <h3>Undergraduate Courses</h3>
             <p id="undergraduate-course-summary">
@@ -500,8 +500,8 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
         </div>
     </section>
 
-    <section aria-labelledby="undergraduate-supervision" class="mentoring-section">
-        <h2 id="undergraduate-supervision">Undergraduate Supervision <span lang="zh">本科生指导</span></h2>
+    <section aria-labelledby="undergraduate-supervision" class="sheet mentoring-section">
+        <h2 id="undergraduate-supervision">Undergraduate Supervision</h2>
         <div class="teaching-columns">
             <div>
                 <h3 id="innovation-projects">Innovation Training Projects</h3>
@@ -623,36 +623,34 @@ seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
             </div>
             <div>
                 <h3>Fluid Mechanics Micro-Course</h3>
-                <a href="https://space.bilibili.com/3537108358662211" target="_blank" rel="noopener noreferrer" class="bilibili-card">
+                <a href="https://space.bilibili.com/3537108358662211" rel="noopener noreferrer" class="bilibili-card">
                     <svg class="icon" aria-hidden="true"><use href="#icon-monitor-play"></use></svg> Watch on Bilibili (哔哩哔哩) <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
                 </a>
             </div>
         </div>
     </section>
 
-    <section aria-labelledby="teaching-hkust" class="hkust-section">
+    <section aria-labelledby="teaching-hkust" class="sheet hkust-section">
         <div class="heading-line">
-            <h2 id="teaching-hkust">Teaching at HKUST <span lang="zh">香港科技大学</span></h2>
-            <a class="teaching-jump back-top" href="#teaching-top">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            <h2 id="teaching-hkust">Teaching at HKUST</h2>
+            <a class="teaching-jump back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
         <div class="teaching-columns">
             <div class="ta-course-block">
                 <h3>MECH 2310 &middot; Thermodynamics</h3>
                 <span class="ta-course-role">Teaching Assistant &middot; Fall 2015-16</span>
                 <p>Fundamental concepts, pure substances, work and heat, control volumes, ideal and real gases. First and second laws of thermodynamics. Entropy. Elementary power and refrigeration cycles.</p>
-                <p class="instructor">Instructor &nbsp; <a href="https://www.mae.ust.hk/en/people/faculty/detail/huang-baoling" target="_blank" rel="noopener noreferrer">Prof. Baoling HUANG <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
+                <p class="instructor">Instructor &nbsp; <a href="https://www.mae.ust.hk/en/people/faculty/detail/huang-baoling" rel="noopener noreferrer">Prof. Baoling HUANG <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
             </div>
 
             <div class="ta-course-block">
                 <h3>MECH 3300 &middot; Energy Conversion</h3>
                 <span class="ta-course-role">Teaching Assistant &middot; Fall 2014-15</span>
                 <p>Thermodynamics of combustion, chemical equilibrium, refrigeration and mixtures of gases. Analysis of power generation, propulsion systems. Performance of modern steam plants, gas turbines, internal combustion engines and refrigeration plants.</p>
-                <p class="instructor">Instructor &nbsp; <a href="https://www.mae.ust.hk/en/people/faculty/detail/ma-robin" target="_blank" rel="noopener noreferrer">Prof. Robin Lok Wang MA <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
+                <p class="instructor">Instructor &nbsp; <a href="https://www.mae.ust.hk/en/people/faculty/detail/ma-robin" rel="noopener noreferrer">Prof. Robin Lok Wang MA <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
             </div>
         </div>
     </section>
 
     </article>
 </main>
-
-<script src="{{ '/js/teaching.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>

@@ -1,6 +1,6 @@
 /* The homepage uses the shared science-blue palette, with a centered content column. */
 body.page-home {
-    --home-link: #155da9;
+    --home-link: #0067b9;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -38,21 +38,8 @@ body.page-home {
 
 .home-container :focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
 
-/* Footer */
-footer#navBarBottom {
-    margin-top: auto;
-    padding: 11px var(--gutter);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px 16px;
-    min-height: 45px;
-    color: #dcecff;
-    background: #103762;
-    font-size: 13px;
-    text-align: center;
-}
-#navBarBottom span:nth-child(2) { font-size: 14px; color: #ecf6ff; }
+#home { flex: 1; display: flow-root; }
+@media (max-width: 760px) { #home { --gutter: var(--pad); } }
 
 /* Profile */
 .home-container {
@@ -85,7 +72,7 @@ footer#navBarBottom {
 .profile h1 {
     font: bold 38px/1.08 Georgia, serif;
     letter-spacing: -0.7px;
-    color: #10345d;
+    color: var(--blue);
 }
 .profile h1 [lang] {
     display: inline-block;
@@ -93,7 +80,7 @@ footer#navBarBottom {
     padding-left: 14px;
     border-left: 1px solid #b5cce2;
     font: 500 25px/1.15 "Microsoft YaHei", sans-serif;
-    color: #245080;
+    color: #1166a7;
     letter-spacing: 1px;
     vertical-align: 4px;
 }
@@ -220,8 +207,8 @@ footer#navBarBottom {
 }
 .actions a { display: inline-flex; gap: 8px; align-items: center; padding-block: 8px; }
 .actions .icon { font-size: 17px; }
-.actions .projects { background: #135ca9; color: white; border-radius: 6px; padding: 9px 17px 11px; }
-.actions .projects:hover { background: #0b407c; text-decoration: none; }
+.actions .projects { background: var(--blue); color: white; border-radius: 6px; padding: 9px 17px 11px; }
+.actions .projects:hover { background: #0061ad; text-decoration: none; }
 
 /* Keep the image and its mask inside their own column, away from the text. */
 .hero-art {
@@ -402,7 +389,6 @@ footer#navBarBottom {
     .profiles .identity-links { row-gap: 14px; }
     .education, .honors { padding-inline: 2px; }
     .actions { column-gap: 14px; }
-    footer#navBarBottom, #navBarBottom span:nth-child(2) { font-size: 12px; }
 }
 
 @media (max-width: 965px) {
@@ -414,8 +400,6 @@ footer#navBarBottom {
     .profiles .identity-links { font-size: 13px; }
     .identity-links a { gap: 6px; }
     .actions .projects { padding: 10px 12px; }
-    footer#navBarBottom { flex-wrap: wrap; }
-    #navBarBottom span:nth-child(2) { order: 1; width: 100%; }
 }
 
 @media (max-width: 760px) {
@@ -455,7 +439,6 @@ footer#navBarBottom {
     .edu-list li { gap: 2px; font-size: 14.5px; }
     .award-list li { grid-template-columns: 64px 1fr; gap: 8px; font-size: 15px; }
     .award-list .year { font-size: 14px; }
-    footer#navBarBottom { justify-content: center; }
 }
 
 @media (min-width: 540px) and (max-width: 760px) {
@@ -473,7 +456,6 @@ footer#navBarBottom {
     .profiles .identity-links { font-size: 13.5px; column-gap: 8px; }
     .hero-copy { padding: 16px 16px 11px; }
     .interest-tags a { font-size: 12.5px; }
-    footer#navBarBottom { flex-direction: column; }
 }
 
 @media (max-width: 365px) {
