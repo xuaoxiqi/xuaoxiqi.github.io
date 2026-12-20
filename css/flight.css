@@ -1,23 +1,23 @@
-:root{color-scheme:light;--bg:#f4faff;--panel:#fff;--line:#c5ddeb;--inset:#eef7ff;--white:#243e56;--muted:#496982;--soft:#506f88;--accent:#0576c8;--climb:#007b64;--gold:#a95d0d;--salmon:#b74222;--sky:#50738c}
+:root{color-scheme:light;--bg:#f4faff;--panel:#fff;--line:#c5ddeb;--inset:#eef7ff;--white:var(--ink);--muted:var(--text-muted);--soft:var(--text-muted);--accent:var(--blue);--climb:#007b64;--gold:#a95d0d;--salmon:#b74222;--sky:var(--text-muted)}
 .panel,#stage{border-color:var(--line);border-radius:6px}
 #stage{color:#fff}
-nav .round,.switch,.actionbuttons button,#compression,dialog,.notetop{background:white;border-color:#bed7ec;color:#086fbd}
-.switch button,.data,.measure,.physical,.unit,.subtitle,#formula i,.mapfoot,h3 svg,.mapfoot *{color:#3d657e}
-button:hover,.switch button[aria-pressed=true],.modes button[aria-pressed=true],#rates button[aria-pressed=true],.actionbuttons .primary{background:#0072c3;color:#fff;box-shadow:none}
-dialog,.notetop{color:#243e56}
+nav .round,.switch,.actionbuttons button,#compression,dialog,.notetop{background:white;border-color:#bed7ec;color:var(--link-color)}
+.switch button,.data,.measure,.physical,.unit,.subtitle,#formula i,.mapfoot,h3 svg,.mapfoot *{color:var(--text-muted)}
+button:hover,.switch button[aria-pressed=true],.modes button[aria-pressed=true],#rates button[aria-pressed=true],.actionbuttons .primary{background:var(--blue);color:#fff;box-shadow:none}
+dialog,.notetop{color:var(--ink)}
 #app{padding-inline:14px}
 .energy,.track,.transport,#instruments article{background:#fff;border-color:#c9ddec}
-#chapters button,#chapters button span{color:#45647f}
-#chapters button[aria-current=step],#chapters button:hover {color:#006fc8;background:#edf7ff}
+#chapters button,#chapters button span{color:var(--text-muted)}
+#chapters button[aria-current=step],#chapters button:hover {color:var(--blue);background:#edf7ff}
 #mapWind svg{color:#157abc}
 .map{background:#f4faff;border-color:#bed9ed}
-.ring{border-color:#687e97}
+.ring{border-color:var(--text-muted)}
 #seek::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--done,0%),#bad9eb var(--done,0%))}
-#seek::-webkit-slider-thumb {background:#0678c4}
-#seek::-moz-range-thumb{background:#0678c4}
+#seek::-webkit-slider-thumb {background:var(--blue)}
+#seek::-moz-range-thumb{background:var(--blue)}
 .physical{border-color:#b5d3e7}
 #stage .scenehead,#stage .story{color:white}
-#gain{color:#0975bc}
+#gain{color:var(--link-color)}
 .actions .primary{color:white}
-dialog p,dialog li,.notebody *{color:#344e67}
-dialog h2,.notebody h3{color:#15689c}
+dialog p,dialog li,.notebody *{color:var(--ink)}
+dialog h2,.notebody h3{color:var(--heading)}

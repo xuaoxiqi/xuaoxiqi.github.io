@@ -1,0 +1,10 @@
+@import url("typography.css");
+
+/* The embedded Word exports set syntax colors on individual spans. */
+body { color: var(--ink); }
+.WordSection1 span[style*="color:black"] { color: var(--ink) !important; }
+.WordSection1 span[style*="color:#0000C8"] { color: var(--heading) !important; }
+.WordSection1 span[style*="color:red"] { color: #b02c24 !important; }
+.WordSection1 span[style*="color:#70AD47"] { color: #287543 !important; }
+.WordSection1 span[style*="color:#ED7D31"] { color: #a34614 !important; }
+.WordSection1 span[style*="color:#FFC000"] { color: #836006 !important; }

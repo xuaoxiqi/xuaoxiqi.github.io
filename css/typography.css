@@ -1,5 +1,17 @@
 /* Shared text roles. Navigation, diagrams and the profile card have their own scales. */
 :root {
+    /* Page colors shared by the main site, courses and research articles. */
+    --blue: #006fc6;
+    --heading: #163f61;
+    --ink: #243c50;
+    --text-muted: #516b80;
+    --link-color: #0069bb;
+    --blue-hover: #0061ad;
+    --primary-rgb: 0, 111, 198;
+    --accent-rgb: var(--primary-rgb);
+    --primary-color: var(--blue);
+    --accent-color: var(--blue);
+
     --ui: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
     --zh: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
     --serif: Georgia, "Times New Roman", serif;

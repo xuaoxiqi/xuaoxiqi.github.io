@@ -8,17 +8,17 @@
 <title>理解 WMLES：从 N–S 离散到壁面应力模型</title>
 <link rel="stylesheet" href="css/typography.css">
 <style>
-:root{--ink:#202d36;--muted:#546671;--line:#e4e9ed;--link:#246e95;--soft:#f6f9fb;--mild:#f8fafb}
+:root{--line:#e4e9ed;--soft:#f6f9fb;--mild:#f8fafb}
 *{box-sizing:border-box}
 html{font-size:16px}
 body{background:#f4f6f7;color:var(--ink);font:var(--type-body-zh);margin:0;letter-spacing:.007em}
 article{max-width:960px;margin:40px auto 65px;padding:62px 74px 74px;background:#fff;border:1px solid #e9edf0;box-shadow:0 6px 25px rgba(25,53,72,.055)}
-h1{font-size:32px;line-height:1.4;margin:0 0 8px;letter-spacing:.005em;font-weight:700;color:#1b2d39}
-.subtitle{font-size:16px;color:#62727e;margin:0 0 29px;padding-bottom:25px;border-bottom:1px solid var(--line)}
-h2{font-size:24px;font-weight:600;line-height:1.55;border-bottom:1px solid var(--line);padding-bottom:11px;margin:58px 0 var(--space-section);color:#1f394b}
-h3{font:var(--type-group);font-family:var(--zh);margin:39px 0 var(--space-subheading);color:#253c4b}
-h4{font:var(--type-entry);font-family:var(--zh);margin:0 0 var(--space-subheading);color:#2b4352}
-p{margin:var(--space-paragraph) 0}strong{font-weight:600;color:#1a3648}
+h1{font-size:32px;line-height:1.4;margin:0 0 8px;letter-spacing:.005em;font-weight:700;color:var(--blue)}
+.subtitle{font-size:16px;color:var(--text-muted);margin:0 0 29px;padding-bottom:25px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;font-weight:600;line-height:1.55;border-bottom:1px solid var(--line);padding-bottom:11px;margin:58px 0 var(--space-section);color:var(--blue)}
+h3{font:var(--type-group);font-family:var(--zh);margin:39px 0 var(--space-subheading);color:var(--heading)}
+h4{font:var(--type-entry);font-family:var(--zh);margin:0 0 var(--space-subheading);color:var(--heading)}
+p{margin:var(--space-paragraph) 0}strong{font-weight:600;color:var(--heading)}
 h2+h3,h3+p{margin-top:0}
 article > p:not(.subtitle),.method-card p{text-align:var(--prose-align)}
 math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.05em}
@@ -26,23 +26,21 @@ math[display="block"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hi
 .diagram{margin:25px 0 29px}
 .diagram-frame{padding:14px 14px 10px;border:1px solid #dce6ec;border-radius:9px;background:#fcfdfe}
 .diagram svg{display:block;width:100%;height:auto}
-.diagram figcaption{font-size:var(--size-detail);color:#637581;text-align:center;max-width:735px;margin:10px auto 0;line-height:1.65}
+.diagram figcaption{font-size:var(--size-detail);color:var(--text-muted);text-align:center;max-width:735px;margin:10px auto 0;line-height:1.65}
 .paired-formulas{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:26px 0}
 .formula-panel{border:1px solid #dce5eb;border-radius:8px;padding:18px 21px 16px;background:#fafbfd}
-.formula-panel h4{color:#204560}
 .formula-panel p{margin:5px 0 7px}
-.formula-panel .mini{font-size:14px;color:#596f7b;margin-top:9px}
+.formula-panel .mini{font-size:14px;color:var(--text-muted);margin-top:9px}
 .formula-panel math[display="block"]{margin:8px auto 10px}
 .simple-flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:7px;align-items:center;margin:24px 0 28px}
 .simple-flow>div{text-align:center;border:1px solid #dce5eb;background:#f8fafc;border-radius:6px;padding:14px 10px;font-size:14px;line-height:1.85}
-.simple-flow>span{text-align:center;font-size:21px;color:#758c9c}.simple-flow strong{font-size:16px}
+.simple-flow>span{text-align:center;font-size:21px;color:var(--text-muted)}.simple-flow strong{font-size:16px}
 .method-compare{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:24px 0}
 .method-card{padding:20px 22px;border:1px solid #dae5eb;border-radius:8px;background:#f9fbfc;min-width:0}
-.method-card h4{color:#26475c}
 .method-card p{font-size:15px;margin:9px 0}
 .method-card math[display="block"]{font-size:1.1em;margin:12px 0}
 table{border-collapse:collapse;width:100%;margin:20px 0 25px;font-size:15px}
-th,td{padding:10px 14px;border-bottom:1px solid #e4e9ed}th{background:#f2f6f8;color:#314c5d}td{color:#304550}th:first-child,td:first-child{text-align:left}
+th,td{padding:10px 14px;border-bottom:1px solid #e4e9ed}th{background:#f2f6f8;color:var(--heading)}td{color:var(--ink)}th:first-child,td:first-child{text-align:left}
 table math{font-size:1em}
 @media(max-width:860px){body{background:#fff}article{margin:0 auto;padding:36px 24px 55px;border:none;box-shadow:none}h1{font-size:27px}h2{font-size:22px;margin-top:48px}.method-card,.formula-panel{padding:16px 13px}.diagram-frame{padding:6px}}
 @media(max-width:570px){html{font-size:15px}article{padding:26px 16px 46px}math[display="block"]{font-size:1.06em}.simple-flow{grid-template-columns:1fr;gap:0}.simple-flow>span{transform:rotate(90deg);padding:3px 0}.method-card math[display="block"]{font-size:1.0em}table{font-size:13px}th,td{padding:9px 7px}}

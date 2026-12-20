@@ -8,16 +8,15 @@ body {
 }
 
 a {
-	color: #000000;
-	/*color: #3964c2;*/
+	color: var(--link-color);
 	font-weight: normal;
 	text-decoration: none;
 	padding-bottom:1px;
-	border-bottom:1px solid #000;
+	border-bottom:1px solid currentColor;
 }
 
 a:hover {
-	color: #000000;
+	color: var(--link-color);
 	font-weight: bold;
 }
 
@@ -27,7 +26,7 @@ table, th, td {
 
 th {
     background-color: #f5f5f5;
-    color: black;
+    color: var(--heading);
 }
 td {
 	font-size: 13px;
@@ -131,7 +130,7 @@ nav li {
 	border-radius: 8px;
 	box-shadow: 0 0 16px 0 #002222;
 	opacity: 0.85;
-	color: #000000;
+	color: var(--ink);
 	line-height: 2.0;
 }
 
@@ -307,7 +306,7 @@ div.div0 {
 	background-color: #BBBBBB;
 	border-radius: 8px;
 	box-shadow: 0 0 16px 0 #001111;
-	color: #000000;
+	color: var(--ink);
 	text-align: var(--prose-align);
 }
 
@@ -315,7 +314,7 @@ div.div0 {
 	background-color: #FFFFFF;
 	border-radius: 8px;
 	padding: 8px;
-	color: #000000;
+	color: var(--ink);
 	font: var(--type-body);
 }
 
@@ -324,13 +323,16 @@ div.div0 {
 	overflow-wrap: anywhere;
 }
 #articlePost:not(.course-page) h1 {
+	color: var(--blue);
 	font: 400 31px/1.2 var(--serif);
 }
 #articlePost:not(.course-page) h2 {
+	color: var(--heading);
 	font: var(--type-group);
 	margin-bottom: var(--space-section);
 }
 #articlePost:not(.course-page) h3 {
+	color: var(--heading);
 	font: var(--type-entry);
 	margin-bottom: var(--space-subheading);
 }
@@ -370,18 +372,25 @@ div.div0 {
 	text-decoration: none;
 }
 
+#articlePost:not(.course-page) p a[href],
+.news-archive-content p a[href] {
+	border-bottom-color: transparent;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+#articlePost:not(.course-page) pre font[color="red"] { color: #b02c24; }
 #articlePost a:hover {
 	text-decoration: underline;
 }
 
 #articlePost a.publications {
-	text-decoration: none;
-	color: blue;
+	color: var(--link-color);
 	padding-bottom:1px;
 	border-bottom:1px solid #FFF;
 }
 #articlePost a.publications:hover {
-	color: red;
+	color: var(--link-color);
 	font-weight: inherit;
 }
 
@@ -427,23 +436,13 @@ div.div0 {
 /* === Global Theme (from _layouts/main.html) === */
 :root {
 	--gutter: max(24px, (100% - 1512px) / 2);
-	--primary-rgb: 17, 60, 114; /* #113c72 */
-	--accent-rgb: 26, 110, 209; /* #1a6ed1 */
-	--primary-color: rgb(var(--primary-rgb));
-	--accent-color: rgb(var(--accent-rgb));
-	--link-color: #115db2;
 	--accent-soft: #e9f3ff;
 	--accent-border: #c0dbfa;
-	--accent-text: #1359a2;
-	--nav-start: #0b3263;
-	--nav-end: #115797;
-	--on-dark-muted: #d9e9fc;
-	--highlight-color: #e76f51;
+	--accent-text: var(--heading);
+	--on-dark-muted: white;
 	--bg-light-gray: #f5f9fe;
 	--bg-off-white: #fdfdfd;
-	--text-dark: #1d324b;
 	--text-light: #ffffff;
-	--text-muted: #5f6c7b;
 	--border-color: #d5e3f3;
 	--highlight-active: #ffffff;
 	--highlight-accent: #76d4ff;
@@ -458,7 +457,7 @@ div.div0 {
 
 body {
 	background-color: var(--bg-light-gray) !important;
-	color: var(--text-dark);
+	color: var(--ink);
 	margin: 0;
 	padding-bottom: 60px;
 	-webkit-font-smoothing: antialiased;
@@ -483,11 +482,11 @@ body {
 	padding: 5px 10px;
 	border-radius: 4px;
 	display: inline-block;
-	opacity: 0.96;
+	opacity: 1;
 }
 
 #navBarBottom a:hover {
-	background-color: rgba(255,255,255,0.15) !important;
+	background-color: var(--blue-hover) !important;
 	color: #ffffff !important;
 	opacity: 1;
 }
@@ -496,7 +495,7 @@ body {
 	color: var(--highlight-active) !important;
 	font-weight: 800 !important;
 	opacity: 1 !important;
-	background-color: rgba(255,255,255,0.1);
+	background-color: var(--blue-hover);
 	border-bottom: 2px solid var(--highlight-accent);
 }
 
@@ -514,7 +513,7 @@ nav#navBarBottom {
 	left: 0;
 	width: 100%;
 	height: 40px;
-	background-color: #0d3564;
+	background-color: var(--blue);
 	box-shadow: 0 -1px 5px rgba(9, 49, 94, 0.12);
 	color: var(--on-dark-muted);
 	display: flex;
@@ -637,12 +636,12 @@ nav#navBarBottom {
 
 /* === Page: Tensor Analysis Course (tensor-analysis.html) === */
 .page-tensor-analysis-course {
-	color: var(--text-dark);
+	color: var(--ink);
 	text-align: left;
 }
 
 .page-tensor-analysis-course a {
-	color: var(--primary-color);
+	color: var(--link-color);
 }
 
 .page-tensor-analysis-course .course-breadcrumb {
@@ -656,7 +655,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .course-breadcrumb a {
 	border-bottom: 1px solid rgba(var(--primary-rgb), 0.45);
-	color: var(--primary-color) !important;
+	color: var(--link-color) !important;
 	font-weight: 600;
 	text-decoration: none;
 }
@@ -686,7 +685,7 @@ nav#navBarBottom {
 	position: absolute;
 	inset: 0 auto 0 0;
 	width: 6px;
-	background: linear-gradient(180deg, var(--accent-color), var(--primary-color));
+	background: var(--blue);
 }
 
 .page-tensor-analysis-course .course-eyebrow {
@@ -708,7 +707,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .course-hero h1 span {
 	display: block;
 	margin-top: 8px;
-	color: #526574;
+	color: var(--text-muted);
 	font-family: var(--ui);
 	font-size: clamp(21px, 3vw, 30px);
 	font-weight: 400;
@@ -717,7 +716,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .course-lead {
 	max-width: 760px;
 	margin: 24px 0 0;
-	color: #455966;
+	color: var(--ink);
 	font-size: clamp(17px, 2vw, 20px);
 	line-height: 1.75;
 	text-align: var(--prose-align);
@@ -738,7 +737,7 @@ nav#navBarBottom {
 	border: 1px solid var(--border-color);
 	border-radius: 999px;
 	background: #f4f7f8;
-	color: #405360;
+	color: var(--ink);
 	font-size: 13px;
 	font-weight: 600;
 }
@@ -805,7 +804,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .tensor-equation {
 	display: block;
 	margin-top: 11px;
-	color: #536673;
+	color: var(--text-muted);
 	font-family: var(--serif);
 	font-size: 18px;
 }
@@ -818,7 +817,7 @@ nav#navBarBottom {
 	padding: 8px 11px;
 	border-radius: 7px;
 	background: rgba(233, 243, 255, 0.95);
-	color: #49606d;
+	color: var(--text-muted);
 	font-size: 12px;
 	line-height: 1.45;
 }
@@ -879,7 +878,7 @@ nav#navBarBottom {
 }
 
 .page-tensor-analysis-course .course-positioning strong {
-	color: var(--primary-color);
+	color: var(--heading);
 }
 
 .page-tensor-analysis-course .learning-path {
@@ -891,7 +890,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .learning-path li {
 	position: relative;
 	padding: 0 0 17px 31px;
-	color: #435764;
+	color: var(--ink);
 }
 
 .page-tensor-analysis-course .learning-path li:last-child {
@@ -923,7 +922,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .learning-path strong {
 	display: block;
-	color: var(--primary-color);
+	color: var(--heading);
 	font-size: 14px;
 }
 
@@ -979,7 +978,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .chapter h3,
 .page-tensor-analysis-course .workflow-step h3 {
 	margin: 0 0 var(--space-subheading);
-	color: var(--primary-color);
+	color: var(--heading);
 	font: var(--type-entry);
 }
 
@@ -1043,7 +1042,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .resource-note {
 	margin-top: auto;
 	padding-top: 16px;
-	color: #7b8d98;
+	color: var(--text-muted);
 	font-size: 12px;
 }
 
@@ -1061,7 +1060,7 @@ nav#navBarBottom {
 	align-items: center;
 	padding: 12px 0;
 	border-bottom: 1px solid var(--border-color);
-	color: #354b57;
+	color: var(--ink);
 	font-size: 13px;
 	line-height: 1.45;
 }
@@ -1076,12 +1075,12 @@ nav#navBarBottom {
 }
 
 .page-tensor-analysis-course .resource-release-list strong {
-	color: var(--primary-color);
+	color: inherit;
 	font-family: var(--mono);
 }
 
 .page-tensor-analysis-course .resource-release-list a {
-	color: var(--primary-color);
+	color: var(--link-color);
 	font-weight: 600;
 	text-decoration: none;
 	border-bottom: 1px solid var(--accent-color);
@@ -1099,11 +1098,11 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .resource-status.is-released {
 	background: rgba(65, 177, 164, 0.14);
-	color: #2c7a72;
+	color: #246d67;
 }
 
 .page-tensor-analysis-course .resource-date {
-	color: #7b8d98;
+	color: var(--text-muted);
 	font-family: var(--mono);
 	font-size: 12px;
 	white-space: nowrap;
@@ -1167,13 +1166,13 @@ nav#navBarBottom {
 .page-tensor-analysis-course .info-table th {
 	width: 30%;
 	background: #f6f9fa;
-	color: #48606d;
+	color: var(--heading);
 	font-size: var(--size-detail);
 	font-weight: 600;
 }
 
 .page-tensor-analysis-course .info-table td {
-	color: #354b57;
+	color: var(--ink);
 	font-size: var(--size-detail);
 }
 
@@ -1206,7 +1205,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .instructor-card p {
 	margin: 8px 0 0;
-	color: #e2efff;
+	color: var(--text-light);
 	font-size: 14px;
 	line-height: 1.7;
 }
@@ -1401,7 +1400,7 @@ nav#navBarBottom {
 
 /* === Page: Local News Archive === */
 .news-archive-page {
-	color: var(--text-dark);
+	color: var(--ink);
 	font-family: var(--ui);
 	text-align: left;
 }
@@ -1438,7 +1437,7 @@ nav#navBarBottom {
 
 .news-archive-eyebrow {
 	margin: 34px 0 8px;
-	color: #abdfff;
+	color: var(--text-light);
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.15em;
@@ -1478,7 +1477,7 @@ nav#navBarBottom {
 
 .news-archive-content {
 	padding: clamp(28px, 5vw, 54px) clamp(4px, 4vw, 34px);
-	color: #253b46;
+	color: var(--ink);
 	font-size: 16px;
 	line-height: 1.85;
 	overflow-wrap: anywhere;
@@ -1506,12 +1505,12 @@ nav#navBarBottom {
 .news-archive-content h3,
 .news-archive-content h4 {
 	margin: 1.7em 0 var(--space-subheading);
-	color: var(--primary-color);
+	color: var(--heading);
 	line-height: 1.45;
 	text-align: left;
 }
 
-.news-archive-content :is(h1, h2) { margin-bottom: var(--space-section); }
+.news-archive-content :is(h1, h2) { margin-bottom: var(--space-section); color: var(--blue); }
 
 .news-archive-content blockquote {
 	margin: 24px 0;
@@ -1536,7 +1535,7 @@ nav#navBarBottom {
 }
 
 .news-archive-content a {
-	color: var(--primary-color);
+	color: var(--link-color);
 	border-bottom-color: var(--accent-color);
 }
 
