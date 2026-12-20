@@ -3,631 +3,282 @@ layout: main
 description: High-performance computing facilities used by Ao Xu's group for large-scale numerical simulations, parallel computing, and research data storage.
 title: Facilities
 seo_title: Facilities | Ao Xu (徐翱) | High-Performance Computing
-hero_eyebrow: Research Infrastructure
-hero_title: Facilities
-hero_intro: In-house computing infrastructure for large-scale numerical simulations and data-intensive research.
-hero_meta:
-  - HPC Cluster
-  - Parallel Computing
-  - Research Storage
-hero_mark: F
-hero_links:
-  - label: CPU Overview
-    href: "#cpu-overview-heading"
-  - label: Compute Nodes
-    href: "#compute-nodes-heading"
-  - label: Storage Overview
-    href: "#storage-overview-heading"
+storage_date: "20 July 2026"
+cpu_groups:
+  - key: intel
+    id: compute-nodes-intel
+    name: Intel compute
+    family: Xeon Platinum 81xx and Gold 6226R
+    nodes:
+      - { name: node01, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 48, sockets: 2, year: 2017 }
+      - { name: node02, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 48, sockets: 2, year: 2017 }
+      - { name: node03, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 48, sockets: 2, year: 2017 }
+      - { name: node04, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 48, sockets: 2, year: 2017 }
+      - { name: node05, model: "Intel(R) Xeon(R) Platinum 8170 CPU @ 2.10GHz", cores: 52, sockets: 2, year: 2017 }
+      - { name: node06, model: "Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz", cores: 32, sockets: 2, year: 2020 }
+      - { name: node07, model: "Intel(R) Xeon(R) Platinum 8170M CPU @ 2.10GHz", cores: 52, sockets: 2, year: 2017 }
+      - { name: node08, model: "Intel(R) Xeon(R) Platinum 8170M CPU @ 2.10GHz", cores: 52, sockets: 2, year: 2017 }
+      - { name: node09, model: "Intel(R) Xeon(R) Platinum 8176 CPU @ 2.10GHz", cores: 56, sockets: 2, year: 2017 }
+      - { name: Dell00, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 24, sockets: 1, year: 2017 }
+      - { name: Dell01, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 24, sockets: 1, year: 2017 }
+      - { name: Dell02, model: "Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz", cores: 24, sockets: 1, year: 2017 }
+  - key: amd
+    id: compute-nodes-amd
+    name: AMD compute
+    family: EPYC 7763
+    nodes:
+      - { name: node1, model: "AMD EPYC 7763 64-Core Processor", cores: 128, sockets: 2, year: 2021 }
+      - { name: node2, model: "AMD EPYC 7763 64-Core Processor", cores: 128, sockets: 2, year: 2021 }
+      - { name: node3, model: "AMD EPYC 7763 64-Core Processor", cores: 128, sockets: 2, year: 2021 }
+      - { name: node4, model: "AMD EPYC 7763 64-Core Processor", cores: 128, sockets: 2, year: 2021 }
+      - { name: node5, model: "AMD EPYC 7763 64-Core Processor", cores: 128, sockets: 2, year: 2021 }
+      - { name: node6, model: "AMD EPYC 7763 64-Core Processor", cores: 128, sockets: 2, year: 2021 }
+  - key: management
+    id: management-nodes-heading
+    name: Management & I/O
+    family: Xeon Silver 4110, Gold 6244 and EPYC 9135
+    nodes:
+      - { name: master, model: "Intel(R) Xeon(R) Silver 4110 CPU @ 2.10GHz", cores: 16, sockets: 1, year: 2017 }
+      - { name: io, model: "Intel(R) Xeon(R) Gold 6244 CPU @ 3.60GHz", cores: 8, sockets: 1, year: 2019 }
+      - { name: io2, model: "AMD EPYC 9135 16-Core Processor", cores: 16, sockets: 1, year: 2024 }
+
+# Only local devices count toward capacity. Each mount keeps its reported usage.
+storage_nodes:
+  - name: master
+    local:
+      - { mount: /data1, device: /dev/sdd, tb: 11, used: 75 }
+      - { mount: /data2, device: /dev/sdf, tb: 21, used: 47 }
+      - { mount: /data3, device: /dev/sde, tb: 21, used: 49 }
+      - { mount: /data4, device: /dev/sdh, tb: 19, used: 74 }
+      - { mount: /data5, device: /dev/sdg, tb: 11, used: 46 }
+      - { mount: /data6, device: /dev/sdj, tb: 11, used: 26 }
+      - { mount: /data7, device: /dev/sdi, tb: 17, used: 13 }
+      - { mount: /data8, device: /dev/sdb, tb: 17, used: 75 }
+      - { mount: /data9, device: /dev/sda, tb: 17, used: 49 }
+  - name: node06
+    local:
+      - { mount: /localdata1, device: /dev/sdb, tb: 17, used: 38 }
+      - { mount: /localdata2, device: /dev/sdc, tb: 17, used: 95 }
+      - { mount: /localdata3, device: /dev/sdd, tb: 17, used: 98 }
+      - { mount: /localdata4, device: /dev/sde, tb: 17, used: 25 }
+      - { mount: /localdata5, device: /dev/sdf, tb: 17, used: 43 }
+      - { mount: /localdata6, device: /dev/sdg, tb: 17, used: 52 }
+      - { mount: /localdata7, device: /dev/sdh, tb: 17, used: 42 }
+      - { mount: /localNVME, device: /dev/nvme0n1, tb: 3.7, used: 64 }
+    nfs:
+      - { mount: /data1, tb: 11, used: 75 }
+      - { mount: /data2, tb: 21, used: 47 }
+      - { mount: /data3, tb: 21, used: 49 }
+      - { mount: /data4, tb: 19, used: 74 }
+      - { mount: /data5, tb: 11, used: 46 }
+      - { mount: /data6, tb: 11, used: 26 }
+      - { mount: /data7, tb: 17, used: 13 }
+      - { mount: /data8, tb: 17, used: 75 }
+      - { mount: /data9, tb: 17, used: 49 }
+  - name: io
+    local:
+      - { mount: /data92, device: /dev/sdc, tb: 11, used: 89 }
+      - { mount: /data93, device: /dev/sdg, tb: 21, used: 97 }
+      - { mount: /data94, device: /dev/sdh, tb: 21, used: 83 }
+      - { mount: /data95, device: /dev/sdi, tb: 21, used: 89 }
+      - { mount: /data96, device: /dev/sdj, tb: 11, used: 100 }
+      - { mount: /data97, device: /dev/sdm, tb: 17, used: 91 }
+      - { mount: /data98, device: /dev/sdl, tb: 17, used: 89 }
+      - { mount: /data99, device: /dev/sdk, tb: 11, used: 85 }
+      - { mount: /dataAX, device: /dev/sde, tb: 21, used: 77 }
+      - { mount: /dataAX2, device: /dev/sdd, tb: 21, used: 1 }
+      - { mount: /dataJLS, device: /dev/sdf, tb: 21, used: 98 }
+      - { mount: /dataJLS2, device: /dev/sdb, tb: 21, used: 50 }
+    nfs:
+      - { mount: /nfsdata1, tb: 11, used: 75 }
+      - { mount: /nfsdata2, tb: 21, used: 47 }
+      - { mount: /nfsdata3, tb: 21, used: 49 }
+      - { mount: /nfsdata4, tb: 19, used: 74 }
+      - { mount: /nfsdata5, tb: 11, used: 46 }
+      - { mount: /nfsdata6, tb: 11, used: 26 }
+      - { mount: /nfsdata7, tb: 17, used: 13 }
+      - { mount: /nfsdata8, tb: 17, used: 75 }
+      - { mount: /nfsdata9, tb: 17, used: 49 }
+  - name: io2
+    local:
+      - { mount: /dataJLS1, device: /dev/sdd, tb: 21, used: 81 }
+      - { mount: /dataXBR2, device: /dev/sdf, tb: 21, used: 95 }
+      - { mount: /dataXBR4, device: /dev/sdc1, tb: 21, used: 98 }
+      - { mount: /dataWHL, device: /dev/sdb, tb: 21, used: 89 }
+      - { mount: /dataXBR, device: /dev/sdh, tb: 21, used: 80 }
+      - { mount: /dataXBR3, device: /dev/sde, tb: 21, used: 82 }
+      - { mount: /dataXBR1, device: /dev/sdg, tb: 21, used: 94 }
+      - { mount: /dataXBR5, device: /dev/sda, tb: 21, used: 88 }
+    nfs:
+      - { mount: /nfsdata1, tb: 11, used: 75 }
+      - { mount: /nfsdata2, tb: 21, used: 47 }
+      - { mount: /nfsdata3, tb: 21, used: 49 }
+      - { mount: /nfsdata4, tb: 19, used: 74 }
+      - { mount: /nfsdata5, tb: 11, used: 46 }
+      - { mount: /nfsdata6, tb: 11, used: 26 }
+      - { mount: /nfsdata7, tb: 17, used: 13 }
+      - { mount: /nfsdata8, tb: 17, used: 75 }
+      - { mount: /nfsdata9, tb: 17, used: 49 }
 ---
 
-<div id="divPost">
-<article class="page-facilities" id="articlePost">
-{% include page-hero.html %}
-<section aria-labelledby="cpu-overview-heading" class="facilities-section">
-<h2 id="cpu-overview-heading">CPU Overview</h2>
-<p class="section-intro">A summary of the cluster processing capacity, followed by the current management, I/O, and compute nodes.</p>
-<div class="summary-grid">
-<div class="summary-card">
-<h3>Total CPU Cores</h3>
-<p class="value" id="total-cores">0</p>
-</div>
-<div class="summary-card">
-<h3>Total Compute Cores</h3>
-<p class="value" id="compute-cores">0</p>
-<div class="sub-value">
-<span class="intel-text" id="compute-intel-cores">0</span> Intel +
-                            <span class="amd-text" id="compute-amd-cores">0</span> AMD
-                        </div>
-</div>
-<div class="summary-card">
-<h3>Mgmt &amp; I/O Cores</h3>
-<p class="value" id="io-master-cores">0</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="management-nodes-heading" class="facilities-section">
-<h2 id="management-nodes-heading">Management &amp; I/O Nodes</h2>
-<div aria-label="Management node specifications" class="table-scroll" role="region" tabindex="0">
-<table id="master-node">
-<thead>
-<tr>
-<th>Node Name</th>
-<th>CPU Model</th>
-<th>Cores</th>
-<th>Sockets</th>
-<th>Release Year</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>master</td>
-<td>Intel(R) Xeon(R) Silver 4110 CPU @ 2.10GHz</td>
-<td class="cores">16</td>
-<td>1</td>
-<td>2017</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div aria-label="I/O node specifications" class="table-scroll" role="region" tabindex="0">
-<table id="io-nodes">
-<thead>
-<tr>
-<th>Node Name</th>
-<th>CPU Model</th>
-<th>Cores</th>
-<th>Sockets</th>
-<th>Release Year</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>io</td>
-<td>Intel(R) Xeon(R) Gold 6244 CPU @ 3.60GHz</td>
-<td class="cores">8</td>
-<td>1</td>
-<td>2019</td>
-</tr>
-<tr>
-<td>io2</td>
-<td>AMD EPYC 9135 16-Core Processor</td>
-<td class="cores">16</td>
-<td>1</td>
-<td>2024</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section aria-labelledby="compute-nodes-heading" class="facilities-section">
-<h2 id="compute-nodes-heading">Compute Nodes</h2>
-<h3 class="partition-title intel">Intel Partition</h3>
-<div aria-label="Intel compute node specifications" class="table-scroll" role="region" tabindex="0">
-<table id="compute-nodes-intel">
-<thead>
-<tr>
-<th>Node Name</th>
-<th>CPU Model</th>
-<th>Cores</th>
-<th>Sockets</th>
-<th>Release Year</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>node01</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">48</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node02</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">48</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node03</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">48</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node04</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">48</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node05</td>
-<td>Intel(R) Xeon(R) Platinum 8170 CPU @ 2.10GHz</td>
-<td class="cores">52</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node06</td>
-<td>Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz</td>
-<td class="cores">32</td>
-<td>2</td>
-<td>2020</td>
-</tr>
-<tr>
-<td>node07</td>
-<td>Intel(R) Xeon(R) Platinum 8170M CPU @ 2.10GHz</td>
-<td class="cores">52</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node08</td>
-<td>Intel(R) Xeon(R) Platinum 8170M CPU @ 2.10GHz</td>
-<td class="cores">52</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>node09</td>
-<td>Intel(R) Xeon(R) Platinum 8176 CPU @ 2.10GHz</td>
-<td class="cores">56</td>
-<td>2</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>Dell00</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">24</td>
-<td>1</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>Dell01</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">24</td>
-<td>1</td>
-<td>2017</td>
-</tr>
-<tr>
-<td>Dell02</td>
-<td>Intel(R) Xeon(R) Platinum 8160 CPU @ 2.10GHz</td>
-<td class="cores">24</td>
-<td>1</td>
-<td>2017</td>
-</tr>
-</tbody>
-</table>
-</div>
-<h3 class="partition-title amd">AMD Partition</h3>
-<div aria-label="AMD compute node specifications" class="table-scroll" role="region" tabindex="0">
-<table id="compute-nodes-amd">
-<thead>
-<tr>
-<th>Node Name</th>
-<th>CPU Model</th>
-<th>Cores</th>
-<th>Sockets</th>
-<th>Release Year</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>node1</td>
-<td>AMD EPYC 7763 64-Core Processor</td>
-<td class="cores">128</td>
-<td>2</td>
-<td>2021</td>
-</tr>
-<tr>
-<td>node2</td>
-<td>AMD EPYC 7763 64-Core Processor</td>
-<td class="cores">128</td>
-<td>2</td>
-<td>2021</td>
-</tr>
-<tr>
-<td>node3</td>
-<td>AMD EPYC 7763 64-Core Processor</td>
-<td class="cores">128</td>
-<td>2</td>
-<td>2021</td>
-</tr>
-<tr>
-<td>node4</td>
-<td>AMD EPYC 7763 64-Core Processor</td>
-<td class="cores">128</td>
-<td>2</td>
-<td>2021</td>
-</tr>
-<tr>
-<td>node5</td>
-<td>AMD EPYC 7763 64-Core Processor</td>
-<td class="cores">128</td>
-<td>2</td>
-<td>2021</td>
-</tr>
-<tr>
-<td>node6</td>
-<td>AMD EPYC 7763 64-Core Processor</td>
-<td class="cores">128</td>
-<td>2</td>
-<td>2021</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section aria-labelledby="storage-overview-heading" class="facilities-section facilities-storage">
-<div class="section-heading">
-<div>
-<h2 id="storage-overview-heading">Storage Overview</h2>
-<p class="section-intro">Local storage attached to each cluster node, with utilisation updated on 20 July 2026. Use the NFS controls to inspect shared mounts without duplicating them in the capacity total.</p>
-</div>
-</div>
-<div class="storage-summary-card">
-<div id="total-size-display">Calculating...</div>
-<div class="storage-breakdown" id="total-used-free-display">Calculating used and free capacity...</div>
-<p>Total Unique Storage Capacity</p>
-</div>
-<div class="visualization-container" id="vis-container">
-<!-- Left Column: node06 -->
-<div class="node-column">
-<div class="node client-node" id="node06">
-<h3 class="node-title"><span aria-hidden="true" class="node-icon"></span>node06</h3>
-<div class="node-content">
-<h4>Local Drives</h4>
-<div class="drive local" data-device="/dev/sdb" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata1</span><span class="drive-size">17T</span><span class="drive-percent">38%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 38%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdc" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata2</span><span class="drive-size">17T</span><span class="drive-percent">95%</span></div><div class="usage-bar-container"><div class="usage-bar red" style="width: 95%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdd" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata3</span><span class="drive-size">17T</span><span class="drive-percent">98%</span></div><div class="usage-bar-container"><div class="usage-bar red" style="width: 98%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sde" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata4</span><span class="drive-size">17T</span><span class="drive-percent">25%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 25%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdf" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata5</span><span class="drive-size">17T</span><span class="drive-percent">43%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 43%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdg" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata6</span><span class="drive-size">17T</span><span class="drive-percent">52%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 52%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdh" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localdata7</span><span class="drive-size">17T</span><span class="drive-percent">42%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 42%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/nvme0n1" data-size="3.7"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/localNVME</span><span class="drive-size">3.7T</span><span class="drive-percent">64%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 64%;"></div></div></div></div>
-<button aria-controls="node06-nfs-section" aria-expanded="false" class="collapsible-title collapsed" data-target="node06-nfs-section" type="button">NFS Mounts</button>
-<div aria-hidden="true" class="nfs-section collapsed" id="node06-nfs-section">
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data1</span><span class="drive-size">11T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data2</span><span class="drive-size">21T</span><span class="drive-percent">47%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 47%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data3</span><span class="drive-size">21T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data4</span><span class="drive-size">19T</span><span class="drive-percent">74%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 74%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data5</span><span class="drive-size">11T</span><span class="drive-percent">46%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 46%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data6</span><span class="drive-size">11T</span><span class="drive-percent">26%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 26%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data7</span><span class="drive-size">17T</span><span class="drive-percent">13%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 13%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data8</span><span class="drive-size">17T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data9</span><span class="drive-size">17T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Center Column: master -->
-<div class="node-column master-column">
-<div class="node master-node" id="master">
-<h3 class="node-title"><span aria-hidden="true" class="node-icon"></span>master</h3>
-<div class="node-content">
-<h4>Local Drives</h4>
-<div class="drive local" data-device="/dev/sdd" data-size="11"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data1</span><span class="drive-size">11T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdf" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data2</span><span class="drive-size">21T</span><span class="drive-percent">47%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 47%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sde" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data3</span><span class="drive-size">21T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdh" data-size="19"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data4</span><span class="drive-size">19T</span><span class="drive-percent">74%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 74%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdg" data-size="11"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data5</span><span class="drive-size">11T</span><span class="drive-percent">46%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 46%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdj" data-size="11"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data6</span><span class="drive-size">11T</span><span class="drive-percent">26%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 26%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdi" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data7</span><span class="drive-size">17T</span><span class="drive-percent">13%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 13%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdb" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data8</span><span class="drive-size">17T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sda" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data9</span><span class="drive-size">17T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-</div>
-</div>
-</div>
-<!-- Right Column: io & io2 -->
-<div class="node-column">
-<div class="node client-node" id="io">
-<h3 class="node-title"><span aria-hidden="true" class="node-icon"></span>io</h3>
-<div class="node-content">
-<h4>Local Drives</h4>
-<div class="drive local" data-device="/dev/sdc" data-size="11"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data92</span><span class="drive-size">11T</span><span class="drive-percent">89%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 89%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdg" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data93</span><span class="drive-size">21T</span><span class="drive-percent">97%</span></div><div class="usage-bar-container"><div class="usage-bar red" style="width: 97%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdh" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data94</span><span class="drive-size">21T</span><span class="drive-percent">83%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 83%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdi" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data95</span><span class="drive-size">21T</span><span class="drive-percent">89%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 89%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdj" data-size="11"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data96</span><span class="drive-size">11T</span><span class="drive-percent">100%</span></div><div class="usage-bar-container"><div class="usage-bar red" style="width: 100%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdm" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data97</span><span class="drive-size">17T</span><span class="drive-percent">91%</span></div><div class="usage-bar-container"><div class="usage-bar red" style="width: 91%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdl" data-size="17"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data98</span><span class="drive-size">17T</span><span class="drive-percent">89%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 89%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdk" data-size="11"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/data99</span><span class="drive-size">11T</span><span class="drive-percent">85%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 85%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sde" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/dataAX</span><span class="drive-size">21T</span><span class="drive-percent">77%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 77%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdd" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/dataAX2</span><span class="drive-size">21T</span><span class="drive-percent">1%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 1%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdf" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/dataJLS</span><span class="drive-size">21T</span><span class="drive-percent">98%</span></div><div class="usage-bar-container"><div class="usage-bar red" style="width: 98%;"></div></div></div></div>
-<div class="drive local" data-device="/dev/sdb" data-size="21"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/dataJLS2</span><span class="drive-size">21T</span><span class="drive-percent">50%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 50%;"></div></div></div></div>
-<button aria-controls="io-nfs-section" aria-expanded="false" class="collapsible-title collapsed" data-target="io-nfs-section" type="button">NFS Mounts</button>
-<div aria-hidden="true" class="nfs-section collapsed" id="io-nfs-section">
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata1</span><span class="drive-size">11T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata2</span><span class="drive-size">21T</span><span class="drive-percent">47%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 47%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata3</span><span class="drive-size">21T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata4</span><span class="drive-size">19T</span><span class="drive-percent">74%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 74%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata5</span><span class="drive-size">11T</span><span class="drive-percent">46%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 46%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata6</span><span class="drive-size">11T</span><span class="drive-percent">26%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 26%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata7</span><span class="drive-size">17T</span><span class="drive-percent">13%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 13%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata8</span><span class="drive-size">17T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata9</span><span class="drive-size">17T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-</div>
-</div>
-</div>
-<div class="node client-node" id="io2">
-<h3 class="node-title"><span aria-hidden="true" class="node-icon"></span>io2</h3>
-<div class="node-content">
-<h4>Local Drives</h4>
+{% include facilities-icons.html %}
+<main id="facilities">
+    <header class="cluster-hero">
+        <p class="cluster-eyebrow">Research Infrastructure</p>
+        <h1>Facilities</h1>
+        <p>Our cluster runs large-scale simulations of turbulent flows and heat transfer.</p>
+        <div class="cluster-links">
+            <a href="#compute-nodes-heading">CPU nodes <svg class="icon" aria-hidden="true"><use href="#facility-arrow-down"></use></svg></a>
+            <a href="#storage-overview-heading">Storage by node <svg class="icon" aria-hidden="true"><use href="#facility-arrow-down"></use></svg></a>
+        </div>
+    </header>
 
+    <section class="cluster-overview panel" id="cpu-overview-heading" aria-label="Cluster overview" hidden>
+        <div>
+            <h2><svg class="icon" aria-hidden="true"><use href="#facility-cpu"></use></svg>Total CPU cores</h2>
+            <div class="metric">
+                <strong id="total-cores"></strong>
+                <span><span id="compute-cores"></span> compute cores</span>
+            </div>
+            <div class="segments" aria-hidden="true">
+                <span class="intel"></span><span class="amd"></span><span class="management"></span>
+            </div>
+            <div class="legend">
+                <span class="intel">Intel compute <b id="compute-intel-cores"></b></span>
+                <span class="amd">AMD compute <b id="compute-amd-cores"></b></span>
+                <span class="management">Management &amp; I/O <b id="io-master-cores"></b></span>
+            </div>
+        </div>
+        <div>
+            <h2><svg class="icon" aria-hidden="true"><use href="#facility-hard-drive"></use></svg>Total unique storage</h2>
+            <div class="metric">
+                <strong><span id="total-size-display"></span> <small>TB</small></strong>
+                <span>Used <span id="storage-percent"></span></span>
+            </div>
+            <div class="segments" aria-hidden="true">
+                <span class="used"></span><span class="free"></span>
+            </div>
+            <div class="legend">
+                <span class="used">Used <b id="storage-used"></b></span>
+                <span aria-hidden="true">+</span>
+                <span class="free">Free <b id="storage-free"></b></span>
+                <time datetime="{{ page.storage_date | date: '%Y-%m-%d' }}">As of {{ page.storage_date }}</time>
+            </div>
+        </div>
+    </section>
 
+    <section aria-labelledby="compute-nodes-heading">
+        <header class="section-title">
+            <h2 id="compute-nodes-heading">CPU nodes</h2>
+            <p id="node-count" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#facility-server"></use></svg>
+                <span></span>
+            </p>
+        </header>
+        <div class="panel cpu-groups">
+            <div class="columns heading-row" aria-hidden="true">
+                <span>Node group</span><span class="model">Processor family</span><span>Nodes</span><span>Cores per node</span><span>Total cores</span>
+            </div>
+            {% for group in page.cpu_groups %}
+            <details id="{{ group.id }}" data-group="{{ group.key }}">
+                <summary class="columns">
+                    <span class="name">{{ group.name | escape }}</span>
+                    <span class="model">{{ group.family }}</span>
+                    <span><span class="field-label">Nodes </span>{{ group.nodes | size }}</span>
+                    <span><span class="field-label">Cores per node </span><span class="range"></span></span>
+                    <strong><span class="field-label">Total cores </span><span class="core-total"></span></strong>
+                </summary>
+                <div class="specs">
+                    <table aria-label="{{ group.name | escape }} node specifications">
+                        <thead>
+                            <tr><th scope="col">Node name</th><th scope="col">CPU model</th><th scope="col">Cores</th><th scope="col">Sockets</th><th scope="col">Release year</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for node in group.nodes %}
+                            <tr>
+                                <th scope="row">{{ node.name }}</th>
+                                <td class="model">{{ node.model }}</td>
+                                <td><span class="field-label">Cores </span><span class="cores">{{ node.cores }}</span></td>
+                                <td><span class="field-label">Sockets </span>{{ node.sockets }}</td>
+                                <td><span class="field-label">Release year </span>{{ node.year }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </section>
 
-
-
-<div class="drive local" data-device="/dev/sdd" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataJLS1</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">81%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar yellow" style="width: 81%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sdf" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataXBR2</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">95%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar red" style="width: 95%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sdc1" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataXBR4</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">98%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar red" style="width: 98%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sdb" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataWHL</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">89%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar yellow" style="width: 89%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sdh" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataXBR</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">80%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar yellow" style="width: 80%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sde" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataXBR3</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">82%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar yellow" style="width: 82%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sdg" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataXBR1</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">94%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar red" style="width: 94%;"></div>
-</div>
-</div>
-</div><div class="drive local" data-device="/dev/sda" data-size="21">
-<div class="drive-info">
-<div class="drive-label">
-<span class="drive-mount">/dataXBR5</span>
-<span class="drive-size">21T</span>
-<span class="drive-percent">88%</span>
-</div>
-<div class="usage-bar-container">
-<div class="usage-bar yellow" style="width: 88%;"></div>
-</div>
-</div>
-</div><button aria-controls="io2-nfs-section" aria-expanded="false" class="collapsible-title collapsed" data-target="io2-nfs-section" type="button">NFS Mounts</button>
-<div aria-hidden="true" class="nfs-section collapsed" id="io2-nfs-section">
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata1</span><span class="drive-size">11T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata2</span><span class="drive-size">21T</span><span class="drive-percent">47%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 47%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata3</span><span class="drive-size">21T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata4</span><span class="drive-size">19T</span><span class="drive-percent">74%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 74%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata5</span><span class="drive-size">11T</span><span class="drive-percent">46%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 46%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata6</span><span class="drive-size">11T</span><span class="drive-percent">26%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 26%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata7</span><span class="drive-size">17T</span><span class="drive-percent">13%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 13%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata8</span><span class="drive-size">17T</span><span class="drive-percent">75%</span></div><div class="usage-bar-container"><div class="usage-bar yellow" style="width: 75%;"></div></div></div></div>
-<div class="drive nfs"><div class="drive-info"><div class="drive-label"><span class="drive-mount">/nfsdata9</span><span class="drive-size">17T</span><span class="drive-percent">49%</span></div><div class="usage-bar-container"><div class="usage-bar green" style="width: 49%;"></div></div></div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-</article>
-<div class="div0"></div>
-</div>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const facilitiesPage = document.querySelector('.page-facilities');
-    if (!facilitiesPage) return;
-
-    function sumCoresInTable(tableId) {
-        const table = facilitiesPage.querySelector('#' + tableId);
-        if (!table) return 0;
-
-        return Array.from(table.querySelectorAll('td.cores')).reduce(function (total, element) {
-            return total + (parseInt(element.textContent, 10) || 0);
-        }, 0);
-    }
-
-    const managementCores = sumCoresInTable('master-node');
-    const ioCores = sumCoresInTable('io-nodes');
-    const intelCores = sumCoresInTable('compute-nodes-intel');
-    const amdCores = sumCoresInTable('compute-nodes-amd');
-    const computeCores = intelCores + amdCores;
-    const managementAndIoCores = managementCores + ioCores;
-
-    const coreValues = {
-        'total-cores': computeCores + managementAndIoCores,
-        'compute-cores': computeCores,
-        'compute-intel-cores': intelCores,
-        'compute-amd-cores': amdCores,
-        'io-master-cores': managementAndIoCores
-    };
-
-    Object.keys(coreValues).forEach(function (id) {
-        const element = facilitiesPage.querySelector('#' + id);
-        if (element) element.textContent = coreValues[id].toLocaleString();
-    });
-
-    let totalStorage = 0;
-    let usedStorage = 0;
-    const uniqueDisks = new Set();
-
-    facilitiesPage.querySelectorAll('.drive.local[data-device]').forEach(function (drive) {
-        const node = drive.closest('.node');
-        const device = drive.dataset.device;
-        const size = parseFloat(drive.dataset.size);
-
-        if (!node || !device || Number.isNaN(size)) return;
-
-        const uniqueId = node.id + '-' + device;
-        if (!uniqueDisks.has(uniqueId)) {
-            uniqueDisks.add(uniqueId);
-            totalStorage += size;
-            const percentElement = drive.querySelector('.drive-percent');
-            const usedPercent = percentElement ? parseFloat(percentElement.textContent) : NaN;
-            if (!Number.isNaN(usedPercent)) {
-                usedStorage += size * usedPercent / 100;
-            }
-        }
-    });
-
-    function capacityBreakdown(total, used, free) {
-        for (let precision = 1; precision <= 2; precision += 1) {
-            const factor = Math.pow(10, precision);
-            const roundedTotal = Math.round((total + Number.EPSILON) * factor);
-            const roundedUsed = Math.round((used + Number.EPSILON) * factor);
-            const roundedFree = Math.round((free + Number.EPSILON) * factor);
-            const keepsSmallValuesVisible =
-                (used === 0 || roundedUsed > 0) &&
-                (free === 0 || roundedFree > 0);
-
-            if (keepsSmallValuesVisible && roundedUsed + roundedFree === roundedTotal) {
-                return {
-                    precision: precision,
-                    used: roundedUsed / factor,
-                    free: roundedFree / factor
-                };
-            }
-        }
-
-        const factor = 100;
-        const roundedTotal = Math.round((total + Number.EPSILON) * factor);
-        const roundedUsed = Math.round((used + Number.EPSILON) * factor);
-        return {
-            precision: 2,
-            used: roundedUsed / factor,
-            free: (roundedTotal - roundedUsed) / factor
-        };
-    }
-
-    function createCapacityPart(className, text) {
-        const element = document.createElement('span');
-        element.className = className;
-        element.textContent = text;
-        return element;
-    }
-
-    const storageDisplay = facilitiesPage.querySelector('#total-size-display');
-    if (storageDisplay) storageDisplay.textContent = totalStorage.toFixed(1) + ' TB';
-
-    const storageBreakdown = facilitiesPage.querySelector('#total-used-free-display');
-    if (storageBreakdown) {
-        const freeStorage = totalStorage - usedStorage;
-        const breakdown = capacityBreakdown(totalStorage, usedStorage, freeStorage);
-        const usedText = breakdown.used.toFixed(breakdown.precision);
-        const freeText = breakdown.free.toFixed(breakdown.precision);
-
-        storageBreakdown.textContent = '';
-        storageBreakdown.appendChild(createCapacityPart('storage-used', 'Used ' + usedText + ' TB'));
-        storageBreakdown.appendChild(createCapacityPart('storage-operator', '+'));
-        storageBreakdown.appendChild(createCapacityPart('storage-free', 'Free ' + freeText + ' TB'));
-        storageBreakdown.setAttribute(
-            'aria-label',
-            usedText + ' terabytes used and ' + freeText + ' terabytes free'
-        );
-    }
-
-    facilitiesPage.querySelectorAll('.drive').forEach(function (drive) {
-        const label = drive.querySelector('.drive-label');
-        const sizeElement = drive.querySelector('.drive-size');
-        const percentElement = drive.querySelector('.drive-percent');
-        if (!label || !sizeElement || !percentElement) return;
-
-        const total = parseFloat(sizeElement.textContent);
-        const usedPercent = parseFloat(percentElement.textContent);
-        if (Number.isNaN(total) || Number.isNaN(usedPercent)) return;
-
-        const used = total * usedPercent / 100;
-        const free = total - used;
-        const breakdown = capacityBreakdown(total, used, free);
-        const totalText = Number.isInteger(total) ? total.toFixed(0) : total.toFixed(1);
-        const usedText = breakdown.used.toFixed(breakdown.precision);
-        const freeText = breakdown.free.toFixed(breakdown.precision);
-
-        percentElement.textContent = 'Used ' + usedPercent + '%';
-        sizeElement.textContent = totalText + ' T total';
-
-        const capacityRow = document.createElement('span');
-        capacityRow.className = 'drive-capacity';
-        capacityRow.setAttribute(
-            'aria-label',
-            totalText + ' terabytes total: ' +
-            usedText + ' terabytes used and ' +
-            freeText + ' terabytes free'
-        );
-        capacityRow.appendChild(sizeElement);
-        capacityRow.appendChild(createCapacityPart('capacity-operator', '='));
-        capacityRow.appendChild(createCapacityPart('drive-used', usedText + ' T used'));
-        capacityRow.appendChild(createCapacityPart('capacity-operator', '+'));
-        capacityRow.appendChild(createCapacityPart('drive-free', freeText + ' T free'));
-        label.appendChild(capacityRow);
-    });
-
-    facilitiesPage.querySelectorAll('.collapsible-title').forEach(function (control) {
-        const content = facilitiesPage.querySelector('#' + control.dataset.target);
-        if (!content) return;
-
-        control.addEventListener('click', function () {
-            const isCollapsed = content.classList.toggle('collapsed');
-            control.classList.toggle('collapsed', isCollapsed);
-            control.setAttribute('aria-expanded', String(!isCollapsed));
-            content.setAttribute('aria-hidden', String(isCollapsed));
-        });
-    });
-});
-</script>
+    <section aria-labelledby="storage-overview-heading">
+        <header class="section-title">
+            <h2 id="storage-overview-heading">Storage by node</h2>
+            <p>
+                <svg class="icon" aria-hidden="true"><use href="#facility-calendar-days"></use></svg>
+                <time datetime="{{ page.storage_date | date: '%Y-%m-%d' }}">Usage recorded on {{ page.storage_date }}</time>
+            </p>
+        </header>
+        <div class="panel storage-nodes">
+            <div class="columns heading-row" aria-hidden="true">
+                <span>Node</span><span>Drives</span><span>Total (TB)</span><span>Used (TB)</span><span>Free (TB)</span><span>Capacity used</span>
+            </div>
+            {% assign kinds = "local,nfs" | split: "," %}
+            {% for host in page.storage_nodes %}
+            <details id="{{ host.name }}">
+                <summary class="columns">
+                    <span class="name">{{ host.name }}</span>
+                    <span><span class="field-label">Drives </span><span class="drive-count">{{ host.local | size }}</span></span>
+                    <span><span class="field-label">Total (TB) </span><span class="host-total"></span></span>
+                    <span><span class="field-label">Used (TB) </span><span class="host-used"></span></span>
+                    <strong><span class="field-label">Free (TB) </span><span class="host-free"></span></strong>
+                    <span class="usage"><span class="meter" aria-hidden="true"></span><span class="field-label">Used </span><span class="host-percent"></span></span>
+                </summary>
+                <div class="drive-panel">
+                    <div class="drive-choices" role="group" aria-label="Storage on {{ host.name }}">
+                        {% if host.nfs %}
+                        <input class="visually-hidden" id="{{ host.name }}-local" type="radio" name="{{ host.name }}-view" aria-controls="{{ host.name }}-local-section" checked>
+                        {% endif %}
+                        <label{% if host.nfs %} for="{{ host.name }}-local"{% endif %}>
+                            <svg class="icon" aria-hidden="true"><use href="#facility-hard-drive"></use></svg>
+                            Local drives ({{ host.local | size }})
+                        </label>
+                        {% if host.nfs %}
+                        <input class="visually-hidden nfs-choice" id="{{ host.name }}-nfs" type="radio" name="{{ host.name }}-view" aria-controls="{{ host.name }}-nfs-section">
+                        <label for="{{ host.name }}-nfs">
+                            <svg class="icon" aria-hidden="true"><use href="#facility-network"></use></svg>
+                            NFS mounts ({{ host.nfs | size }})
+                        </label>
+                        {% endif %}
+                        <span class="sort-note">Sorted by usage <svg class="icon" aria-hidden="true"><use href="#facility-arrow-down-wide-narrow"></use></svg></span>
+                    </div>
+                    {% for kind in kinds %}
+                    {% if host[kind] %}
+                    {% assign drives = host[kind] | sort: "used" | reverse %}
+                    <ul class="drive-list {{ kind }}" id="{{ host.name }}-{{ kind }}-section">
+                        {% for drive in drives %}
+                        <li class="drive{% if drive.used >= 90 %} high{% endif %}" data-size="{{ drive.tb }}" data-used="{{ drive.used }}"{% if drive.device %} data-device="{{ drive.device }}"{% endif %}>
+                            <div>
+                                <strong>{{ drive.mount | escape }}</strong>
+                                {% if drive.device %}<code>{{ drive.device | escape }}</code>{% endif %}
+                                <span class="capacity">{{ drive.tb }} TB</span>
+                            </div>
+                            <span class="usage" style="--used: {{ drive.used }}%">
+                                <span class="meter" aria-hidden="true"></span>Used {{ drive.used }}%
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+        <p class="storage-note">
+            <svg class="icon" aria-hidden="true"><use href="#facility-info"></use></svg>
+            <span>Totals include <span id="drive-count"></span>local drives and exclude NFS mounts.
+            Used and free space are estimates based on reported percentages. Totals are rounded after summing.</span>
+        </p>
+    </section>
+</main>

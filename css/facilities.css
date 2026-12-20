@@ -1,0 +1,458 @@
+/* Facilities shares the site's navigation, with the same margins as the cluster tables. */
+body.page-facilities {
+    --gutter: max(24px, (100% - 1200px) / 2);
+    --navy: #103968;
+    --blue: #1768bf;
+    --muted: #546b84;
+    --rule: #dbe6f1;
+    --bg-light-gray: #f4f8fd;
+    padding: 0;
+    color: #19354f;
+    font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+#facilities {
+    margin: 30px var(--gutter) 78px;
+    font-variant-numeric: tabular-nums;
+}
+#facilities :is(h1, h2, p, ul) { margin: 0; }
+#facilities, #facilities [id], #facilities summary { scroll-margin-top: 88px; }
+#facilities :is(a, summary):focus-visible, .facilities-footer a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+.page-facilities .icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cluster-hero {
+    border-radius: 14px;
+    color: #fff;
+    background: #10396e url("../images/facilities-cluster.webp") right bottom / 100% 100% no-repeat;
+    padding: 29px 34px 8px;
+    min-height: 200px;
+}
+.cluster-hero .cluster-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: #a2dfff;
+    font-size: .8125rem;
+    font-weight: 700;
+}
+#facilities h1 {
+    margin-block: 5px 10px;
+    font-size: clamp(2.15rem, 4vw, 2.875rem);
+    line-height: 1.14;
+    letter-spacing: -.035em;
+}
+.cluster-hero h1 + p {
+    max-width: 67%;
+    font-size: 1.0625rem;
+    color: #ebf4ff;
+}
+.cluster-links {
+    display: flex;
+    gap: 8px 32px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    font-size: .9375rem;
+}
+.cluster-links a, .facilities-footer a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    color: white;
+    font-weight: 600;
+    padding: 0;
+    border: none;
+}
+.cluster-links .icon { color: #99dffe; }
+.cluster-links a:hover, .facilities-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.facilities-footer {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 6px var(--gutter);
+    font-size: .875rem;
+    color: #e6f2ff;
+    background: var(--navy);
+}
+.facilities-footer a { margin-left: auto; }
+
+/* The charts share their colors with the corresponding legend entries. */
+#facilities .panel {
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+    background: white;
+    box-shadow: 0 4px 12px rgb(15 56 102 / 4%);
+}
+.cluster-overview:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 22px;
+    padding-block: 22px;
+}
+.cluster-overview > div { padding-inline: clamp(18px, 2.2vw, 30px); }
+.cluster-overview > div + div { border-left: 1px solid var(--rule); }
+.cluster-overview h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+.cluster-overview .icon { color: var(--blue); width: 21px; height: 21px; }
+.cluster-overview .metric {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 10px 0 16px;
+    color: var(--blue);
+    font-weight: 600;
+    font-size: .9375rem;
+}
+.cluster-overview strong {
+    color: var(--navy);
+    font-size: 2.625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+}
+.cluster-overview small { font-size: 1.3125rem; letter-spacing: normal; }
+.cluster-overview :is(.intel, .used) { --series: #2476cd; }
+.cluster-overview :is(.amd, .free) { --series: #13a596; }
+.cluster-overview .management { --series: #90a5c0; }
+.cluster-overview .segments {
+    display: flex;
+    height: 11px;
+    gap: 2px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.cluster-overview .segments span { background: var(--series); }
+.cluster-overview .legend {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 18px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: .9rem;
+}
+.cluster-overview .legend span { white-space: nowrap; }
+.cluster-overview .legend span:not([aria-hidden])::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--series);
+    margin-right: 7px;
+    border-radius: 50%;
+}
+.cluster-overview .legend b { color: var(--text-dark); margin-left: 3px; }
+.cluster-overview .legend time { margin-left: auto; }
+
+/* Summary rows are native disclosures. Only the column headings are presentational. */
+#facilities .section-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 18px;
+    justify-content: space-between;
+    margin: 30px 0 25px;
+}
+.section-title h2 {
+    color: var(--navy);
+    font-size: 1.6875rem;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+}
+#facilities .section-title p:not([hidden]), #facilities .storage-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .9rem;
+    color: var(--muted);
+}
+#facilities .cpu-groups { --columns: 26% 33% 10% 16% 15%; }
+#facilities .storage-nodes { --columns: 12% 7% 14% 14% 15% 38%; }
+#facilities .columns {
+    display: grid;
+    grid-template-columns: var(--columns);
+    align-items: center;
+    padding: 12px 30px 12px 54px;
+    text-align: right;
+}
+#facilities .columns > :first-child, #facilities .model { text-align: left; }
+#facilities .heading-row {
+    background: #edf4fc;
+    color: #3f5f82;
+    font-size: .875rem;
+    font-weight: 600;
+    min-height: 45px;
+    border-radius: 11px 11px 0 0;
+}
+#facilities .storage-nodes .columns > :last-child {
+    margin-left: clamp(30px, 5vw, 72px);
+    text-align: left;
+}
+#facilities details { border-top: 1px solid var(--rule); }
+#facilities details:last-child { border-radius: 0 0 11px 11px; }
+#facilities summary {
+    position: relative;
+    list-style: none;
+    min-height: 62px;
+    cursor: pointer;
+    border-radius: inherit;
+}
+#facilities summary::-webkit-details-marker { display: none; }
+#facilities summary::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: calc(50% - 4px);
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+    transform: rotate(-45deg);
+}
+#facilities summary:focus-visible { outline-offset: -3px; outline-color: var(--blue); }
+#facilities summary:hover { background: #f4f9ff; }
+#facilities details[open] summary { background: var(--accent-soft); border-radius: 0; }
+#facilities details[open] summary::before { transform: rotate(45deg); }
+#facilities details[open] .name { color: var(--blue); }
+#facilities .name { color: #122f52; font-weight: 600; }
+#facilities summary strong { color: var(--navy); }
+#facilities .storage-nodes .name, #facilities th[scope=row], #facilities .drive strong {
+    font: 700 1.0625rem/1.3 Consolas, monospace;
+}
+#facilities .field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+/* Hardware inventory and per-drive usage */
+#facilities :is(.specs, .drive-panel) {
+    background: #f8fbff;
+    padding: 12px 26px 20px;
+    border-top: 1px solid var(--border-color);
+    border-radius: inherit;
+}
+#facilities table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    border: 0;
+}
+#facilities :is(td, th) {
+    font-size: .9375rem;
+    height: auto;
+    border-bottom: 1px solid var(--rule);
+    padding: 11px 10px;
+}
+#facilities th { background: transparent; color: var(--navy); }
+#facilities th:first-child, #facilities th:nth-child(2) { text-align: left; }
+#facilities tr:hover { background: var(--accent-soft); }
+#facilities tbody tr:last-child > * { border: none; }
+#facilities .usage {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: .9375rem;
+    white-space: nowrap;
+}
+#facilities .host-percent { min-width: 6ch; text-align: right; }
+#facilities .meter {
+    height: 7px;
+    flex: 1;
+    background: #e2ebf5;
+    border-radius: 5px;
+    overflow: hidden;
+}
+#facilities .meter::before {
+    content: "";
+    display: block;
+    height: 100%;
+    width: var(--used);
+    background: var(--bar, #317fc8);
+}
+#facilities .busy { --bar: #dc842a; color: #a95615; }
+.drive-choices, .drive-choices label, .drive-choices .sort-note {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+.drive-choices {
+    color: var(--muted);
+    font-size: .9375rem;
+    gap: 32px;
+    border-bottom: 1px solid var(--border-color);
+}
+.drive-choices label {
+    min-height: 48px;
+    padding: 0 4px;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+}
+.drive-choices label[for] { cursor: pointer; }
+.drive-choices label[for]:hover { color: var(--blue); }
+.drive-choices input:checked + label, .drive-choices label:not([for]) {
+    color: var(--blue);
+    border-color: currentColor;
+}
+.drive-choices input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 2px; }
+.drive-choices .sort-note { margin-left: auto; font-size: .875rem; }
+#facilities .drive-list {
+    padding: 0;
+    margin-top: 12px;
+    column-count: 2;
+    column-gap: 60px;
+    column-rule: 1px solid var(--rule);
+    list-style: none;
+}
+.drive-panel:has(.nfs-choice:checked) .local,
+.drive-panel:not(:has(.nfs-choice:checked)) .nfs { display: none; }
+#facilities .drive {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 49%;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 0;
+    break-inside: avoid;
+    border-bottom: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+}
+#facilities .drive strong { font-size: 1rem; }
+#facilities .drive code, #facilities .capacity { color: var(--muted); font-size: .84375rem; }
+#facilities .drive code { margin-left: 6px; }
+#facilities .capacity { display: block; }
+#facilities .drive .usage { color: var(--link-color); }
+#facilities .high .usage { --bar: #db684a; color: #bb4024; }
+#facilities .storage-note { margin: 24px 0 0; align-items: flex-start; }
+#facilities .storage-note .icon { margin-top: 3px; }
+
+/* Allow the full inventory to be read with scripting disabled. */
+#facilities:not(.ready) :is(.heading-row, .cpu-groups summary > :nth-child(n+4), .storage-nodes summary > :nth-child(n+3)) { display: none; }
+#facilities:not(.ready) .columns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+    .cluster-hero { background-size: 112% 100%; }
+    .cluster-hero h1 + p { max-width: 62%; }
+    .cluster-overview .legend { justify-content: flex-start; }
+    .cluster-overview .legend time { margin: 0; }
+    #facilities .columns { padding-inline: 42px 18px; }
+    #facilities summary::before { left: 17px; }
+    #facilities .drive { grid-template-columns: 1fr; gap: 4px; }
+    #facilities .drive-list { column-gap: 34px; }
+}
+@media (max-width: 940px) {
+    body.page-facilities { --gutter: 16px; }
+    .cluster-hero {
+        padding: 24px 26px 12px;
+        background-size: 126% 100%;
+        background-position: right -30px bottom;
+    }
+    .cluster-overview:not([hidden]) { grid-template-columns: 1fr; padding: 0; }
+    .cluster-overview > div { padding: 18px 22px; }
+    .cluster-overview > div + div { border: none; border-top: 1px solid var(--rule); }
+    .cluster-overview .legend time { margin-left: auto; }
+    #facilities .storage-nodes .columns > :last-child { margin-left: 22px; }
+    #facilities .columns, #facilities .usage { font-size: .875rem; }
+    #facilities .specs { padding: 6px; }
+    #facilities :is(th, td) { padding: 10px 6px; }
+    .facilities-footer { gap: 8px 20px; flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+    #facilities { margin-block: 18px 40px; }
+    .cluster-hero {
+        padding: 22px 20px 18px;
+    }
+    .cluster-hero h1 + p { max-width: 54%; font-size: 1rem; }
+    #facilities .section-title { margin: 26px 0 14px; }
+    .section-title h2 { font-size: 1.5rem; }
+    #facilities .columns.heading-row, #facilities thead { display: none; }
+    #facilities details:first-of-type { border: none; border-radius: 11px 11px 0 0; }
+    #facilities details[open]:first-of-type summary { border-radius: 11px 11px 0 0; }
+    #facilities .columns, #facilities table tr {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px 8px;
+        text-align: left;
+        padding: 14px 16px;
+    }
+    #facilities .field-label {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        color: var(--muted);
+        font: 400 .8125rem/1.4 "Segoe UI", Arial, sans-serif;
+    }
+    #facilities .name { padding-left: 24px; font-size: 1rem; }
+    #facilities summary::before { top: 21px; }
+    #facilities .cpu-groups .name, #facilities .model, #facilities th[scope=row] { grid-column: 1/-1; }
+    #facilities .storage-nodes .name { grid-column: span 2; }
+    #facilities .storage-nodes summary > :nth-child(2) { text-align: right; }
+    #facilities .storage-nodes summary > :nth-child(2) .field-label,
+    #facilities .usage .field-label { display: inline; }
+    #facilities .storage-nodes .columns .usage { grid-column: 1/-1; margin: 0; gap: 6px; }
+    #facilities .host-percent { min-width: auto; }
+    #facilities :is(table, tbody) { display: block; }
+    #facilities table tr { border-bottom: 1px solid var(--rule); }
+    #facilities :is(td, th) { border: none; padding: 0; }
+    #facilities :is(.drive-panel, .specs) { padding: 0; }
+    .drive-choices { gap: 16px; margin-inline: 16px; }
+    .drive-choices .sort-note { display: none; }
+    #facilities .drive-list { columns: 1; margin: 0 16px; }
+    #facilities .drive { grid-template-columns: minmax(0, 1fr) 40%; }
+    #facilities .drive:last-child { border: 0; }
+    .facilities-footer { padding-block: 12px; font-size: .8125rem; }
+    .facilities-footer span + span { order: 1; flex-basis: 100%; }
+}
+@media (max-width: 650px) {
+    body.page-facilities { --gutter: 12px; }
+    .cluster-hero {
+        background: linear-gradient(90deg, #10396e 2%, #10396ee8 45%, #10396e55),
+            url("../images/facilities-cluster.webp") right -55px bottom / auto 100% no-repeat;
+    }
+    .cluster-hero h1 + p { max-width: 85%; }
+    .cluster-links { gap: 0 19px; font-size: .875rem; }
+    .cluster-overview > div { padding: 17px 16px; }
+    .cluster-overview .legend { gap: 4px 10px; font-size: .84375rem; }
+    .cluster-overview .metric { font-size: .875rem; margin: 8px 0 12px; }
+    .cluster-overview strong { font-size: 2rem; }
+    .cluster-overview .legend time { margin-left: 0; flex-basis: 100%; }
+    #facilities .drive { grid-template-columns: 1fr; }
+    .drive-choices { gap: 12px; font-size: .875rem; }
+    .drive-choices label { gap: 6px; padding: 0; }
+    .drive-choices .icon { display: none; }
+}
+@media (max-width: 380px) {
+    .cluster-hero { padding-inline: 15px; }
+    .cluster-hero .cluster-eyebrow { font-size: .75rem; }
+    .cluster-hero h1 + p { max-width: 100%; }
+    .cluster-overview .legend { column-gap: 6px; font-size: .8125rem; }
+    #facilities .field-label { font-size: .75rem; }
+    .drive-choices { gap: 8px; font-size: .8125rem; }
+}
