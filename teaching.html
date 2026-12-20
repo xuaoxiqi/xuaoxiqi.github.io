@@ -3,82 +3,99 @@ layout: main
 description: Teaching and student supervision by Ao Xu (徐翱) at Northwestern Polytechnical University, with open resources for fluid and continuum mechanics.
 title: Teaching
 seo_title: Teaching | 徐翱 (Ao Xu) | 西北工业大学
-hero_eyebrow: Education & Mentoring
-hero_title: Teaching
-hero_intro: Courses, student supervision, and open learning resources in fluid and continuum mechanics.
-hero_meta:
-  - Course Design
-  - Student Supervision
-  - Open Resources
-hero_mark: T
-hero_links:
-  - label: Tensor Analysis
-    href: "./tensor-analysis.html"
-  - label: Viscous Fluid Mechanics
-    href: "./viscous-fluid-mechanics.html"
-  - label: All Courses
-    href: "#teaching-npu"
 ---
 
-<div id="divPost">
-
+<main id="divPost">
     <article id="articlePost" class="page-teaching">
 
-    {% include page-hero.html %}
+    <header class="teaching-hero" id="teaching-top">
+        <div>
+            <p>Ao Xu (<span lang="zh">徐翱</span>) <span class="institution">Northwestern Polytechnical University</span></p>
+            <h1>Teaching &amp; Mentoring</h1>
+            <dl class="teaching-totals" aria-label="Undergraduate teaching at NPU">
+                <div><dt>Undergraduate courses</dt><dd data-summary-stat="all-courses">--</dd></div>
+                <div><dt>Teaching hours</dt><dd data-summary-stat="all-hours">--</dd></div>
+                <div><dt>Student enrollments</dt><dd data-summary-stat="all-students">--</dd></div>
+            </dl>
+        </div>
+        <img class="teaching-flow" src="./images/teaching/airfoil-streamlines.png" alt="Streamlines around an airfoil" width="820" height="340">
+    </header>
 
-    <!-- ============================================== -->
-    <!-- SUPERVISED STUDENTS SECTION -->
-    <!-- ============================================== -->
-    <section aria-labelledby="supervised-students">
-        <h2 id="supervised-students" class="teaching-header">Supervised Students</h2>
-        
-        <h3 id="phd-candidates" class="teaching-subheader" data-student-list="#phd-students"><span>Ph.D. Candidates</span></h3>
+    <div class="course-shortcuts">
+        <a href="./tensor-analysis.html" class="featured-course">
+            <img src="./images/teaching/tensor-surface.png" alt="" width="115" height="80">
+            <span>
+                <strong>Tensor Analysis</strong>
+                <span lang="zh">张量分析</span>
+                <small>Lecture slides &middot; Jupyter Book</small>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+        </a>
+        <a href="./viscous-fluid-mechanics.html" class="featured-course">
+            <img src="./images/teaching/cylinder-flow.png" alt="" width="115" height="80">
+            <span>
+                <strong>Viscous Fluid Mechanics</strong>
+                <span lang="zh">粘性流体力学</span>
+                <small>Lecture notes &middot; Slides</small>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+        </a>
+        <a class="teaching-jump" href="#teaching-npu">All courses <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+    </div>
+
+    <section aria-labelledby="supervised-students" class="student-section">
+        <div class="heading-line">
+            <h2 id="supervised-students">Supervised Students <span lang="zh">研究生指导</span></h2>
+            <a class="teaching-jump" href="#honors-awards">Honors &amp; awards <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+
+        <h3 id="phd-candidates" data-student-list="#phd-students">Ph.D. Candidates</h3>
         <div id="phd-students" class="student-grid">
             <div class="student-card">
-                <span class="student-name">Li-Ping Zhu <span class="student-name-cn">(朱丽萍)</span></span>
-                <span class="student-time">Sep 2026 - Present</span>
+                <span class="student-name">Li-Ping Zhu <span class="student-name-cn" lang="zh">(朱丽萍)</span></span>
+                <span class="student-time">Sep 2026 &ndash; Present</span>
             </div>
             <div class="student-card">
-                <span class="student-name">Xu-Long Li <span class="student-name-cn">(李许龙)</span></span>
-                <span class="student-time">Sep 2025 - Present</span>
+                <span class="student-name">Xu-Long Li <span class="student-name-cn" lang="zh">(李许龙)</span></span>
+                <span class="student-time">Sep 2025 &ndash; Present</span>
             </div>
             <div class="student-card">
-                <span class="student-name">Hua-Lin Wu <span class="student-name-cn">(吴华林)</span></span>
-                <span class="student-time">Apr 2024 - Present</span>
+                <span class="student-name">Hua-Lin Wu <span class="student-name-cn" lang="zh">(吴华林)</span></span>
+                <span class="student-time">Apr 2024 &ndash; Present</span>
             </div>
             <div class="student-card">
-                <span class="student-name">Ben-Rui Xu <span class="student-name-cn">(许本瑞)</span></span>
-                <span class="student-time">Apr 2024 - Present</span>
+                <span class="student-name">Ben-Rui Xu <span class="student-name-cn" lang="zh">(许本瑞)</span></span>
+                <span class="student-time">Apr 2024 &ndash; Present</span>
             </div>
             <div class="student-card">
-                <span class="student-name">Li-Sheng Jiang <span class="student-name-cn">(姜丽升)</span></span>
-                <span class="student-time">Apr 2023 - Present</span>
-            </div>
-        </div>
-        
-        <h3 id="master-candidates" class="teaching-subheader" data-student-list="#master-students"><span>Master's Candidates</span></h3>
-        <div id="master-students" class="student-grid">
-            <div class="student-card">
-                <span class="student-name">Hao Ren <span class="student-name-cn">(任昊)</span></span>
-                <span class="student-time">Sep 2026 - Present</span>
-            </div>
-            <div class="student-card">
-                <span class="student-name">Yun-Qian Bi <span class="student-name-cn">(毕赟茜)</span></span>
-                <span class="student-time">Sep 2025 - Present</span>
-            </div>
-            <div class="student-card">
-                <span class="student-name">Yu-Cheng Ma <span class="student-name-cn">(麻宇成)</span></span>
-                <span class="student-time">Sep 2024 - Present</span>
-            </div>
-            <div class="student-card">
-                <span class="student-name">Zhi-Jie He <span class="student-name-cn">(何智劼)</span></span>
-                <span class="student-time">Sep 2024 - Present</span>
+                <span class="student-name">Li-Sheng Jiang <span class="student-name-cn" lang="zh">(姜丽升)</span></span>
+                <span class="student-time">Apr 2023 &ndash; Present</span>
             </div>
         </div>
 
-        <h3 id="master-graduate" class="teaching-subheader" data-student-list="#master-graduates"><span>Master's Graduates</span></h3>
+        <h3 id="master-candidates" data-student-list="#master-students">Master's Candidates</h3>
+        <div id="master-students" class="student-grid">
+            <div class="student-card">
+                <span class="student-name">Hao Ren <span class="student-name-cn" lang="zh">(任昊)</span></span>
+                <span class="student-time">Sep 2026 &ndash; Present</span>
+            </div>
+            <div class="student-card">
+                <span class="student-name">Yun-Qian Bi <span class="student-name-cn" lang="zh">(毕赟茜)</span></span>
+                <span class="student-time">Sep 2025 &ndash; Present</span>
+            </div>
+            <div class="student-card">
+                <span class="student-name">Yu-Cheng Ma <span class="student-name-cn" lang="zh">(麻宇成)</span></span>
+                <span class="student-time">Sep 2024 &ndash; Present</span>
+            </div>
+            <div class="student-card">
+                <span class="student-name">Zhi-Jie He <span class="student-name-cn" lang="zh">(何智劼)</span></span>
+                <span class="student-time">Sep 2024 &ndash; Present</span>
+            </div>
+        </div>
+
+        <h3 id="master-graduate" data-student-list="#master-graduates">Master's Graduates</h3>
         <ul id="master-graduates" class="graduate-list">
-            
+
             <!-- Zheng Zhao -->
             <li class="graduate-item">
                 <a href="images/students/2026-Master-ZZhao.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
@@ -87,21 +104,21 @@ hero_links:
                 <div class="graduate-details">
                     <div class="graduate-info">
                         <a href="images/students/2026-Master-ZZhao.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
-                            Zheng Zhao <span class="graduate-name-cn">(赵峥)</span> <span class="photo-badge">Photo</span>
+                            Zheng Zhao <span class="graduate-name-cn" lang="zh">(赵峥)</span>
                         </a>
-                        <span class="graduate-years">Sep 2023 - Mar 2026</span>
+                        <span class="graduate-years">Sep 2023 &ndash; Mar 2026</span>
                     </div>
                     <span class="thesis-title">The Lattice Boltzmann Simulation of Flow and Heat/Mass Transfer on Non-uniform Grids</span>
                     <div class="meta-note">
-                        (<a href="./pdf/硕士学位论文-封面-2026-赵峥.pdf" target="_blank" rel="noopener noreferrer">非均匀网格下流动与传热传质的格子Boltzmann模拟</a>)
-                    </div>
-                    <div class="destination-block">
-                        <span class="dest-badge industry">Industry 🏢</span>
-                        <span class="dest-text">Chongqing Changan Automobile Co., Ltd. <br>(重庆长安汽车股份有限公司)</span>
+                        <a href="./pdf/硕士学位论文-封面-2026-赵峥.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">非均匀网格下流动与传热传质的格子Boltzmann模拟</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
+                <div class="destination-block">
+                    <span class="dest-badge industry"><svg class="icon" aria-hidden="true"><use href="#icon-building2"></use></svg> Industry</span>
+                    <span class="dest-text">Chongqing Changan Automobile Co., Ltd. <span lang="zh">重庆长安汽车股份有限公司</span></span>
+                </div>
             </li>
-            
+
             <!-- Rui-Qi Li -->
             <li class="graduate-item">
                 <a href="images/students/2025-Master-RQLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
@@ -110,21 +127,21 @@ hero_links:
                 <div class="graduate-details">
                     <div class="graduate-info">
                         <a href="images/students/2025-Master-RQLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
-                            Rui-Qi Li <span class="graduate-name-cn">(李瑞琦)</span> <span class="photo-badge">Photo</span>
+                            Rui-Qi Li <span class="graduate-name-cn" lang="zh">(李瑞琦)</span>
                         </a>
-                        <span class="graduate-years">Sep 2022 - Mar 2025</span>
+                        <span class="graduate-years">Sep 2022 &ndash; Mar 2025</span>
                     </div>
                     <span class="thesis-title">Evolution of Flow Structures in Channel Turbulence Under the Influence of Time-Varying Wall Temperature</span>
                     <div class="meta-note">
-                        (<a href="./pdf/硕士学位论文-封面-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer">时变壁面温度影响下槽道湍流的流动结构演化</a>)
-                    </div>
-                    <div class="destination-block">
-                        <span class="dest-badge industry">Industry 🏢</span>
-                        <span class="dest-text">Hangzhou Mushiny Technology Co., Ltd. <br>(杭州牧星科技有限公司)</span>
+                        <a href="./pdf/硕士学位论文-封面-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">时变壁面温度影响下槽道湍流的流动结构演化</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
+                <div class="destination-block">
+                    <span class="dest-badge industry"><svg class="icon" aria-hidden="true"><use href="#icon-building2"></use></svg> Industry</span>
+                    <span class="dest-text">Hangzhou Mushiny Technology Co., Ltd. <span lang="zh">杭州牧星科技有限公司</span></span>
+                </div>
             </li>
-            
+
             <!-- Hua-Lin Wu -->
             <li class="graduate-item">
                 <a href="images/students/2024-Master-HLWu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
@@ -133,21 +150,21 @@ hero_links:
                 <div class="graduate-details">
                     <div class="graduate-info">
                          <a href="images/students/2024-Master-HLWu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
-                            Hua-Lin Wu <span class="graduate-name-cn">(吴华林)</span> <span class="photo-badge">Photo</span>
+                            Hua-Lin Wu <span class="graduate-name-cn" lang="zh">(吴华林)</span>
                         </a>
-                        <span class="graduate-years">Sep 2021 - Mar 2024</span>
+                        <span class="graduate-years">Sep 2021 &ndash; Mar 2024</span>
                     </div>
                     <span class="thesis-title">Migration Strategies of Self-Propelled Particles in a Turbulent Flow Field</span>
                     <div class="meta-note">
-                        (<a href="./pdf/硕士学位论文-封面-2024-吴华林.pdf" target="_blank" rel="noopener noreferrer">自驱动颗粒在湍流场中的迁移策略研究</a>)
-                    </div>
-                    <div class="destination-block">
-                        <span class="dest-badge academic">Academia 🎓</span>
-                        <span class="dest-text">Continued Ph.D. studies in our group at NPU</span>
+                        <a href="./pdf/硕士学位论文-封面-2024-吴华林.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">自驱动颗粒在湍流场中的迁移策略研究</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
+                <div class="destination-block">
+                    <span class="dest-badge academic"><svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg> Academia</span>
+                    <span class="dest-text">Continued Ph.D. studies in our group at NPU</span>
+                </div>
             </li>
-            
+
             <!-- Ben-Rui Xu -->
             <li class="graduate-item">
                 <a href="images/students/2024-Master-BRXu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
@@ -156,21 +173,21 @@ hero_links:
                 <div class="graduate-details">
                     <div class="graduate-info">
                          <a href="images/students/2024-Master-BRXu.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
-                            Ben-Rui Xu <span class="graduate-name-cn">(许本瑞)</span> <span class="photo-badge">Photo</span>
+                            Ben-Rui Xu <span class="graduate-name-cn" lang="zh">(许本瑞)</span>
                         </a>
-                        <span class="graduate-years">Sep 2021 - Mar 2024</span>
+                        <span class="graduate-years">Sep 2021 &ndash; Mar 2024</span>
                     </div>
                     <span class="thesis-title">Coherent Structures of Shear Thermal Turbulence and Particle Sedimentations</span>
                     <div class="meta-note">
-                         (<a href="./pdf/硕士学位论文-封面-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer">剪切热湍流的拟序结构及颗粒沉降</a>)
-                    </div>
-                    <div class="destination-block">
-                        <span class="dest-badge academic">Academia 🎓</span>
-                        <span class="dest-text">Continued Ph.D. studies in our group at NPU</span>
+                         <a href="./pdf/硕士学位论文-封面-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">剪切热湍流的拟序结构及颗粒沉降</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
+                <div class="destination-block">
+                    <span class="dest-badge academic"><svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg> Academia</span>
+                    <span class="dest-text">Continued Ph.D. studies in our group at NPU</span>
+                </div>
             </li>
-            
+
             <!-- Bo-Tao Li -->
             <li class="graduate-item">
                 <a href="images/students/2023-Master-BTLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-thumb" title="View Group Photo">
@@ -179,99 +196,116 @@ hero_links:
                 <div class="graduate-details">
                     <div class="graduate-info">
                          <a href="images/students/2023-Master-BTLi.jpg" target="_blank" rel="noopener noreferrer" class="graduate-name-link">
-                            Bo-Tao Li <span class="graduate-name-cn">(李博韬)</span> <span class="photo-badge">Photo</span>
+                            Bo-Tao Li <span class="graduate-name-cn" lang="zh">(李博韬)</span>
                         </a>
-                        <span class="graduate-years">Sep 2020 - Mar 2023</span>
+                        <span class="graduate-years">Sep 2020 &ndash; Mar 2023</span>
                     </div>
                     <span class="thesis-title">Parallel Computation of the Lattice Boltzmann Method for Complex Flows on Multi-GPUs</span>
                     <div class="meta-note">
-                        (<a href="./pdf/硕士学位论文-封面-2023-李博韬.pdf" target="_blank" rel="noopener noreferrer">多GPU复杂流动格子Boltzmann方法的并行计算</a>)
-                    </div>
-                    <div class="destination-block">
-                        <span class="dest-badge industry">Industry 🏢</span>
-                        <span class="dest-text">First Aircraft Institute of AVIC <br>(中国航空工业集团公司第一飞机设计研究院)</span>
+                        <a href="./pdf/硕士学位论文-封面-2023-李博韬.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">多GPU复杂流动格子Boltzmann方法的并行计算</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
                 </div>
+                <div class="destination-block">
+                    <span class="dest-badge industry"><svg class="icon" aria-hidden="true"><use href="#icon-building2"></use></svg> Industry</span>
+                    <span class="dest-text">First Aircraft Institute of AVIC <span lang="zh">中国航空工业集团公司第一飞机设计研究院</span></span>
+                </div>
             </li>
-            
+
             <!-- Wen-Hao Xue -->
             <li class="graduate-item">
                 <div class="graduate-thumb placeholder-thumb">
-                    <img src="./images/home.png" class="placeholder-icon" alt="NPU" loading="lazy">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg>
+                    <span>Class of 2022</span>
                 </div>
                 <div class="graduate-details">
                     <div class="graduate-info">
-                        <span class="graduate-name">Wen-Hao Xue <span class="graduate-name-cn">(薛文灏)</span></span>
-                        <span class="graduate-years">Sep 2019 - Mar 2022</span>
+                        <span class="graduate-name">Wen-Hao Xue <span class="graduate-name-cn" lang="zh">(薛文灏)</span></span>
+                        <span class="graduate-years">Sep 2019 &ndash; Mar 2022</span>
                     </div>
                     <span class="thesis-title">Boundary Layers and Forces on Bluff Bodies and Airfoils in Thermal Turbulence</span>
                     <div class="meta-note">
-                        (<a href="./pdf/硕士学位论文-封面-2022-薛文灏.pdf" target="_blank" rel="noopener noreferrer">热湍流中边界层与钝体及翼型受力特性研究</a>)
+                        <a href="./pdf/硕士学位论文-封面-2022-薛文灏.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"></use></svg><span lang="zh">热湍流中边界层与钝体及翼型受力特性研究</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                     </div>
-                    <div class="destination-block">
-                        <span class="dest-badge academic">Academia 🎓</span>
-                        <span class="dest-text">Ph.D. Candidate at Northwestern Polytechnical University (NPU)</span>
-                    </div>
+                </div>
+                <div class="destination-block">
+                    <span class="dest-badge academic"><svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg> Academia</span>
+                    <span class="dest-text">Ph.D. Candidate at Northwestern Polytechnical University (NPU)</span>
                 </div>
             </li>
         </ul>
-        
-        <!-- Awards Section -->
-        <!-- Each certificate or scholarship <time> counts as one award, including repeat winners. -->
-        <h3 id="honors-awards" class="teaching-subheader">Students' Honors and Awards</h3>
-        
+    </section>
+
+    <section aria-labelledby="honors-awards" class="honors-section">
+        <h2 id="honors-awards">Students' Honors and Awards <span lang="zh">学生荣誉与奖励</span></h2>
+
         <!-- 1. National Scholarship -->
         <div class="award-category">
-            <span class="award-title">National Scholarship for Graduate Students (研究生国家奖学金)</span>
+            <h3 class="award-title">
+                <svg class="icon" aria-hidden="true"><use href="#icon-medal"></use></svg>
+                National Scholarship for Graduate Students
+                <span lang="zh">研究生国家奖学金</span>
+            </h3>
             <div class="cert-gallery">
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2022-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2022-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2022)</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2023-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2023-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2023)</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2022-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2022-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2022</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/研究生国家奖学金-2023-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/研究生国家奖学金-2023-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2023</span></div></a></div>
             </div>
         </div>
 
         <!-- 2. Outstanding Master's Thesis -->
         <div class="award-category">
-            <span class="award-title">University Outstanding Master's Thesis (学校“优秀硕士学位论文”)</span>
+            <h3 class="award-title">
+                <svg class="icon" aria-hidden="true"><use href="#icon-book-marked"></use></svg>
+                University Outstanding Master's Thesis
+                <span lang="zh">学校“优秀硕士学位论文”</span>
+            </h3>
             <div class="cert-gallery">
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀硕士学位论文-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2024-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2024)</span></div></a></div>
-                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀硕士学位论文-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2025-李瑞琦.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>(2025)</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀硕士学位论文-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2024-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2024</span></div></a></div>
+                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀硕士学位论文-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀硕士学位论文-2025-李瑞琦.jpg" alt="" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>2025</span></div></a></div>
             </div>
         </div>
 
         <!-- 3. Outstanding Graduating Student -->
         <div class="award-category">
-            <span class="award-title">University Outstanding Graduating Student Award (学校“优秀毕业生”)</span>
-            <div class="cert-gallery">
-                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀毕业生-2023-李博韬.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2023-李博韬.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>(2023)</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀毕业生-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2024-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2024)</span></div></a></div>
-                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀毕业生-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2025-李瑞琦.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>(2025)</span></div></a></div>
+            <h3 class="award-title">
+                <svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"></use></svg>
+                University Outstanding Graduating Student Award
+                <span lang="zh">学校“优秀毕业生”</span>
+            </h3>
+            <div class="cert-gallery portrait-certs">
+                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀毕业生-2023-李博韬.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2023-李博韬.jpg" alt="" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀毕业生-2024-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2024-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2024</span></div></a></div>
+                <div class="cert-item" data-recipient="rui-qi-li"><a href="./pdf/优秀毕业生-2025-李瑞琦.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀毕业生-2025-李瑞琦.jpg" alt="" loading="lazy"></div><div class="cert-caption">Rui-Qi Li <span>2025</span></div></a></div>
             </div>
         </div>
 
         <!-- 4. Outstanding Grad Student -->
         <div class="award-category">
-            <span class="award-title">University Outstanding Graduate Student Award (学校“优秀研究生”)</span>
-            <div class="cert-gallery">
-                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀研究生-2021-李博韬.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2021-李博韬.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>(2021)</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2022-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2022)</span></div></a></div>
-                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2022-吴华林.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-吴华林.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>(2022)</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2023-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2023)</span></div></a></div>
-                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2023-吴华林.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-吴华林.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>(2023)</span></div></a></div>
-                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2025-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-许本瑞.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>(2025)</span></div></a></div>
-                <div class="cert-item" data-recipient="zheng-zhao"><a href="./pdf/优秀研究生-2025-赵峥.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-赵峥.jpg" alt="Cert" loading="lazy"></div><div class="cert-caption">Zheng Zhao <span>(2025)</span></div></a></div>
+            <h3 class="award-title">
+                <svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg>
+                University Outstanding Graduate Student Award
+                <span lang="zh">学校“优秀研究生”</span>
+            </h3>
+            <div class="cert-gallery portrait-certs student-certs">
+                <div class="cert-item" data-recipient="bo-tao-li"><a href="./pdf/优秀研究生-2021-李博韬.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2021-李博韬.jpg" alt="" loading="lazy"></div><div class="cert-caption">Bo-Tao Li <span>2021</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2022-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2022</span></div></a></div>
+                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2022-吴华林.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2022-吴华林.jpg" alt="" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>2022</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2023-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="hua-lin-wu"><a href="./pdf/优秀研究生-2023-吴华林.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2023-吴华林.jpg" alt="" loading="lazy"></div><div class="cert-caption">Hua-Lin Wu <span>2023</span></div></a></div>
+                <div class="cert-item" data-recipient="ben-rui-xu"><a href="./pdf/优秀研究生-2025-许本瑞.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-许本瑞.jpg" alt="" loading="lazy"></div><div class="cert-caption">Ben-Rui Xu <span>2025</span></div></a></div>
+                <div class="cert-item" data-recipient="zheng-zhao"><a href="./pdf/优秀研究生-2025-赵峥.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-thumb-container"><img src="./images/certificate/优秀研究生-2025-赵峥.jpg" alt="" loading="lazy"></div><div class="cert-caption">Zheng Zhao <span>2025</span></div></a></div>
             </div>
         </div>
-        
+
         <!-- 5. Other Scholarships -->
-        <div class="award-category">
-            <span class="award-title">Other Scholarships</span>
+        <div class="award-category other-scholarships">
+            <h3 class="award-title">Other Scholarships</h3>
             <ul class="award-sublist">
                 <li>
                     <b class="scholarship-title">First-Class Academic Scholarship</b>
                     <div class="scholarship-recipients">
-                        <span data-recipient="bo-tao-li">Bo-Tao Li (<time datetime="2021">2021</time>)</span>;
-                        <span data-recipient="ben-rui-xu">Ben-Rui Xu (<time datetime="2022">2022</time>, <time datetime="2023">2023</time>, <time datetime="2025">2025</time>)</span>;
-                        <span data-recipient="hua-lin-wu">Hua-Lin Wu (<time datetime="2022">2022</time>, <time datetime="2023">2023</time>)</span>;
+                        <span data-recipient="bo-tao-li">Bo-Tao Li (<time datetime="2021">2021</time>)</span>
+                        <span data-recipient="ben-rui-xu">Ben-Rui Xu (<time datetime="2022">2022</time>, <time datetime="2023">2023</time>, <time datetime="2025">2025</time>)</span>
+                        <span data-recipient="hua-lin-wu">Hua-Lin Wu (<time datetime="2022">2022</time>, <time datetime="2023">2023</time>)</span>
                         <span data-recipient="li-sheng-jiang">Li-Sheng Jiang (<time datetime="2022">2022</time>)</span>
                     </div>
                 </li>
@@ -295,441 +329,352 @@ hero_links:
         </div>
     </section>
 
-    <!-- ============================================== -->
-    <!-- TEACHING AT NPU SECTION (New & Improved)       -->
-    <!-- ============================================== -->
-    <h2 id="teaching-npu" class="teaching-header">Teaching at NPU</h2>
-
-    <!-- (1) & (2) Courses -->
-    <h3 class="teaching-subheader">1. Teaching Courses</h3>
-    
-    <div class="section-divider">Undergraduate Courses</div>
-    <dl id="undergraduate-course-summary" class="teaching-totals" aria-label="All undergraduate course records">
-        <div><dt>Undergraduate courses</dt><dd data-summary-stat="all-courses">--</dd></div>
-        <div><dt>Actual teaching hours</dt><dd data-summary-stat="all-hours">--</dd></div>
-        <div><dt>Student enrollments</dt><dd data-summary-stat="all-students">--</dd></div>
-    </dl>
-    <div class="table-container">
-        <table id="undergraduate-courses-table" class="modern-table">
-            <caption class="visually-hidden">Undergraduate courses taught at NPU</caption>
-            <!-- Update data-term/data-year/data-hours/data-students in the records below; summaries are calculated automatically. -->
-            <colgroup>
-                <col class="course-code-col">
-                <col class="course-name-col">
-                <col class="course-remarks-col">
-                <col class="course-records-col">
-            </colgroup>
-            <thead>
-                <tr>
-                    <th scope="col">Code</th>
-                    <th scope="col">Course Name</th>
-                    <th scope="col">Remarks</th>
-                    <th scope="col">Teaching Records
-                        <span class="course-record-head"><span>Semester</span><span>Hours</span><span>Students</span></span>
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="course-code">U01M11039</td>
-                    <td>
-                        <b>Introduction to Viscous Fluid Mechanics</b> <span class="course-translation">(粘性流体力学导论)</span>
-                        <div class="course-summary-box" aria-label="Course summary">
+    <section aria-labelledby="teaching-npu" class="courses-section">
+        <h2 id="teaching-npu">Teaching at NPU <span lang="zh">西北工业大学</span></h2>
+        <div class="course-heading">
+            <h3>Undergraduate Courses</h3>
+            <p id="undergraduate-course-summary">
+                <span><span data-summary-stat="all-courses">--</span> courses</span>
+                <span><span data-summary-stat="all-hours">--</span> teaching hours</span>
+                <span><span data-summary-stat="all-students">--</span> enrollments</span>
+            </p>
+        </div>
+        <div class="table-container">
+            <table id="undergraduate-courses-table" class="modern-table">
+                <caption class="visually-hidden">Undergraduate courses taught at NPU</caption>
+                <!-- Update data-term/data-year/data-hours/data-students in the records below; summaries are calculated automatically. -->
+                <colgroup>
+                    <col class="course-code-col">
+                    <col class="course-name-col">
+                    <col class="course-remarks-col">
+                    <col class="course-records-col">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">Code</th>
+                        <th scope="col">Course name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">
+                            <span class="course-record-head"><span>Semester</span><span>Hours</span><span>Students</span></span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="course-code">U01M11039</td>
+                        <td>
+                            <b>Introduction to Viscous Fluid Mechanics</b> <span class="course-translation" lang="zh">粘性流体力学导论</span>
                             <div class="course-summary-row">
-                                <span><b>Sem.</b> <output data-course-stat="all-semesters">--</output></span>
-                                <span><b>Hours</b> <output data-course-stat="all-hours">--</output> h</span>
-                                <span><b>Enroll.</b> <output data-course-stat="all-students">--</output></span>
+                                <span><output data-course-stat="all-semesters">--</output> <span data-semester-label>semesters</span></span>
+                                <span><output data-course-stat="all-hours">--</output> h</span>
+                                <span><output data-course-stat="all-students">--</output> enrollments</span>
                             </div>
-                        </div>
-                    </td>
-                    <td class="course-remarks">
-                        <span class="course-remark">Professional Core Course <span>(专业核心课程)</span></span>
-                    </td>
-                    <td>
-                        <ul class="course-record-list">
-                            <li data-term="Spring 2021" data-year="2021" data-hours="32" data-students="25"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2020" data-year="2020" data-hours="32" data-students="37"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="course-code">NXC4122</td>
-                    <td>
-                        <b>Thermodynamics and Fluid Mechanics</b> <span class="course-translation">(热力学和流体力学)</span>
-                        <div class="course-summary-box" aria-label="Course summary">
+                        </td>
+                        <td class="course-remarks">
+                            <span class="course-remark">Professional Core Course <span>专业核心课程</span></span>
+                        </td>
+                        <td>
+                            <ul class="course-record-list">
+                                <li data-term="Spring 2021" data-year="2021" data-hours="32" data-students="25"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2020" data-year="2020" data-hours="32" data-students="37"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="course-code">NXC4122</td>
+                        <td>
+                            <b>Thermodynamics and Fluid Mechanics</b> <span class="course-translation" lang="zh">热力学和流体力学</span>
                             <div class="course-summary-row">
-                                <span><b>Sem.</b> <output data-course-stat="all-semesters">--</output></span>
-                                <span><b>Hours</b> <output data-course-stat="all-hours">--</output> h</span>
-                                <span><b>Enroll.</b> <output data-course-stat="all-students">--</output></span>
+                                <span><output data-course-stat="all-semesters">--</output> <span data-semester-label>semesters</span></span>
+                                <span><output data-course-stat="all-hours">--</output> h</span>
+                                <span><output data-course-stat="all-students">--</output> enrollments</span>
                             </div>
-                        </div>
-                    </td>
-                    <td class="course-remarks">
-                        <span class="course-remark">Professional Core Course <span>(专业核心课程)</span></span>
-                    </td>
-                    <td>
-                        <ul class="course-record-list">
-                            <li data-term="Spring 2024" data-year="2024" data-hours="4" data-students="120"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2023" data-year="2023" data-hours="4" data-students="116"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2021" data-year="2021" data-hours="4" data-students="111"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="course-code">U01M11097</td>
-                    <td>
-                        <b><a class="course-page-link" href="./viscous-fluid-mechanics.html" title="Open Viscous Fluid Mechanics course page">Viscous Fluid Mechanics</a></b> <span class="course-translation">(粘性流体力学)</span>
-                        <div class="course-summary-box" aria-label="Course summary">
+                        </td>
+                        <td class="course-remarks">
+                            <span class="course-remark">Professional Core Course <span>专业核心课程</span></span>
+                        </td>
+                        <td>
+                            <ul class="course-record-list">
+                                <li data-term="Spring 2024" data-year="2024" data-hours="4" data-students="120"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2023" data-year="2023" data-hours="4" data-students="116"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2021" data-year="2021" data-hours="4" data-students="111"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="course-code">U01M11097</td>
+                        <td>
+                            <b><a class="course-page-link" href="./viscous-fluid-mechanics.html" title="Open Viscous Fluid Mechanics course page">Viscous Fluid Mechanics <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></b> <span class="course-translation" lang="zh">粘性流体力学</span>
                             <div class="course-summary-row">
-                                <span><b>Sem.</b> <output data-course-stat="all-semesters">--</output></span>
-                                <span><b>Hours</b> <output data-course-stat="all-hours">--</output> h</span>
-                                <span><b>Enroll.</b> <output data-course-stat="all-students">--</output></span>
+                                <span><output data-course-stat="all-semesters">--</output> <span data-semester-label>semesters</span></span>
+                                <span><output data-course-stat="all-hours">--</output> h</span>
+                                <span><output data-course-stat="all-students">--</output> enrollments</span>
                             </div>
-                        </div>
-                    </td>
-                    <td class="course-remarks">
-                        <span class="course-remark">Professional Elective Course <span>(专业选修课程)</span></span>
-                    </td>
-                    <td>
-                        <ul class="course-record-list">
-                            <li data-term="Fall 2026" data-year="2026" data-hours="32" data-students="17"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2024" data-year="2024" data-hours="32" data-students="10"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2023" data-year="2023" data-hours="32" data-students="21"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2022" data-year="2022" data-hours="32" data-students="26"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="course-code">U01G11011</td>
-                    <td>
-                        <b><a class="course-page-link" href="./tensor-analysis.html" title="Open Tensor Analysis course page">Tensor Analysis</a></b> <span class="course-translation">(张量分析)</span>
-                        <div class="course-summary-box" aria-label="Course summary">
+                        </td>
+                        <td class="course-remarks">
+                            <span class="course-remark">Professional Elective Course <span>专业选修课程</span></span>
+                        </td>
+                        <td>
+                            <ul class="course-record-list">
+                                <li data-term="Fall 2026" data-year="2026" data-hours="32" data-students="17"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2024" data-year="2024" data-hours="32" data-students="10"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2023" data-year="2023" data-hours="32" data-students="21"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2022" data-year="2022" data-hours="32" data-students="26"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="course-code">U01G11011</td>
+                        <td>
+                            <b><a class="course-page-link" href="./tensor-analysis.html" title="Open Tensor Analysis course page">Tensor Analysis <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></b> <span class="course-translation" lang="zh">张量分析</span>
                             <div class="course-summary-row">
-                                <span><b>Sem.</b> <output data-course-stat="all-semesters">--</output></span>
-                                <span><b>Hours</b> <output data-course-stat="all-hours">--</output> h</span>
-                                <span><b>Enroll.</b> <output data-course-stat="all-students">--</output></span>
+                                <span><output data-course-stat="all-semesters">--</output> <span data-semester-label>semesters</span></span>
+                                <span><output data-course-stat="all-hours">--</output> h</span>
+                                <span><output data-course-stat="all-students">--</output> enrollments</span>
                             </div>
-                        </div>
-                    </td>
-                    <td class="course-remarks">
-                        <span class="course-remark">Mathematics and Natural Sciences <span>(数学与自然科学类)</span></span>
-                    </td>
-                    <td>
-                        <ul class="course-record-list">
-                            <li data-term="Fall 2026" data-year="2026" data-hours="12" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Fall 2025" data-year="2025" data-hours="12" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Fall 2024" data-year="2024" data-hours="12" data-students="22"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2023" data-year="2023" data-hours="16" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="course-code">U01M11222</td>
-                    <td>
-                        <b>Continuum Mechanics</b> <span class="course-translation">(连续介质力学)</span>
-                        <div class="course-summary-box" aria-label="Course summary">
+                        </td>
+                        <td class="course-remarks">
+                            <span class="course-remark">Mathematics and Natural Sciences <span>数学与自然科学类</span></span>
+                        </td>
+                        <td>
+                            <ul class="course-record-list">
+                                <li data-term="Fall 2026" data-year="2026" data-hours="12" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Fall 2025" data-year="2025" data-hours="12" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Fall 2024" data-year="2024" data-hours="12" data-students="22"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2023" data-year="2023" data-hours="16" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="course-code">U01M11222</td>
+                        <td>
+                            <b>Continuum Mechanics</b> <span class="course-translation" lang="zh">连续介质力学</span>
                             <div class="course-summary-row">
-                                <span><b>Sem.</b> <output data-course-stat="all-semesters">--</output></span>
-                                <span><b>Hours</b> <output data-course-stat="all-hours">--</output> h</span>
-                                <span><b>Enroll.</b> <output data-course-stat="all-students">--</output></span>
+                                <span><output data-course-stat="all-semesters">--</output> <span data-semester-label>semesters</span></span>
+                                <span><output data-course-stat="all-hours">--</output> h</span>
+                                <span><output data-course-stat="all-students">--</output> enrollments</span>
                             </div>
-                        </div>
-                    </td>
-                    <td class="course-remarks">
-                        <span class="course-remark">Broad Discipline Platform Course <span>(大类平台课程)</span></span>
-                    </td>
-                    <td>
-                        <ul class="course-record-list">
-                            <li data-term="Fall 2026" data-year="2026" data-hours="6" data-students="25"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Fall 2025" data-year="2025" data-hours="6" data-students="27"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Fall 2024" data-year="2024" data-hours="6" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2023" data-year="2023" data-hours="4" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="course-code">U01M11224</td>
-                    <td>
-                        <b>Fluid Mechanics Fundamentals</b> <span class="course-translation">(流体力学贯通课-流体力学基础)</span>
-                        <div class="course-summary-box" aria-label="Course summary">
+                        </td>
+                        <td class="course-remarks">
+                            <span class="course-remark">Broad Discipline Platform Course <span>大类平台课程</span></span>
+                        </td>
+                        <td>
+                            <ul class="course-record-list">
+                                <li data-term="Fall 2026" data-year="2026" data-hours="6" data-students="25"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Fall 2025" data-year="2025" data-hours="6" data-students="27"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Fall 2024" data-year="2024" data-hours="6" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2023" data-year="2023" data-hours="4" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="course-code">U01M11224</td>
+                        <td>
+                            <b>Fluid Mechanics Fundamentals</b> <span class="course-translation" lang="zh">流体力学贯通课-流体力学基础</span>
                             <div class="course-summary-row">
-                                <span><b>Sem.</b> <output data-course-stat="all-semesters">--</output></span>
-                                <span><b>Hours</b> <output data-course-stat="all-hours">--</output> h</span>
-                                <span><b>Enroll.</b> <output data-course-stat="all-students">--</output></span>
+                                <span><output data-course-stat="all-semesters">--</output> <span data-semester-label>semesters</span></span>
+                                <span><output data-course-stat="all-hours">--</output> h</span>
+                                <span><output data-course-stat="all-students">--</output> enrollments</span>
                             </div>
-                        </div>
-                    </td>
-                    <td class="course-remarks">
-                        <span class="course-remark">Broad Discipline Platform Course <span>(大类平台课程)</span></span>
-                    </td>
-                    <td>
-                        <ul class="course-record-list">
-                            <li data-term="Spring 2026" data-year="2026" data-hours="16" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                            <li data-term="Spring 2025" data-year="2025" data-hours="16" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
-                        </ul>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <p class="muted-note">Actual hours are counted from the scheduled sessions taught by Ao Xu; student numbers refer to enrollment in the corresponding teaching class(es).</p>
-
-    <div class="section-divider">Graduate Courses</div>
-    <div class="table-container">
-        <table class="modern-table graduate-courses-table">
-            <caption class="visually-hidden">Graduate courses taught at NPU</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Code</th>
-                    <th scope="col">Course Name</th>
-                    <th scope="col">Type</th>
-                    <th scope="col">Semesters</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="course-code">M01M12024</td>
-                    <td><b>Introduction to Turbulence</b> <span class="course-translation">(English-Taught / 全英文课程)</span></td>
-                    <td><span class="course-tag tag-elective">Elective</span></td>
-                    <td data-label="Semesters">Spring 2020, 2021, 2022, 2023, 2024, 2025, 2026</td>
-                </tr>
-                <tr>
-                    <td class="course-code">D01A11004</td>
-                    <td><b>New Progress in Fluid Mechanics</b> <span class="course-translation">(流体力学研究的新进展)</span></td>
-                    <td><span class="course-tag tag-elective">Lecture</span></td>
-                    <td data-label="Semesters">Fall 2023</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- (3) Class Teacher -->
-    <h3 class="teaching-subheader">2. Class Teacher</h3>
-    <div class="class-teacher-block">
-        <div class="class-teacher-icon">👨‍🏫</div>
-        <div>
-            <b>Class 01101701: Aviation Engineering (International Class)</b>
-            <div class="class-teacher-note">Awarded the University's "Outstanding Class Award" (被评为学校“先进班级”)</div>
+                        </td>
+                        <td class="course-remarks">
+                            <span class="course-remark">Broad Discipline Platform Course <span>大类平台课程</span></span>
+                        </td>
+                        <td>
+                            <ul class="course-record-list">
+                                <li data-term="Spring 2026" data-year="2026" data-hours="16" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                                <li data-term="Spring 2025" data-year="2025" data-hours="16" data-students="20"><b data-record-term></b><span data-record-hours></span><span data-record-students></span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-    </div>
+        <p class="muted-note">Hours reflect the sessions taught by Ao Xu. Enrollments count students in each class.</p>
 
-    <!-- (4) Innovation Projects -->
-    <h3 id="innovation-projects" class="teaching-subheader">3. Undergraduate Innovation Training Projects</h3>
-    <p class="summary-note">Supervised 8 projects involving 38 students.</p>
-    <ul class="supervision-list">
-        <li class="supervision-item">
-            <span><b>S202510699620</b> (Jia-Qiang He et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="muted-note">5 Members</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>S202410699683</b> (Yun-Qian Bi et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="muted-note">5 Members</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>S202310699570</b> (He-Fei Fan et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="muted-note">5 Members</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>S202110699324</b> (Qing-Yang Shi et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="status-highlight">Rated "Excellent" on completion</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>202110699053</b> (Le-Tian Jiang et al.) <span class="project-badge badge-national">National</span></span>
-            <span class="muted-note">4 Members</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>S202010699434</b> (Li-Sheng Jiang et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="muted-note">5 Members</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>S202010699577</b> (Ye-Kai Pan et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="muted-note">4 Members</span>
-        </li>
-        <li class="supervision-item">
-            <span><b>S201910699348</b> (Bo-Tao Li et al.) <span class="project-badge badge-provincial">Provincial</span></span>
-            <span class="muted-note">5 Members</span>
-        </li>
-    </ul>
+        <h3>Graduate Courses</h3>
+        <div class="table-container">
+            <table class="modern-table graduate-courses-table">
+                <caption class="visually-hidden">Graduate courses taught at NPU</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Code</th>
+                        <th scope="col">Course name</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Semesters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="course-code">M01M12024</td>
+                        <td><b>Introduction to Turbulence</b> <span class="course-translation" lang="zh">English-Taught / 全英文课程</span></td>
+                        <td><span class="course-tag tag-elective">Elective</span></td>
+                        <td data-label="Semesters">Spring 2020, 2021, 2022, 2023, 2024, 2025, 2026</td>
+                    </tr>
+                    <tr>
+                        <td class="course-code">D01A11004</td>
+                        <td><b>New Progress in Fluid Mechanics</b> <span class="course-translation" lang="zh">流体力学研究的新进展</span></td>
+                        <td><span class="course-tag tag-elective">Lecture</span></td>
+                        <td data-label="Semesters">Fall 2023</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-    <!-- (5) Undergraduate Thesis -->
-    <h3 id="undergraduate-theses" class="teaching-subheader">4. Undergraduate Thesis Supervision</h3>
-    <p class="summary-note">Supervised 18 students' graduation theses.</p>
-    
-    <div class="award-category" style="padding:15px;">
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2026</div>
-            <div class="thesis-student">Shuai-Cheng Zhou</div>
+    <section aria-labelledby="undergraduate-supervision" class="mentoring-section">
+        <h2 id="undergraduate-supervision">Undergraduate Supervision <span lang="zh">本科生指导</span></h2>
+        <div class="teaching-columns">
+            <div>
+                <h3 id="innovation-projects">Innovation Training Projects</h3>
+                <p class="summary-note">8 projects &nbsp;&middot;&nbsp; 38 students</p>
+                <ul class="supervision-list">
+                    <li class="supervision-item">
+                        <code>S202510699620</code>
+                        <span>Jia-Qiang He et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="muted-note">5 members</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>S202410699683</code>
+                        <span>Yun-Qian Bi et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="muted-note">5 members</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>S202310699570</code>
+                        <span>He-Fei Fan et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="muted-note">5 members</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>S202110699324</code>
+                        <span>Qing-Yang Shi et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="status-highlight">Rated excellent</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>202110699053</code>
+                        <span>Le-Tian Jiang et al.</span>
+                        <span class="project-badge badge-national">National</span>
+                        <span class="muted-note">4 members</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>S202010699434</code>
+                        <span>Li-Sheng Jiang et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="muted-note">5 members</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>S202010699577</code>
+                        <span>Ye-Kai Pan et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="muted-note">4 members</span>
+                    </li>
+                    <li class="supervision-item">
+                        <code>S201910699348</code>
+                        <span>Bo-Tao Li et al.</span>
+                        <span class="project-badge badge-provincial">Provincial</span>
+                        <span class="muted-note">5 members</span>
+                    </li>
+                </ul>
+
+                <div class="class-teacher-block">
+                    <h3><svg class="icon" aria-hidden="true"><use href="#icon-school"></use></svg> Class Teacher</h3>
+                    <p>Aviation Engineering (International Class) &nbsp;&middot;&nbsp; Class 01101701</p>
+                    <p>University Outstanding Class Award <span lang="zh">(学校“先进班级”)</span></p>
+                </div>
+            </div>
+            <div>
+                <h3 id="undergraduate-theses">Thesis Supervision</h3>
+                <p class="summary-note">18 students &nbsp;&middot;&nbsp; Classes of 2019&ndash;2026</p>
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2026</div>
+                    <div class="thesis-student">Shuai-Cheng Zhou</div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2025</div>
+                    <div class="thesis-student"><b>Yun-Qian Bi</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> National Excellence Award (National Aerospace Majors) & Top 100 Thesis Nomination & University Outstanding Graduate</span></div>
+                    <div class="thesis-student">Zhuo-Ran Shang</div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2024</div>
+                    <div class="thesis-student"><b>Zhi-Jie He</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> Department Excellent Thesis</span></div>
+                    <div class="thesis-student">Yu-Cheng Ma</div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2023</div>
+                    <div class="thesis-student">Xi-Kai Qu, Mu-Kun Liu</div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2022</div>
+                    <div class="thesis-student"><b>Qing-Yang Shi</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> University Outstanding Graduate & Department Excellent Thesis</span></div>
+                    <div class="thesis-student"><b>Yu-Chen Ge</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> University Outstanding Graduate & Department Excellent Thesis</span></div>
+                    <div class="thesis-student"><b>Yi-Wei Zhang</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> University Outstanding Graduate</span></div>
+                    <div class="thesis-student">Le-Tian Jiang, Rui-Qi Li</div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2021</div>
+                    <div class="thesis-student"><b>Ben-Rui Xu</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> National 2nd Prize (Aerospace Majors) & University Excellent Thesis & Outstanding Graduate</span></div>
+                    <div class="thesis-student"><b>Li-Sheng Jiang</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> University Outstanding Graduate</span></div>
+                    <div class="thesis-student">Hua-Lin Wu, Ye-Kai Pan</div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2020</div>
+                    <div class="thesis-student"><b>Bo-Tao Li</b> <span class="thesis-award"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg> Department Excellent Thesis</span></div>
+                </div>
+
+                <div class="thesis-year-group">
+                    <div class="thesis-year"><span class="visually-hidden">Class of </span>2019</div>
+                    <div class="thesis-student">Wen-Hao Xue</div>
+                </div>
+            </div>
         </div>
 
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2025</div>
-            <div class="thesis-student"><b>Yun-Qian Bi</b> <span class="thesis-award">★ National Excellence Award (National Aerospace Majors) & Top 100 Thesis Nomination & University Outstanding Graduate</span></div>
-            <div class="thesis-student">Zhuo-Ran Shang</div>
+        <div class="teaching-columns competitions">
+            <div>
+                <h3>Teaching Innovation Competitions</h3>
+                <p><b>2022</b> Third prize at university level, first prize at school level</p>
+                <p><b>2021</b> First prize at school level</p>
+            </div>
+            <div>
+                <h3>Fluid Mechanics Micro-Course</h3>
+                <a href="https://space.bilibili.com/3537108358662211" target="_blank" rel="noopener noreferrer" class="bilibili-card">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-monitor-play"></use></svg> Watch on Bilibili (哔哩哔哩) <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                </a>
+            </div>
         </div>
-        
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2024</div>
-            <div class="thesis-student"><b>Zhi-Jie He</b> <span class="thesis-award">★ Department Excellent Thesis</span></div>
-            <div class="thesis-student">Yu-Cheng Ma</div>
+    </section>
+
+    <section aria-labelledby="teaching-hkust" class="hkust-section">
+        <div class="heading-line">
+            <h2 id="teaching-hkust">Teaching at HKUST <span lang="zh">香港科技大学</span></h2>
+            <a class="teaching-jump back-top" href="#teaching-top">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
+        <div class="teaching-columns">
+            <div class="ta-course-block">
+                <h3>MECH 2310 &middot; Thermodynamics</h3>
+                <span class="ta-course-role">Teaching Assistant &middot; Fall 2015-16</span>
+                <p>Fundamental concepts, pure substances, work and heat, control volumes, ideal and real gases. First and second laws of thermodynamics. Entropy. Elementary power and refrigeration cycles.</p>
+                <p class="instructor">Instructor &nbsp; <a href="https://www.mae.ust.hk/en/people/faculty/detail/huang-baoling" target="_blank" rel="noopener noreferrer">Prof. Baoling HUANG <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
+            </div>
 
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2023</div>
-            <div class="thesis-student">Xi-Kai Qu, Mu-Kun Liu</div>
+            <div class="ta-course-block">
+                <h3>MECH 3300 &middot; Energy Conversion</h3>
+                <span class="ta-course-role">Teaching Assistant &middot; Fall 2014-15</span>
+                <p>Thermodynamics of combustion, chemical equilibrium, refrigeration and mixtures of gases. Analysis of power generation, propulsion systems. Performance of modern steam plants, gas turbines, internal combustion engines and refrigeration plants.</p>
+                <p class="instructor">Instructor &nbsp; <a href="https://www.mae.ust.hk/en/people/faculty/detail/ma-robin" target="_blank" rel="noopener noreferrer">Prof. Robin Lok Wang MA <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
+            </div>
         </div>
-
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2022</div>
-            <div class="thesis-student"><b>Qing-Yang Shi</b> <span class="thesis-award">★ University Outstanding Graduate & Department Excellent Thesis</span></div>
-            <div class="thesis-student"><b>Yu-Chen Ge</b> <span class="thesis-award">★ University Outstanding Graduate & Department Excellent Thesis</span></div>
-            <div class="thesis-student"><b>Yi-Wei Zhang</b> <span class="thesis-award">★ University Outstanding Graduate</span></div>
-            <div class="thesis-student">Le-Tian Jiang, Rui-Qi Li</div>
-        </div>
-
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2021</div>
-            <div class="thesis-student"><b>Ben-Rui Xu</b> <span class="thesis-award">★ National 2nd Prize (Aerospace Majors) & University Excellent Thesis & Outstanding Graduate</span></div>
-            <div class="thesis-student"><b>Li-Sheng Jiang</b> <span class="thesis-award">★ University Outstanding Graduate</span></div>
-            <div class="thesis-student">Hua-Lin Wu, Ye-Kai Pan</div>
-        </div>
-
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2020</div>
-            <div class="thesis-student"><b>Bo-Tao Li</b> <span class="thesis-award">★ Department Excellent Thesis</span></div>
-        </div>
-
-        <div class="thesis-year-group">
-            <div class="thesis-year">Class of 2019</div>
-            <div class="thesis-student">Wen-Hao Xue</div>
-        </div>
-    </div>
-
-    <!-- (7) Competitions & (8) Resources -->
-    <h3 class="teaching-subheader">5. Competitions & Resources</h3>
-    
-    <div class="award-category" style="padding:20px;">
-        <div style="margin-bottom:20px;">
-            <b>Teaching Innovation Competitions:</b>
-            <ul style="margin-top:5px; margin-left:20px;">
-                <li>2021: School Level 1st Prize</li>
-                <li>2022: University Level 3rd Prize, School Level 1st Prize</li>
-            </ul>
-        </div>
-        
-        <div>
-            <b>Fluid Mechanics Micro-Course:</b><br>
-            <a href="https://space.bilibili.com/3537108358662211" target="_blank" rel="noopener noreferrer" class="bilibili-card">
-                📺 Watch on Bilibili (哔哩哔哩)
-            </a>
-        </div>
-    </div>
-
-    <!-- ============================================== -->
-    <!-- TEACHING AT HKUST SECTION (Unchanged)          -->
-    <!-- ============================================== -->
-    <h2 id="teaching-hkust" class="teaching-header">Teaching at HKUST</h2>
-
-    <div class="ta-course-block">
-        <div class="ta-course-title">MECH 2310 - Thermodynamics</div>
-        <span class="ta-course-role">Teaching Assistant | Fall 2015-16</span>
-        <p><b>Course description:</b> Fundamental concepts; pure substance; work and heat; control volume; Ideal and real gases. First and second laws of thermodynamics. Entropy. Elementary power and refrigeration cycles.</p>
-        <p><b>Course instructor:</b> <a href="https://www.mae.ust.hk/en/people/faculty/detail/huang-baoling" target="_blank" rel="noopener noreferrer">Prof. Baoling HUANG</a></p>
-    </div>
-
-    <div class="ta-course-block">
-        <div class="ta-course-title">MECH 3300 - Energy Conversion</div>
-        <span class="ta-course-role">Teaching Assistant | Fall 2014-15</span>
-        <p><b>Course description:</b> Thermodynamics of combustion, chemical equilibrium, refrigeration and mixtures of gases. Analysis of power generation, propulsion systems. Performance of modern steam plants, gas turbines, internal combustion engines and refrigeration plants.</p>
-        <p><b>Course instructor:</b> <a href="https://www.mae.ust.hk/en/people/faculty/detail/ma-robin" target="_blank" rel="noopener noreferrer">Prof. Robin Lok Wang MA</a></p>
-    </div>
-
-    <script>
-        (function () {
-            var table = document.getElementById('undergraduate-courses-table');
-            var summary = document.getElementById('undergraduate-course-summary');
-            if (!table || !summary) {
-                return;
-            }
-
-            var allTotals = { courses: 0, hours: 0, students: 0 };
-
-            function numberFromAttribute(element, name) {
-                var value = Number(element.getAttribute(name));
-                return isFinite(value) ? value : 0;
-            }
-
-            function formatNumber(value) {
-                return value.toLocaleString('en-US');
-            }
-
-            function setText(root, selector, value) {
-                var target = root.querySelector(selector);
-                if (target) {
-                    target.textContent = value;
-                }
-            }
-
-            function addTerm(stats, term) {
-                if (!stats.terms[term]) {
-                    stats.terms[term] = true;
-                    stats.semesters += 1;
-                }
-            }
-
-            function createCourseStats() {
-                return {
-                    semesters: 0,
-                    hours: 0,
-                    students: 0,
-                    terms: {}
-                };
-            }
-
-            var courseRows = table.querySelectorAll('tbody tr');
-            for (var i = 0; i < courseRows.length; i += 1) {
-                var row = courseRows[i];
-                var records = row.querySelectorAll('.course-record-list li[data-year][data-hours][data-students]');
-                if (!records.length) {
-                    continue;
-                }
-
-                var allStats = createCourseStats();
-                for (var j = 0; j < records.length; j += 1) {
-                    var record = records[j];
-                    var hours = numberFromAttribute(record, 'data-hours');
-                    var students = numberFromAttribute(record, 'data-students');
-                    var term = record.getAttribute('data-term') || 'Record ' + (j + 1);
-
-                    setText(record, '[data-record-term]', term);
-                    setText(record, '[data-record-hours]', formatNumber(hours) + ' h');
-                    setText(record, '[data-record-students]', formatNumber(students));
-                    record.setAttribute('aria-label', term + ': ' + formatNumber(hours) + ' hours, ' + formatNumber(students) + ' students');
-
-                    addTerm(allStats, term);
-                    allStats.hours += hours;
-                    allStats.students += students;
-                }
-
-                allTotals.courses += 1;
-                allTotals.hours += allStats.hours;
-                allTotals.students += allStats.students;
-
-                setText(row, '[data-course-stat="all-semesters"]', formatNumber(allStats.semesters));
-                setText(row, '[data-course-stat="all-hours"]', formatNumber(allStats.hours));
-                setText(row, '[data-course-stat="all-students"]', formatNumber(allStats.students));
-            }
-
-            setText(summary, '[data-summary-stat="all-courses"]', formatNumber(allTotals.courses));
-            setText(summary, '[data-summary-stat="all-hours"]', formatNumber(allTotals.hours));
-            setText(summary, '[data-summary-stat="all-students"]', formatNumber(allTotals.students));
-        })();
-    </script>
-
-    <script src="./js/teaching.js" defer></script>
+    </section>
 
     </article>
-    
-    <div class="div0"></div>
-    
-</div>
+</main>
 
+<script src="{{ '/js/teaching.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
