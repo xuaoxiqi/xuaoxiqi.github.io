@@ -13,7 +13,7 @@
     letter-spacing: -.01em;
 }
 .story h2 a { color: inherit; }
-.story p { color: #334f64; max-width: 88ch; }
+.story p { color: #334f64; }
 .reports { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 10px; font: var(--type-note); }
 .reports .icon { height: 15px; width: 15px; margin-left: 3px; }
 

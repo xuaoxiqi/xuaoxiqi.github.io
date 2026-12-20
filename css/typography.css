@@ -15,6 +15,7 @@
     --size-footer: 14px;
     --leading-body: 1.7;
     --leading-zh: 1.9;
+    --prose-align: justify;
 
     --type-direction: 600 var(--size-direction)/1.35 var(--ui);
     --type-group: 600 var(--size-group)/1.35 var(--ui);
@@ -37,5 +38,24 @@
         --size-footer: 13px;
         --leading-body: 1.65;
         --leading-zh: 1.85;
+        --prose-align: left;
     }
+}
+
+/* Apply alignment to reading text, not headings, captions or list metadata. */
+.hero-copy p,
+.interest-text,
+.research-direction-summary,
+.research-narrative p,
+.biography p,
+.contact p,
+.story p,
+.usage p,
+.ta-course-block p:not(.instructor),
+.courses-section .muted-note,
+.course-page :is(.pillar, .chapter, .resource-card, .workflow-step) p,
+.notebody p,
+.news-archive-content p {
+    text-align: var(--prose-align);
+    text-align-last: left;
 }

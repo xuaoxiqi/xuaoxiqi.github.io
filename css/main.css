@@ -220,7 +220,6 @@ div.div0 {
 	position: absolute;
 	left: 34%;
 	width: 66%;
-	text-align: left;
 	font-size: 16px;
 }
 
@@ -309,7 +308,7 @@ div.div0 {
 	border-radius: 8px;
 	box-shadow: 0 0 16px 0 #001111;
 	color: #000000;
-	text-align: justify;
+	text-align: var(--prose-align);
 }
 
 #articlePost {
@@ -542,7 +541,7 @@ nav#navBarBottom {
 	background: #ffffff;
 	border-radius: 10px;
 	box-shadow: 0 6px 18px rgba(0,0,0,0.04);
-	text-align: justify;
+	text-align: var(--prose-align);
 }
 
 #divLeft, #divMiddle, #divRight {
@@ -709,7 +708,7 @@ nav#navBarBottom {
 	color: #455966;
 	font-size: clamp(17px, 2vw, 20px);
 	line-height: 1.75;
-	text-align: justify;
+	text-align: var(--prose-align);
 }
 
 .page-tensor-analysis-course .course-meta {
@@ -864,7 +863,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .course-positioning {
 	font: var(--type-body-zh);
-	text-align: justify;
+	text-align: var(--prose-align);
 }
 
 .page-tensor-analysis-course .course-positioning strong {
