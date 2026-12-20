@@ -3,9 +3,7 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 }
 
 body {
-	font-family: 'Droid Sans', 'DejaVu Sans';
-	/*font-family: 'Palatino', 'Palatino Linotype';*/
-	/*font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;*/
+	font-family: var(--ui);
 	font-size: 14px;
 }
 
@@ -319,8 +317,42 @@ div.div0 {
 	border-radius: 8px;
 	padding: 8px;
 	color: #000000;
-	font-size: 16px;
-	line-height: 1.8;
+	font: var(--type-body);
+}
+
+/* These articles predate the course template and have no banner. */
+#articlePost:not(.course-page) {
+	overflow-wrap: anywhere;
+}
+#articlePost:not(.course-page) h1 {
+	font: 400 31px/1.2 var(--serif);
+}
+#articlePost:not(.course-page) h2 {
+	font: var(--type-group);
+}
+#articlePost:not(.course-page) h3 {
+	font: var(--type-entry);
+}
+#articlePost:not(.course-page) :is(pre, code) {
+	font: var(--size-detail)/1.5 var(--mono);
+}
+#articlePost:not(.course-page) pre {
+	overflow-x: auto;
+}
+#articlePost:not(.course-page) table {
+	font: var(--type-detail);
+}
+#articlePost:not(.course-page) td {
+	font-size: inherit;
+}
+#articlePost :is(b, strong, th) {
+	font-weight: 600;
+}
+#articlePost:not(.course-page) :is(h1, h2, h3) a {
+	font-weight: inherit;
+}
+@media (max-width: 480px) {
+	#articlePost:not(.course-page) h1 { font-size: 25px; }
 }
 
 #articlePost a {
@@ -328,7 +360,7 @@ div.div0 {
 }
 
 #articlePost a:hover {
-	font-weight: bold;
+	text-decoration: underline;
 }
 
 #articlePost a.publications {
@@ -415,7 +447,6 @@ div.div0 {
 
 body {
 	background-color: var(--bg-light-gray) !important;
-	font-family: 'Droid Sans', 'Segoe UI', Tahoma, sans-serif;
 	color: var(--text-dark);
 	margin: 0;
 	padding-bottom: 60px;
@@ -479,7 +510,7 @@ nav#navBarBottom {
 	justify-content: space-between;
 	align-items: center;
 	padding: 0 20px;
-	font-size: 12px;
+	font: var(--type-footer);
 	z-index: 1000;
 	border-top: 1px solid rgba(255,255,255,0.1);
 }
@@ -596,8 +627,6 @@ nav#navBarBottom {
 /* === Page: Tensor Analysis Course (tensor-analysis.html) === */
 .page-tensor-analysis-course {
 	color: var(--text-dark);
-	font-family: 'Droid Sans', 'Segoe UI', Tahoma, sans-serif;
-	line-height: 1.72;
 	text-align: left;
 }
 
@@ -617,13 +646,13 @@ nav#navBarBottom {
 .page-tensor-analysis-course .course-breadcrumb a {
 	border-bottom: 1px solid rgba(var(--primary-rgb), 0.45);
 	color: var(--primary-color) !important;
-	font-weight: 700;
+	font-weight: 600;
 	text-decoration: none;
 }
 
 .page-tensor-analysis-course .course-breadcrumb a:hover {
 	border-color: var(--primary-color);
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .page-tensor-analysis-course .course-hero {
@@ -653,7 +682,7 @@ nav#navBarBottom {
 	margin: 0 0 11px;
 	color: var(--accent-color);
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
@@ -661,8 +690,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .course-hero h1 {
 	margin: 0;
 	color: var(--primary-color);
-	font-size: clamp(36px, 5.6vw, 58px);
-	line-height: 1.08;
+	font: 700 clamp(36px, 5.6vw, 58px)/1.15 var(--zh);
 	letter-spacing: 0;
 }
 
@@ -670,6 +698,7 @@ nav#navBarBottom {
 	display: block;
 	margin-top: 8px;
 	color: #526574;
+	font-family: var(--ui);
 	font-size: clamp(21px, 3vw, 30px);
 	font-weight: 400;
 }
@@ -700,14 +729,14 @@ nav#navBarBottom {
 	background: #f4f7f8;
 	color: #405360;
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .page-tensor-analysis-course .course-meta .course-code-chip {
 	border-color: var(--primary-color);
 	background: var(--primary-color);
 	color: #ffffff;
-	font-family: 'Courier New', monospace;
+	font-family: var(--mono);
 	font-size: 14px;
 	letter-spacing: 0.03em;
 }
@@ -757,7 +786,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .tensor-symbol {
 	display: block;
-	font-family: Georgia, 'Times New Roman', serif;
+	font-family: var(--serif);
 	font-size: 40px;
 	line-height: 1.2;
 }
@@ -766,7 +795,7 @@ nav#navBarBottom {
 	display: block;
 	margin-top: 11px;
 	color: #536673;
-	font-family: Georgia, 'Times New Roman', serif;
+	font-family: var(--serif);
 	font-size: 18px;
 }
 
@@ -800,8 +829,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .course-section-heading h2 {
 	margin: 0;
 	color: var(--primary-color);
-	font-size: clamp(24px, 3vw, 29px);
-	line-height: 1.25;
+	font: 600 clamp(24px, 3vw, 29px)/1.3 var(--zh);
 	letter-spacing: 0;
 }
 
@@ -835,8 +863,7 @@ nav#navBarBottom {
 }
 
 .page-tensor-analysis-course .course-positioning {
-	font-size: 17px;
-	line-height: 1.9;
+	font: var(--type-body-zh);
 	text-align: justify;
 }
 
@@ -932,8 +959,8 @@ nav#navBarBottom {
 	border-radius: 8px;
 	background: var(--accent-soft);
 	color: var(--primary-color);
-	font-family: Georgia, serif;
-	font-weight: 700;
+	font-family: var(--serif);
+	font-weight: 600;
 }
 
 .page-tensor-analysis-course .pillar h3,
@@ -942,8 +969,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .workflow-step h3 {
 	margin: 0 0 7px;
 	color: var(--primary-color);
-	font-size: 17px;
-	line-height: 1.45;
+	font: var(--type-entry);
 }
 
 .page-tensor-analysis-course .pillar p,
@@ -952,7 +978,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .workflow-step p {
 	margin: 0;
 	color: var(--text-muted);
-	font-size: 14px;
+	font-size: var(--size-detail);
 	line-height: 1.65;
 }
 
@@ -978,9 +1004,9 @@ nav#navBarBottom {
 	border-radius: 10px;
 	background: var(--primary-color);
 	color: #ffffff;
-	font-family: 'Courier New', monospace;
+	font-family: var(--mono);
 	font-size: 15px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .page-tensor-analysis-course .resource-card {
@@ -998,7 +1024,7 @@ nav#navBarBottom {
 	background: var(--accent-soft);
 	color: var(--accent-text);
 	font-size: 11px;
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
@@ -1040,12 +1066,12 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .resource-release-list strong {
 	color: var(--primary-color);
-	font-family: 'Courier New', monospace;
+	font-family: var(--mono);
 }
 
 .page-tensor-analysis-course .resource-release-list a {
 	color: var(--primary-color);
-	font-weight: 700;
+	font-weight: 600;
 	text-decoration: none;
 	border-bottom: 1px solid var(--accent-color);
 }
@@ -1056,7 +1082,7 @@ nav#navBarBottom {
 	background: #f1f5f9;
 	color: var(--text-muted);
 	font-size: 11px;
-	font-weight: 700;
+	font-weight: 600;
 	white-space: nowrap;
 }
 
@@ -1067,7 +1093,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .resource-date {
 	color: #7b8d98;
-	font-family: 'Courier New', monospace;
+	font-family: var(--mono);
 	font-size: 12px;
 	white-space: nowrap;
 }
@@ -1092,9 +1118,9 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .workflow-num {
 	color: var(--accent-color);
-	font-family: 'Courier New', monospace;
+	font-family: var(--mono);
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .page-tensor-analysis-course .info-grid {
@@ -1131,13 +1157,13 @@ nav#navBarBottom {
 	width: 30%;
 	background: #f6f9fa;
 	color: #48606d;
-	font-size: 13px;
-	font-weight: 700;
+	font-size: var(--size-detail);
+	font-weight: 600;
 }
 
 .page-tensor-analysis-course .info-table td {
 	color: #354b57;
-	font-size: 14px;
+	font-size: var(--size-detail);
 }
 
 .page-tensor-analysis-course .instructor-card {
@@ -1157,14 +1183,14 @@ nav#navBarBottom {
 	margin-bottom: 12px;
 	color: var(--on-dark-muted);
 	font-size: 12px;
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
 
 .page-tensor-analysis-course .instructor-card h3 {
 	margin: 0;
-	font-size: 26px;
+	font: var(--type-group);
 }
 
 .page-tensor-analysis-course .instructor-card p {
@@ -1206,7 +1232,7 @@ nav#navBarBottom {
 	border-radius: 50%;
 	background: rgba(var(--primary-rgb), 0.96);
 	color: #ffffff !important;
-	font-weight: 800;
+	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
 	box-shadow: 0 12px 26px rgba(var(--primary-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.22);
@@ -1226,7 +1252,7 @@ nav#navBarBottom {
 	border-color: rgba(255,255,255,0.46);
 	background: var(--accent-color);
 	color: #ffffff !important;
-	font-weight: 800;
+	font-weight: 600;
 	transform: translateX(-2px);
 	box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.24), inset 0 1px 0 rgba(255,255,255,0.24);
 }
@@ -1365,7 +1391,7 @@ nav#navBarBottom {
 /* === Page: Local News Archive === */
 .news-archive-page {
 	color: var(--text-dark);
-	font-family: 'Droid Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	font-family: var(--ui);
 	text-align: left;
 }
 

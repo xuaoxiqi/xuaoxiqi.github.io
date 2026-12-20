@@ -3,19 +3,17 @@
 .content .contact dt { color: var(--muted); font-size: 15px; }
 .content .contact dd { font-weight: 600; }
 
-#about .biography p,#about .contact p { text-wrap: pretty; font-size: 17px; line-height: 1.8; }
+#about .biography p,#about .contact p { text-wrap: pretty; }
 #about :is(.biography,.contact) p { overflow-wrap: anywhere; }
 #about .biography[lang=zh-CN] p {
-    font-family: "Microsoft YaHei","PingFang SC",sans-serif;
-    line-height: 1.97;
+    font: var(--type-body-zh);
     letter-spacing: .006em;
     line-break: strict;
     text-wrap: pretty;
 }
-#about .biography[lang=zh-CN] strong { color: #104c77; font-weight: 650; }
+#about .biography[lang=zh-CN] strong { color: #104c77; font-weight: 600; }
 #about .biography[lang=zh-CN] p+p { margin-top: 24px; }
-#about .biography[lang=zh-CN] em { font-family: Georgia,"Times New Roman",serif; }
+#about .biography[lang=zh-CN] em { font-family: var(--serif); }
 @media (max-width:760px) {
-    #about .biography p, #about .contact p { font-size: 16px; }
-    #about .biography[lang=zh-CN] p { line-height: 1.87; text-wrap: wrap; overflow-wrap: break-word; }
+    #about .biography[lang=zh-CN] p { text-wrap: wrap; overflow-wrap: break-word; }
 }

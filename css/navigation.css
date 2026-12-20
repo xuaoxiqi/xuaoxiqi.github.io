@@ -29,7 +29,7 @@
 	background: var(--blue);
 	box-shadow: 0 2px 5px #00447219;
 	color: white;
-	font: 600 16px/1.2 "Segoe UI", Arial, sans-serif;
+	font: 600 16px/1.2 var(--ui);
 }
 
 #site-links {

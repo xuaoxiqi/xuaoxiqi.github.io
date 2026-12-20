@@ -13,7 +13,7 @@ title: Research_OpenMP
     <article id="articlePost">
     <br/>
  
-    <h2>Open Multi-Processing (OpenMP)</h2>
+    <h1>Open Multi-Processing (OpenMP)</h1>
             <hr/>
 
     <p>
@@ -21,9 +21,9 @@ Open Multi-Processing (OpenMP) is an application programming interface (API) tha
 It fits shared-memory parallel computers (SMPs).
     </p>
     
-    <h3>Sample OpenMP code</h3>
+    <h2>Sample OpenMP code</h2>
     
-    <h4>Compile</h4>
+    <h3>Compile</h3>
 <p>The simplest ways to compile the codes are: </p>
 			<pre> <code>
 $ <font color="red">ifort -qopenmp</font> calPi_OpenMP.F90
@@ -66,13 +66,13 @@ or use conditional compilation as
 Another trick is simply change the file name from <b>*.f90</b> to <b>*.F90</b>.</p>
     
     
-    <h4>Example I: Calculate Pi</h4>
+    <h3>Example I: Calculate Pi</h3>
     <embed src="./codes/calPi_OpenMP.F90" width="100%" height="1200">
     
-    <h4>Example II: Poisson Solver</h4>
+    <h3>Example II: Poisson Solver</h3>
     <embed src="./codes/Jacobi_OpenMP.F90" width="100%" height="4700">
     
-    <h3>OpenMP in lattice Boltzmann method</h3>
+    <h2>OpenMP in lattice Boltzmann method</h2>
     <P>
 Standard lattice Boltzmann method (LBM) mainly contains three parts: collision, streaming, and calculating macroscopic variables.
 The first and the last parts are quite easy to parallelize, due to the space locality of the numerical algorithm.
@@ -80,7 +80,7 @@ As a matter of fact, a  <i>PARALLEL DO</i> construct is enough.
 In streaming step, the distribution function exchange the information with its neighboring node.
     </p>
             
-    <h4>Example: Lid driven cavity flow</h4>
+    <h3>Example: Lid driven cavity flow</h3>
     <p>
 In 2D test, the mesh size 1024*1024, and the iterative time is 10000;
 In 3D test, the mesh size 128*128*128, and the iterative time is 10000.
@@ -92,7 +92,7 @@ The operating system is Linux, and the compiler is ifort.
     <img src="./images/research/HPC/OpenMP/OpenMP-2D.png" width="49%"></img>
     <img src="./images/research/HPC/OpenMP/OpenMP-3D.png" width="49%"></img>
     
-    <h4>Speedup and Efficiency</h4>
+    <h3>Speedup and Efficiency</h3>
     
     <img src="./images/research/HPC/OpenMP/speedupEfficiency.png" width="49%"></img>
     
@@ -102,7 +102,7 @@ The code scales to 16 threads while maintaining parallel efficiency above 50%.
 However, further increasing the number of threads lead to subtitle performance optimization (or may even degrade the speedup due to the overhead).
     </p>
     
-    <h3>High performance computing techniques (Read more...)</h3>
+    <h2>High performance computing techniques (Read more...)</h2>
         <ul class="ulResearch">
             <li class="liResearch"><a href="./research_HPC_OpenMP.html">Open Multi-Processing (OpenMP)</a></li>
             <li class="liResearch"><a href="./research_HPC_MPI.html">Message Passing Interface (MPI)</a></li>

@@ -30,13 +30,13 @@
     <link rel="author" type="text/html" href="https://www.linkedin.com/in/ao-xu-a29a7230" />
     <link rel="license" type="text/html" href="{{ page.license | default: 'https://creativecommons.org/licenses/by-sa/3.0/' }}" />
 
+    <link rel="stylesheet" href="{{ '/css/typography.css' | relative_url }}?v={{ version }}">
     {% if primary %}
     <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}?v={{ version }}">
     <link rel="stylesheet" href="{{ page_class | prepend: '/css/' | append: '.css' | relative_url }}?v={{ version }}">
     {% if page_class == 'home' %}{% include home-person.html %}{% endif %}
     {% else %}
     <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ version }}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Droid+Sans:400,700">
     {% endif %}
     <link rel="stylesheet" href="{{ '/css/navigation.css' | relative_url }}?v={{ version }}">
     <script defer src="{{ '/js/navigation.js' | relative_url }}?v={{ version }}"></script>

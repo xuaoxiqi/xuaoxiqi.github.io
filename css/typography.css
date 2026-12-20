@@ -1,0 +1,41 @@
+/* Shared text roles. Navigation, diagrams and the profile card have their own scales. */
+:root {
+    --ui: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    --zh: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: Consolas, "Courier New", monospace;
+
+    --size-direction: 23px;
+    --size-group: 21px;
+    --size-entry: 18px;
+    --size-body: 17px;
+    --size-citation: 16px;
+    --size-detail: 15px;
+    --size-note: 14px;
+    --size-footer: 14px;
+    --leading-body: 1.7;
+    --leading-zh: 1.9;
+
+    --type-direction: 600 var(--size-direction)/1.35 var(--ui);
+    --type-group: 600 var(--size-group)/1.35 var(--ui);
+    --type-entry: 600 var(--size-entry)/1.45 var(--ui);
+    --type-body: 400 var(--size-body)/var(--leading-body) var(--ui);
+    --type-body-zh: 400 var(--size-body)/var(--leading-zh) var(--zh);
+    --type-citation: 400 var(--size-citation)/1.6 var(--ui);
+    --type-detail: 400 var(--size-detail)/1.5 var(--ui);
+    --type-note: 400 var(--size-note)/1.5 var(--ui);
+    --type-footer: 400 var(--size-footer)/1.5 var(--ui);
+}
+
+@media (max-width: 768px) {
+    :root {
+        --size-direction: 21px;
+        --size-group: 19px;
+        --size-entry: 17px;
+        --size-body: 16px;
+        --size-citation: 15px;
+        --size-footer: 13px;
+        --leading-body: 1.65;
+        --leading-zh: 1.85;
+    }
+}

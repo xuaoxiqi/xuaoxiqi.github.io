@@ -6,13 +6,14 @@
 <meta name="color-scheme" content="dark">
 <title>热滑翔 · 固定翼无人机 | 徐翱 · 西北工业大学</title>
 <meta name="description" content="固定翼无人机关闭电机后怎样爬升？通过六幕交互动画，观察无人机寻找热气流、盘旋爬升、追踪热核和转场滑翔的过程，对照飞行高度、爬升率和航迹理解飞行原理。">
+<link rel="stylesheet" href="css/typography.css">
 <style>
 :root{color-scheme:dark;--bg:#113c72;--panel:#102e54;--line:#2b5079;--inset:#08244b;--white:#f1f7fe;--muted:#b7cde7;--soft:#9bbce3;--accent:#76d4ff;--climb:#7aebc3;--sky:#bdcee3;--gold:#ffc174;--salmon:#ffa48b;--violet:#c5b2ff;--gap:14px;--num:'Segoe UI',Arial,sans-serif;--pad:19px;--stage:clamp(495px,calc(100dvh - 248px),720px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--ui,Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif);font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 #app{max-width:1720px;margin:auto;padding:0 clamp(17px,2.4vw,42px)}
 html:fullscreen #app{max-width:none}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.12vw,34px);font-weight:650;letter-spacing:-.04em;line-height:1.14}h2{font-size:clamp(22px,2vw,31px);line-height:1.18;letter-spacing:-.025em;font-weight:620}h3{font-size:16px;line-height:1.15;font-weight:610;letter-spacing:-.015em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.12vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.2}h2{font-size:clamp(22px,2vw,31px);line-height:1.2;letter-spacing:-.025em;font-weight:600}h3{font-size:16px;line-height:1.2;font-weight:600;letter-spacing:-.015em}
 button{background:none;border:0;color:inherit;font:inherit;font-weight:560;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border-radius:8px;white-space:nowrap;transition:color .15s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button:hover{background-color:#1f4f84;color:white}button:active{filter:brightness(.93)}
@@ -86,7 +87,7 @@ h3{gap:8px}h3 svg{color:#94c8f6}
 #instruments canvas{position:relative}.value{font-weight:620;white-space:nowrap;font-size:14px}
 .data{font-size:12px;justify-content:space-between;color:#bdd6f5;gap:5px}.data span{white-space:nowrap}.data b{font-weight:550;color:var(--white)}sub{font-size:75%}
 dialog{background:#102e54;padding:0;width:min(590px,94vw);color:#cfe2f7;border:1px solid #34618e;border-radius:17px;max-height:85dvh;box-shadow:0 25px 90px #020e25aa;scrollbar-color:#4977ab transparent;overscroll-behavior:contain}
-dialog::backdrop{background:#020e25b5;backdrop-filter:blur(5px)}.notetop{position:sticky;top:0;background:#102e54;border-bottom:1px solid var(--line);padding:16px 24px;color:white;justify-content:space-between;z-index:2}.notetop h2{font-size:23px}.notebody{padding:20px 24px 28px;font-size:15px;line-height:1.6}.notebody h3{margin:22px 0 8px;color:var(--accent);font-size:17px}.equation{background:#092347;padding:10px;font-size:16px;color:var(--gold);border-radius:8px;text-align:center;margin:12px 0}.notebody p+p{margin-top:12px}kbd{font-size:13px;background:#2b4f78;padding:1px 5px;color:white;border-radius:3px}
+dialog::backdrop{background:#020e25b5;backdrop-filter:blur(5px)}.notetop{position:sticky;top:0;background:#102e54;border-bottom:1px solid var(--line);padding:16px 24px;color:white;justify-content:space-between;z-index:2}.notetop h2{font-size:23px}.notebody{padding:20px 24px 28px;font-size:var(--size-body,16px);line-height:var(--leading-body,1.7)}.notebody h3{margin:22px 0 8px;color:var(--accent);font-size:var(--size-entry,18px);line-height:1.45}.equation{background:#092347;padding:10px;font-size:16px;color:var(--gold);border-radius:8px;text-align:center;margin:12px 0}.notebody p+p{margin-top:12px}kbd{font-size:13px;background:#2b4f78;padding:1px 5px;color:white;border-radius:3px}
 @media(min-width:1101px){
  body.advanced{--stage:clamp(450px,calc(77dvh - 292px),620px)}
  body.advanced .energy{padding-top:13px}body.advanced #formula{margin-top:8px;margin-bottom:10px}
@@ -192,7 +193,7 @@ h1,h2,h3{letter-spacing:.015em}
 #otherMetric{min-width:17.8ch}
 #chapters button{font-weight:560}
 #instruments .data{line-height:1.4}
-.notebody{line-height:1.78}
+.notebody{line-height:var(--leading-zh,1.85)}
 .notebody h3{line-height:1.45;margin:21px 0 6px}
 .equation{display:flex;flex-wrap:wrap;gap:3px 25px;justify-content:center}
 .equation>span{white-space:nowrap}
@@ -216,7 +217,6 @@ h1,h2,h3{letter-spacing:.015em}
 }
 @media(max-width:370px){
  #formula span{font-size:11.5px}
- .notebody{font-size:14px}
 }
 
 </style>
