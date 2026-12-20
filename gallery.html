@@ -3,14 +3,7 @@ layout: main
 description: Photographs of Ao Xu's research group, collaborations, invited talks, conferences, and academic activities.
 title: Gallery
 seo_title: Gallery | Ao Xu (徐翱) | Research and Academic Activities
-hero_eyebrow: People & Moments
-hero_title: Gallery
-hero_intro: Moments from research, collaboration, academic events, and life with our group.
-hero_meta:
-  - Research Group
-  - Academic Events
-  - Collaborations
-hero_mark: G
+hero_intro: Conferences, collaborations, and everyday life in our research group.
 photos:
   - file: "20260627-datong-six-university-mechanics-forum-talk.jpg"
     date: "June 27, 2026"
@@ -19,24 +12,28 @@ photos:
     caption: "Oral presentation on turbulence structures and heat-mass transport at the 2026 Fourth Six-University Mechanics Academic Forum."
 
   - file: "20260605-rbc-conference-venue-photo.jpg"
+    position: "center 30%"
     date: "June 5, 2026"
     location: "Lyon, France"
     alt: "Group photo at the venue of the 10th International Conference on Rayleigh-Bénard Turbulence"
     caption: "Group photo at the venue of the 10th International Conference on Rayleigh-Bénard Turbulence."
 
   - file: "20260531-rhone-river-student-group-photo.jpg"
+    position: "6% center"
     date: "May 31, 2026"
     location: "Lyon, France"
     alt: "Research group students by the Rhône River in Lyon"
     caption: "Research group student photo by the Rhône River during the trip for the Rayleigh-Bénard Turbulence Conference."
 
   - file: "20260321-group-spring-outing.jpg"
+    position: "center bottom"
     date: "March 21, 2026"
     location: "Xi'an, China"
     alt: "Research group members during a spring outing"
     caption: "Research group spring outing and outdoor group photo."
 
   - file: "20260121-xian-cstam-mentor-photo.jpg"
+    position: "center 20%"
     date: "January 21, 2026"
     location: "Xi'an, China"
     alt: "Ao Xu and Professor Heng-Dong Xi at the Institute of Extreme Mechanics, Northwestern Polytechnical University"
@@ -61,6 +58,7 @@ photos:
     caption: "Invited talk at the 4th National Young Scholars Symposium on Multiphase Flow."
 
   - file: "20250907-nwpu-xjtu-outing.jpg"
+    position: "center 90%"
     date: "September 7, 2025"
     location: "Xi'an, China"
     alt: "Joint research group outing with members from NWPU and XJTU"
@@ -97,6 +95,7 @@ photos:
     caption: "Research group spring team-building activity and outdoor group photo."
 
   - file: "20240804-lanzhou-wall-turbulence-talk.jpg"
+    position: "center top"
     date: "August 4, 2024"
     location: "Lanzhou, China"
     alt: "Special talk at the Wall Turbulence Workshop in Lanzhou"
@@ -121,6 +120,7 @@ photos:
     caption: "First research group photo at Northwestern Polytechnical University."
 
   - file: "20171116-hkust-graduation-advisor.jpg"
+    position: "center 25%"
     date: "November 16, 2017"
     location: "Hong Kong, China"
     alt: "Graduation photo with advisor at HKUST"
@@ -137,21 +137,79 @@ photos:
 
     <article id="articlePost" class="page-gallery">
 
-        {% assign gallery_count = page.photos | size %}
-        {% assign gallery_city_count = page.photos | map: "location" | uniq | size %}
-        {% include page-hero.html stat_1_value=gallery_count stat_1_label="Photographs" stat_2_value=gallery_city_count stat_2_label="Cities" stat_3_value="2017–2026" stat_3_label="Archive span" %}
+        <header class="gallery-header">
+            <div>
+                <h1>{{ page.title }}</h1>
+                <p>{{ page.hero_intro }}</p>
+            </div>
+            <ul class="gallery-stats">
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/>
+                        <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/>
+                        <circle cx="13" cy="7" r="1" fill="currentColor"/>
+                        <rect x="8" y="2" width="14" height="14" rx="2"/>
+                    </svg>
+                    <span><strong>{{ page.photos | size }}</strong> Photographs</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span><strong>{{ page.photos | map: 'location' | uniq | size }}</strong> Cities</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 2v4"/>
+                        <path d="M16 2v4"/>
+                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                        <path d="M3 10h18"/>
+                        <path d="M8 14h.01"/>
+                        <path d="M12 14h.01"/>
+                        <path d="M16 14h.01"/>
+                        <path d="M8 18h.01"/>
+                        <path d="M12 18h.01"/>
+                        <path d="M16 18h.01"/>
+                    </svg>
+                    <span><strong>{{ page.photos.last.date | date: "%Y" }}–{{ page.photos.first.date | date: "%Y" }}</strong> Archive</span>
+                </li>
+            </ul>
+        </header>
 
+        {% assign gallery_files = site.static_files | map: 'path' %}
         <div class="photo-grid">
             {% for photo in page.photos %}
+            {% assign original = photo.file | prepend: '/images/gallery/' %}
+            {% assign extension = photo.file | split: '.' | last | prepend: '.' %}
+            {% assign base = photo.file | remove: extension | prepend: '/images/gallery/thumbs/' %}
+            {% assign small = base | append: '-560.webp' %}
+            {% assign large = base | append: '-1120.webp' %}
             <div class="photo-card">
-                <div class="photo-thumb">
-                    <img src="./images/gallery/{{ photo.file }}" alt="{{ photo.alt | escape }}" loading="lazy">
-                </div>
+                <a class="photo-thumb" href="{{ original | relative_url }}" title="View full-size photo">
+                    <picture>
+                        {% if gallery_files contains small and gallery_files contains large %}
+                        <source type="image/webp" srcset="{{ small | relative_url }} 560w, {{ large | relative_url }} 1120w"
+                                sizes="(max-width: 726px) 92vw, (max-width: 1135px) 45vw, (max-width: 1362px) 29vw, 390px">
+                        {% endif %}
+                        <img src="{{ original | relative_url }}" alt="{{ photo.alt | escape }}" decoding="async"
+                             {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                             {% if photo.position %}style="object-position: {{ photo.position }}"{% endif %}>
+                    </picture>
+                </a>
                 <div class="photo-info">
-                    <span class="photo-date"><span class="photo-meta-icon" aria-hidden="true">📅</span>{{ photo.date }}</span>
-                    {% if photo.location %}
-                    <span class="photo-location"><span class="photo-meta-icon" aria-hidden="true">📍</span>{{ photo.location }}</span>
-                    {% endif %}
+                    <div class="photo-meta">
+                        <span class="photo-date">
+                            <span class="photo-meta-icon" aria-hidden="true">📅</span>
+                            <time datetime="{{ photo.date | date: '%Y-%m-%d' }}">
+                                <span class="full-date">{{ photo.date }}</span>
+                                <span class="short-date">{{ photo.date | date: '%b %-d, %Y' }}</span>
+                            </time>
+                        </span>
+                        {% if photo.location %}
+                        <span class="photo-location"><span class="photo-meta-icon" aria-hidden="true">📍</span>{{ photo.location }}</span>
+                        {% endif %}
+                    </div>
                     <span class="photo-caption">{{ photo.caption }}</span>
                 </div>
             </div>
@@ -159,7 +217,5 @@ photos:
         </div>
 
     </article>
-
-    <div class="div0"></div>
 
 </div>

@@ -4377,19 +4377,87 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 }
 
 /* === Page: Gallery (gallery.html) === */
+body.page-gallery { padding-bottom: 0; }
+body.page-gallery #divPost { margin-bottom: 40px; }
+body.page-gallery nav#navBarBottom { position: static; min-height: 40px; height: auto; }
+
 .page-gallery {
     color: var(--text-dark);
     font-family: 'Droid Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+.page-gallery .gallery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.page-gallery .gallery-header h1 {
+    margin: 0;
+    font: bold 48px/1.1 Georgia, serif;
+    color: var(--primary-color);
+}
+
+.page-gallery .gallery-header p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.page-gallery .gallery-stats {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+    color: var(--text-muted);
+    font: 14px/1.4 "Segoe UI", sans-serif;
+}
+
+.page-gallery .gallery-stats li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    color: inherit;
+}
+
+.page-gallery .gallery-stats li + li { border-left: 1px solid var(--border-color); }
+.page-gallery .gallery-stats li:first-child { padding-left: 0; }
+.page-gallery .gallery-stats li:last-child { padding-right: 0; }
+
+.page-gallery .gallery-stats strong {
+    display: block;
+    color: var(--primary-color);
+    font-size: 23px;
+    line-height: 1.25;
+}
+
+.page-gallery .gallery-stats svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.page-gallery .gallery-stats li:nth-child(2) svg { stroke: #d85444; }
+.page-gallery .gallery-stats li:last-child svg { stroke: #048886; }
+
 .page-gallery .photo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 25px;
-    margin-bottom: 40px;
 }
 
 .page-gallery .photo-card {
+    container-type: inline-size;
     background: white;
     border: 1px solid var(--border-color);
     border-radius: 10px;
@@ -4408,74 +4476,103 @@ body.page-teaching #navBarBottom { position: static; height: auto; min-height: 6
 
 .page-gallery .photo-thumb {
     width: 100%;
-    height: 240px; /* Fixed height to keep grid uniform */
+    aspect-ratio: 16 / 9;
+    cursor: zoom-in;
     overflow: hidden;
     background-color: var(--bg-light-gray);
     border-bottom: 1px solid var(--border-color);
 }
 
-.page-gallery .photo-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures images fill the box without squishing */
-    object-position: center;
-    transition: transform 0.5s ease;
+.page-gallery .photo-thumb:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: -3px;
 }
 
-.page-gallery .photo-card:hover .photo-thumb img {
-    transform: scale(1.05); /* Gentle zoom effect on hover */
+.page-gallery .photo-thumb picture,
+.page-gallery .photo-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.page-gallery .photo-thumb img {
+    object-fit: cover;
 }
 
 .page-gallery .photo-info {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+    padding: 15px 17px 18px;
+    text-align: left;
+    line-height: 1.5;
 }
 
-.page-gallery .photo-date {
+.page-gallery .photo-meta {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent-color);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    margin-bottom: 9px;
+    color: var(--text-muted);
+    font: 600 13px/1.4 "Segoe UI", sans-serif;
 }
+
+.page-gallery .photo-date,
+.page-gallery .photo-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-gallery .photo-date { color: var(--accent-text); }
+.page-gallery .short-date { display: none; }
 
 .page-gallery .photo-location {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    line-height: 1.4;
-    margin-bottom: 10px;
+    border-left: 1px solid var(--border-color);
+    padding-left: 12px;
 }
 
 .page-gallery .photo-meta-icon {
-    flex: 0 0 auto;
-    line-height: 1;
+    font: 14px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 
 .page-gallery .photo-caption {
-    font-size: 14px;
+    display: block;
+    font-size: 15px;
     color: var(--text-dark);
-    line-height: 1.5;
-    font-weight: 500;
 }
 
-/* Make it stack neatly on small mobile devices */
+@media (max-width: 980px) {
+    .page-gallery .gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 22px;
+    }
+}
+
 @media (max-width: 600px) {
-    .page-gallery .photo-grid {
-        grid-template-columns: 1fr;
-    }
-    .page-gallery .photo-thumb {
-        height: 200px;
-    }
+    .page-gallery .gallery-header h1 { font-size: 36px; }
+    .page-gallery .gallery-header p { font-size: 15px; }
+    .page-gallery .gallery-stats { width: 100%; font-size: 12px; justify-content: space-between; }
+    .page-gallery .gallery-stats li { padding: 0 10px; gap: 6px; }
+    .page-gallery .gallery-stats strong { font-size: 17px; }
+    .page-gallery .gallery-stats svg { width: 19px; height: 19px; }
+    .page-gallery .photo-grid { gap: 18px; }
+    .page-gallery .photo-info { padding: 13px; }
+}
+
+@media (max-width: 370px) {
+    .page-gallery .gallery-stats svg { display: none; }
+}
+
+@container (max-width: 350px) {
+    .page-gallery .photo-meta { font-size: 12px; column-gap: 8px; }
+    .page-gallery .photo-location { padding-left: 8px; }
+    .page-gallery .photo-date, .page-gallery .photo-location { gap: 4px; }
+}
+
+@container (max-width: 310px) {
+    .page-gallery .full-date { display: none; }
+    .page-gallery .short-date { display: inline; }
 }
 
 /* === Page: News (news.html) === */
