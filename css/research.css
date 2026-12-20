@@ -532,5 +532,5 @@
 @media (max-width:480px) {
     #research .research-papers { overflow-wrap: anywhere; }
 }
-.research-direction-header h3[id] { scroll-margin-top: calc(var(--nav-height) + var(--sheet-y) + 55px); }
+#research .research-direction-header h3[id] { scroll-margin-top: calc(var(--nav-height) + var(--sheet-y) + 55px); }
 #flight { width: 100%; }
