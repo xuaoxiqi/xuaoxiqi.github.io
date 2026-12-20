@@ -29,35 +29,67 @@
         fitSoaringFrame();
     }
 
-    const conferences = page.querySelector('[data-conf-section="conferences"]');
-    const stats = page.querySelector('[data-conf-stats]');
-    function updateResearchStats() {
-        const overviewCounts = {
-            'count-research-projects': page.querySelectorAll('.project-card').length,
-            'count-research-conferences': conferences ? conferences.children.length : 0,
-            'count-research-seminars': page.querySelectorAll('[data-conf-section="seminars"] > li').length
-        };
-        Object.entries(overviewCounts).forEach(([id, count]) => {
-            const value = document.getElementById(id);
-            if (value) value.textContent = count;
-        });
+    function setCount(id, value) {
+        const counter = document.getElementById(id);
+        if (counter) counter.textContent = value;
+    }
 
-        if (!conferences || !stats) return;
-        const featured = [...conferences.children].filter(item =>
-            item.querySelector('.badge-invite, .badge-keynote')
-        );
-        stats.querySelector('[data-stat="featured"]').textContent = featured.length;
+    function updateTalks(list) {
+        const count = list.children.length;
+        // CSS list-item counters can restart at zero for partially hidden reversed lists.
+        Array.from(list.children).forEach((item, index) => {
+            item.value = count - index;
+        });
+        setCount('count-research-' + list.dataset.confSection, count);
+        if (list.dataset.confSection === 'seminars') {
+            setCount('seminar-total', count);
+            return;
+        }
+        setCount('conference-total', count);
+        const stats = page.querySelector('[data-conf-stats]');
+        stats.querySelector('[data-stat="featured"]').textContent =
+            list.querySelectorAll('.badge-invite, .badge-keynote').length;
         stats.hidden = false;
     }
-    updateResearchStats();
-    if (conferences) {
-        new MutationObserver(updateResearchStats).observe(conferences, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['class']
+
+    setCount('count-research-projects', page.querySelectorAll('.project-card').length);
+    page.querySelectorAll('.publisher-card').forEach(group => {
+        group.querySelector('.publisher-count').textContent = group.querySelectorAll('.journal-tag').length;
+    });
+    setCount('journal-total', page.querySelectorAll('.journal-tag').length + ' journals');
+
+    page.querySelectorAll('.archive-toggle').forEach(button => {
+        const list = document.getElementById(button.getAttribute('aria-controls'));
+        const limit = Number(button.dataset.preview);
+        const label = button.dataset.label;
+        let expanded = false;
+
+        function render() {
+            const count = list.children.length;
+            button.hidden = count <= limit;
+            button.setAttribute('aria-expanded', String(expanded));
+            button.querySelector('span').textContent = expanded
+                ? 'Show fewer ' + label
+                : 'All ' + label + ' (' + count + ')';
+            Array.from(list.children).forEach((item, index) => {
+                item.hidden = !expanded && index >= limit;
+            });
+        }
+
+        button.addEventListener('click', () => {
+            expanded = !expanded;
+            render();
+            if (!expanded) button.scrollIntoView({ block: 'nearest' });
         });
-    }
+        render();
+        if (list.hasAttribute('data-conf-section')) {
+            updateTalks(list);
+            new MutationObserver(() => {
+                updateTalks(list);
+                render();
+            }).observe(list, { childList: true, subtree: true, attributeFilter: ['class'] });
+        }
+    });
 
     page.querySelectorAll('[data-start]').forEach(project => {
         if (new Date() < new Date(`${project.dataset.start}T00:00:00`)) return;

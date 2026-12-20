@@ -77,7 +77,7 @@ SOFTWARE.
     <path d="M7 7h10v10"/>
     <path d="M7 17 17 7"/>
   </symbol>
-  {% if page.title == 'Homepage' or page.title == 'Teaching' %}
+  {% if page.title == 'Homepage' or page.title == 'Teaching' or page.title == 'Research' %}
   <symbol id="icon-arrow-right" viewBox="0 0 24 24">
     <path d="M5 12h14"/>
     <path d="m12 5 7 7-7 7"/>
@@ -106,6 +106,8 @@ SOFTWARE.
     <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/>
     <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>
   </symbol>
+  {% endif %}
+  {% if page.title == 'Teaching' or page.title == 'Research' %}
   <symbol id="icon-file-text" viewBox="0 0 24 24">
     <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
     <path d="M14 2v5a1 1 0 0 0 1 1h5"/>
@@ -113,6 +115,8 @@ SOFTWARE.
     <path d="M16 13H8"/>
     <path d="M16 17H8"/>
   </symbol>
+  {% endif %}
+  {% if page.title == 'Teaching' %}
   <symbol id="icon-medal" viewBox="0 0 24 24">
     <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/>
     <path d="M11 12 5.12 2.2"/>
