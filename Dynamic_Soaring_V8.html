@@ -18,6 +18,7 @@
 @media(max-width:950px){.shell{padding:16px}.stagegrid{grid-template-columns:1fr}.mainstage{height:580px}.side{height:580px;grid-template-rows:290px 278px}.copyright{font-size:15px}.subtitle{font-size:23px}.parameters{justify-content:flex-start}}
 @media(max-width:600px){.shell{padding:13px 10px 18px}header{gap:12px}h1{font-size:27px}h1 span{font-size:23px}.chip{font-size:12px;padding:7px 9px}.chip.live{min-width:150px}.mainstage{height:515px}.stageid{top:11px;left:10px;padding:9px 10px;max-width:55%}.stageid h2{font-size:20px}.stageid .num{font-size:11px}.stageid .en{font-size:12px}.copyright{top:11px;right:8px;padding:8px 7px;font-size:12px;max-width:42%;text-align:right}.statebadge{top:113px;left:12px;font-size:13px}.subtitle{font-size:19px;line-height:1.5;padding:18px 14px 13px}.side{height:auto;display:flex;flex-direction:column;gap:11px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;height:230px}.card-title,.velocity-head{font-size:16px;padding-left:10px;padding-right:7px}.card-title small{display:none}.velocity-formula{font-size:19px}.velocity-key{flex-wrap:wrap;justify-content:flex-start;column-gap:10px;font-size:11px;padding:3px 8px 7px}.attitude{height:215px;flex:none;grid-template-columns:1fr 1.3fr 1fr}.readout{font-size:11px;bottom:12px}.readout b{font-size:16px;min-width:39px}.readout.pitch{font-size:11px;bottom:9px}.readout.pitch b{font-size:16px}.energy{display:none}.energy-head h3{font-size:16px}.energy-head span{font-size:11px}.energy-key{gap:10px;font-size:12px}.energy-eq{font-size:16px}.energy-totals{font-size:11px;padding-left:10px;padding-right:8px}.energy-totals b{font-size:16px}.energy-note{font-size:11px;white-space:normal}.controls{padding:10px}.controlrow{gap:6px}.clock{font-size:14px;min-width:105px}.btn{padding:8px 9px;font-size:13px}.speedbtn{font-size:13px;padding:9px}.tools{margin-left:0}.textbtn{font-size:12px;padding:6px}.scrubwrap{gap:8px}.scrublabel{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.subtitle.switch{animation:none}}
+.btn{display:inline-flex;align-items:center;gap:4px}.btn .icon{width:var(--icon-inline);height:var(--icon-inline)}
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@
 </aside>
 </div>
 <section class="controls" aria-label="播放控制">
-<div class="controlrow"><span class="clock" id="clock">00:00 / 01:00</span><button class="btn" id="pause" type="button">Ⅱ 暂停</button><button class="btn" id="replay" type="button">↻ 重播</button><div class="speedgroup" role="group" aria-label="播放倍速"><button class="speedbtn active" id="rate1" type="button" aria-pressed="true">1× 正常</button><button class="speedbtn" id="rate2" type="button" aria-pressed="false">2× 加速</button></div><div class="tools"><button class="textbtn" id="fullscreen" type="button">全屏</button></div></div>
+<div class="controlrow"><span class="clock" id="clock">00:00 / 01:00</span><button class="btn" id="pause" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path id="playback-icon" d="M8 5v14M16 5v14"/></svg><span id="playback-label">暂停</span></button><button class="btn" id="replay" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 1 0 .3 5M20 4v5h-5"/></svg>重播</button><div class="speedgroup" role="group" aria-label="播放倍速"><button class="speedbtn active" id="rate1" type="button" aria-pressed="true">1× 正常</button><button class="speedbtn" id="rate2" type="button" aria-pressed="false">2× 加速</button></div><div class="tools"><button class="textbtn" id="fullscreen" type="button">全屏</button></div></div>
 <div class="scrubwrap"><span class="scrublabel">00:00</span><input id="seek" aria-label="拖动动画进度" type="range" min="0" max="60" step="0.01" value="0"><span class="scrublabel">01:00</span></div>
 </section>
 <div id="fatal" role="alert"></div>
@@ -209,7 +210,11 @@ function refreshText(st,force){const now=performance.now();if(force||now-lastRea
  let idx=CAPTIONS.findLastIndex(c=>time>=c[0]);if(idx!==lastCaption){$('subtitle').textContent=CAPTIONS[idx][1];$('subtitle').classList.remove('switch');void $('subtitle').offsetWidth;$('subtitle').classList.add('switch');lastCaption=idx}
  $('clock').textContent=`${fmt(time)} / 01:00`;if(!scrubbing)$('seek').value=time;$('seek').style.setProperty('--played',100*time/TOTAL+'%');}
 function draw(t,force=false){time=clamp(t,0,TOTAL);let st=stateAt(time);refreshText(st,force);renderWorld(st);profile(st);velocity(st);roll(st);pitch(st);yaw(st);frameCount++}
-function sync(){const b=$('pause');b.textContent=playing?'Ⅱ 暂停':'▶ 播放';b.setAttribute('aria-label',playing?'暂停动画':'播放动画')}
+function sync(){
+  $('playback-icon').setAttribute('d',playing?'M8 5v14M16 5v14':'M6 4l13 8-13 8Z');
+  $('playback-label').textContent=playing?'暂停':'播放';
+  $('pause').setAttribute('aria-label',playing?'暂停动画':'播放动画');
+}
 function seek(t){draw(t,true);lastMs=null}
 function setRate(r){rate=r;for(let n of[1,2]){$('rate'+n).classList.toggle('active',n===rate);$('rate'+n).setAttribute('aria-pressed',String(n===rate))}lastMs=null}
 $('pause').onclick=()=>{playing=!playing;lastMs=null;sync()};$('replay').onclick=()=>{time=0;playing=true;lastMs=null;sync();draw(0,true)};$('rate1').onclick=()=>setRate(1);$('rate2').onclick=()=>setRate(2);

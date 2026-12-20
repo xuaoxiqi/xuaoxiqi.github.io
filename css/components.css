@@ -11,6 +11,35 @@
     --shadow-page: 0 6px 18px rgba(15, 58, 94, .055);
     --shadow-section: 0 2px 8px rgba(32, 48, 54, .045);
     --focus-ring: 3px solid var(--blue);
+    --icon-inline: 16px;
+    --icon-action: 18px;
+    --icon-nav: 20px;
+    --icon-return: 22px;
+    --icon-award: #936021;
+}
+
+/* Shared SVG symbols use a 24-unit viewBox. */
+.icon, .pict {
+    display: inline-block;
+    width: var(--icon-action);
+    height: var(--icon-action);
+    flex: none;
+    vertical-align: middle;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+}
+.icon-link > .icon {
+    width: var(--icon-inline);
+    height: var(--icon-inline);
 }
 
 @media (max-width: 760px) {

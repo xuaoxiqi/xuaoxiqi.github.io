@@ -4,17 +4,10 @@
 @media (max-width: 374px) { :root { --pad: 12px; } }
 #navBarTop a { text-decoration: none; }
 #navBarTop .nav-email { font-weight: 500; }
-/* Shared header and inline icons */
+/* Navigation and homepage icons follow the font size of their role. */
 #navBarTop .icon, .home-container .icon {
 	width: 1em;
 	height: 1em;
-	flex: none;
-	vertical-align: middle;
-	stroke: currentColor;
-	stroke-width: 1.8;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	fill: none;
 }
 
 #navBarTop {
@@ -42,9 +35,8 @@
 }
 
 #site-links li { padding: 0; color: inherit; }
-#site-links .icon { font-size: 20px; }
+#site-links .icon, #navBarTop .nav-email .icon { font-size: var(--icon-nav); }
 #navBarTop .nav-email { white-space: nowrap; }
-#navBarTop .nav-email .icon { font-size: 19px; }
 
 #navBarTop a, #navBarTop button {
 	display: flex;

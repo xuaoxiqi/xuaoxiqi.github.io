@@ -388,20 +388,6 @@ div.div0 {
 	text-align: center;
 }
 
-#divTitleNav {
-	position: fixed;
-	bottom: 20%;
-	left: 3%;
-	width: 7%;
-	padding-bottom:1px;
-	border-bottom:1px;
-}
-
-#divTitleNav a{
-	padding-bottom:1px;
-	border-bottom:1px;
-}
-
 /* Student list styling */
  .student-list {
   margin-left: 1.5em;
@@ -483,10 +469,6 @@ body {
 	border-bottom: 2px solid var(--highlight-accent);
 }
 
-.navDock {
-	vertical-align: middle;
-	border-radius: var(--radius-item);
-}
 #navBarBottom a:focus-visible { outline-color: white; }
 
 .social-text { color: var(--text-light); font-size: 14px; margin-right: 5px; white-space: nowrap; }
@@ -613,10 +595,45 @@ nav#navBarBottom {
 	white-space: nowrap;
 }
 
-.nav-back-icon { height: 24px; width: auto; }
-
-#divTitleNav img { opacity: 0.7; transition: opacity 0.2s; }
-#divTitleNav a:is(:hover, :focus-visible, :active) img { opacity: 1; background: var(--control-hover); }
+/* Keep the return link in normal flow until the article has room on its left. */
+.research-return {
+	width: min(1280px, 94vw);
+	margin: 4px auto 0;
+}
+.research-return a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 44px;
+	border: 0;
+	padding: 0;
+	color: var(--link-color);
+	font-weight: 600;
+}
+.research-return a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1439px) {
+	.research-return + #divPost { margin-top: 0; }
+}
+@media (min-width: 1440px) {
+	.research-return {
+		position: fixed;
+		z-index: 2;
+		left: calc((100vw - 1280px) / 4 - 22px);
+		bottom: 20%;
+		width: 44px;
+	}
+	.research-return a {
+		display: flex;
+		border-radius: 50%;
+		background: var(--blue);
+		color: white;
+		box-shadow: var(--shadow-section);
+	}
+	.research-return a:is(:hover, :active) { background: var(--blue-hover); }
+	.research-return span { display: none; }
+	.research-return .icon { width: var(--icon-return); height: var(--icon-return); }
+}
 
 /* === Page: Tensor Analysis Course (tensor-analysis.html) === */
 .page-tensor-analysis-course {
@@ -1221,12 +1238,7 @@ nav#navBarBottom {
 	box-shadow: var(--shadow-section);
 }
 
-.page-tensor-analysis-course .course-return-icon {
-	display: block;
-	width: auto;
-	height: 27px;
-	object-fit: contain;
-}
+.course-return-button .icon { width: var(--icon-return); height: var(--icon-return); }
 
 .page-tensor-analysis-course .course-return-button:is(:hover, :active) {
 	background: var(--blue-hover);
@@ -1253,9 +1265,6 @@ nav#navBarBottom {
 		padding: 0;
 	}
 
-	.page-tensor-analysis-course .course-return-icon {
-		height: 24px;
-	}
 }
 
 @media (max-width: 980px) {
@@ -1320,10 +1329,6 @@ nav#navBarBottom {
 		width: 44px;
 		height: 44px;
 		min-height: 44px;
-	}
-
-	.page-tensor-analysis-course .course-return-icon {
-		height: 23px;
 	}
 
 	.page-tensor-analysis-course .workflow-step:not(:last-child) {

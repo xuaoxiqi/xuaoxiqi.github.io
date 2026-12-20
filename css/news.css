@@ -15,7 +15,6 @@
 .story h2 a { color: inherit; }
 .story p { color: var(--ink); text-align: left; }
 .reports { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 10px; font: var(--type-note); }
-.reports .icon { height: 15px; width: 15px; margin-left: 3px; }
 
 @media (max-width: 1060px) {
     .story { grid-template-columns: 25% minmax(0, 1fr); gap: 19px; }

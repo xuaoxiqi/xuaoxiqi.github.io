@@ -36,7 +36,7 @@ hero_intro: Selected coverage of our research, people, and academic activities.
                 <p itemprop="description">{{ item.summary | escape }}</p>
                 <div class="reports" lang="zh-CN">
                     {% for report in item.reports %}
-                    <a href="{{ report.url | escape }}" title="{{ report.title | escape }}" aria-label="{{ report.source | escape }} — {{ report.title | escape }} — {{ report.date }}">
+                    <a class="icon-link" href="{{ report.url | escape }}" title="{{ report.title | escape }}" aria-label="{{ report.source | escape }} — {{ report.title | escape }} — {{ report.date }}">
                         <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ report.source | escape }}</span></span><svg aria-hidden="true" class="icon"><use href="#icon-arrow-up-right"></use></svg>
                     </a>
                     {% endfor %}

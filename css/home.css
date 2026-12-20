@@ -100,7 +100,7 @@ body.page-home {
     font-size: var(--size-detail);
     font-weight: 600;
 }
-.profile .icon { font-size: 18px; }
+.profile .icon { font-size: var(--icon-action); }
 .profile .editor {
     display: block;
     margin: 23px 0 25px;
@@ -203,7 +203,7 @@ body.page-home {
     font-weight: 600;
 }
 .actions a { display: inline-flex; gap: 8px; align-items: center; padding-block: 8px; }
-.actions .icon { font-size: 17px; }
+.actions .icon { font-size: var(--icon-action); }
 .actions .projects { background: var(--blue); color: white; border-radius: var(--radius-item); padding: 9px 17px 11px; }
 .actions .projects:is(:hover, :active) { background: var(--blue-hover); text-decoration: none; }
 
@@ -270,7 +270,7 @@ body.page-home {
     width: 35px;
     height: 33px;
     border-radius: var(--radius-pill);
-    font-size: 19px;
+    font-size: var(--icon-nav);
 }
 .hero-controls button:is(:hover, :focus-visible, :active) {
     background: var(--control-hover);
@@ -297,6 +297,7 @@ body.page-home {
     line-height: 1.4;
     border-radius: var(--radius-item);
 }
+.hero-reference { display: inline-flex; align-items: center; gap: 4px; }
 .hero-figure .icon { color: var(--link-color); font-size: 14px; }
 
 /* Education and awards */

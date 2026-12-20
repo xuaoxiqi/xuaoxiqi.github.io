@@ -395,7 +395,8 @@
 .detail-content { overflow-wrap: anywhere; max-width: 840px; }
 .archive-count,.publisher-count { font-weight: 400; font-size: 15px; color: var(--text-muted); margin-left: 7px; }
 .research-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.conf-stats { display: inline-flex; gap: 6px; align-items: center; color: #936021; font-size: 14px; }
+.conf-stats { display: inline-flex; gap: 6px; align-items: center; color: var(--icon-award); font-size: 14px; }
+.conf-stats .icon { width: var(--icon-inline); height: var(--icon-inline); }
 .conf-entry {
     display: grid;
     grid-template-columns: 172px minmax(0,1fr) 90px 42px;

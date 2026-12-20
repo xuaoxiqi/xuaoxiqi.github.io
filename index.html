@@ -103,8 +103,10 @@ featured_papers:
                             <a href="{{ paper.link }}" rel="noopener noreferrer"
                                title="{{ paper.title | escape }}" aria-label="{{ paper.title | escape }}, Journal of Fluid Mechanics, {{ paper.year }}{% if paper.accepted %}, accepted, preprint{% endif %}">
                                 <span>{{ paper.caption }}</span>
-                                <span>· <i>J. Fluid Mech.</i> ({{ paper.year }}{% if paper.accepted %}, accepted{% endif %})</span>
-                                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                                <span class="hero-reference">
+                                    <span>· <i>J. Fluid Mech.</i> ({{ paper.year }}{% if paper.accepted %}, accepted{% endif %})</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                                </span>
                             </a>
                         </figcaption>
                     </figure>
