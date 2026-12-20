@@ -15,11 +15,6 @@ a {
 	border-bottom:1px solid currentColor;
 }
 
-a:hover {
-	color: var(--link-color);
-	font-weight: bold;
-}
-
 table, th, td {
 	border-bottom: 1px solid #ddd;
 }
@@ -32,7 +27,6 @@ td {
 	font-size: 13px;
 	height: 60px;
 }
-tr:hover {background-color: #f5f5f5}
 
 nav#navBarBottom {
 	position: fixed;
@@ -45,12 +39,6 @@ nav#navBarBottom {
 
 nav ul {
 	list-style: none;
-}
-
-nav a:hover{
-	text-decoration: none;
-	color: #FFFFFF;
-	background-color: #000000;
 }
 
 nav a{
@@ -382,16 +370,13 @@ div.div0 {
 #articlePost:not(.course-page) pre font[color="red"] { color: #b02c24; }
 #articlePost a:hover {
 	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
 #articlePost a.publications {
 	color: var(--link-color);
 	padding-bottom:1px;
 	border-bottom:1px solid #FFF;
-}
-#articlePost a.publications:hover {
-	color: var(--link-color);
-	font-weight: inherit;
 }
 
 #divTitle {
@@ -443,7 +428,7 @@ div.div0 {
 	--bg-light-gray: #f5f9fe;
 	--bg-off-white: #fdfdfd;
 	--text-light: #ffffff;
-	--border-color: #d5e3f3;
+	--border-color: var(--edge);
 	--highlight-active: #ffffff;
 	--highlight-accent: #76d4ff;
 	--tag-core: #e63946;
@@ -478,14 +463,13 @@ body {
 #navBarBottom a {
 	color: var(--text-light) !important;
 	text-decoration: none;
-	transition: all 0.2s ease-in-out;
 	padding: 5px 10px;
-	border-radius: 4px;
+	border-radius: var(--radius-item);
 	display: inline-block;
 	opacity: 1;
 }
 
-#navBarBottom a:hover {
+#navBarBottom a:is(:hover, :active) {
 	background-color: var(--blue-hover) !important;
 	color: #ffffff !important;
 	opacity: 1;
@@ -501,9 +485,9 @@ body {
 
 .navDock {
 	vertical-align: middle;
-	transition: transform 0.2s;
+	border-radius: var(--radius-item);
 }
-.navDock:hover { transform: scale(1.1); }
+#navBarBottom a:focus-visible { outline-color: white; }
 
 .social-text { color: var(--text-light); font-size: 14px; margin-right: 5px; white-space: nowrap; }
 
@@ -550,8 +534,8 @@ nav#navBarBottom {
 	margin: 0;
 	padding: clamp(18px, 2.5vw, 32px);
 	background: #ffffff;
-	border-radius: 10px;
-	box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+	border-radius: var(--radius-page);
+	box-shadow: 0 0 0 1px var(--paper-edge), var(--shadow-page);
 	text-align: var(--prose-align);
 }
 
@@ -632,7 +616,7 @@ nav#navBarBottom {
 .nav-back-icon { height: 24px; width: auto; }
 
 #divTitleNav img { opacity: 0.7; transition: opacity 0.2s; }
-#divTitleNav img:hover { opacity: 1.0; }
+#divTitleNav a:is(:hover, :focus-visible, :active) img { opacity: 1; background: var(--control-hover); }
 
 /* === Page: Tensor Analysis Course (tensor-analysis.html) === */
 .page-tensor-analysis-course {
@@ -660,9 +644,10 @@ nav#navBarBottom {
 	text-decoration: none;
 }
 
-.page-tensor-analysis-course .course-breadcrumb a:hover {
+.page-tensor-analysis-course .course-breadcrumb a:hover,
+.page-tensor-analysis-course .resource-release-list a:hover {
 	border-color: var(--primary-color);
-	font-weight: 600;
+	background: var(--control-hover);
 }
 
 .page-tensor-analysis-course .course-hero {
@@ -675,9 +660,9 @@ nav#navBarBottom {
 	min-height: 390px;
 	padding: clamp(28px, 5vw, 56px);
 	border: 1px solid var(--border-color);
-	border-radius: 12px;
+	border-radius: var(--radius-section);
 	background: #ffffff;
-	box-shadow: 0 8px 28px rgba(var(--primary-rgb), 0.08);
+	box-shadow: var(--shadow-section);
 }
 
 .page-tensor-analysis-course .course-hero::before {
@@ -735,7 +720,7 @@ nav#navBarBottom {
 	min-height: 32px;
 	padding: 6px 11px;
 	border: 1px solid var(--border-color);
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: #f4f7f8;
 	color: var(--ink);
 	font-size: 13px;
@@ -815,7 +800,7 @@ nav#navBarBottom {
 	bottom: 2px;
 	max-width: 200px;
 	padding: 8px 11px;
-	border-radius: 7px;
+	border-radius: var(--radius-item);
 	background: rgba(233, 243, 255, 0.95);
 	color: var(--text-muted);
 	font-size: 12px;
@@ -859,9 +844,8 @@ nav#navBarBottom {
 .page-tensor-analysis-course .course-panel {
 	padding: 25px;
 	border: 1px solid var(--border-color);
-	border-radius: 10px;
+	border-radius: var(--radius-item);
 	background: #ffffff;
-	box-shadow: 0 4px 16px rgba(0,0,0,0.035);
 }
 
 .page-tensor-analysis-course .course-panel p:first-child {
@@ -941,23 +925,13 @@ nav#navBarBottom {
 .page-tensor-analysis-course .resource-card,
 .page-tensor-analysis-course .chapter {
 	border: 1px solid var(--border-color);
-	border-radius: 10px;
+	border-radius: var(--radius-item);
 	background: #ffffff;
-	box-shadow: 0 4px 16px rgba(0,0,0,0.03);
-	transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .page-tensor-analysis-course .pillar,
 .page-tensor-analysis-course .resource-card {
 	padding: 21px;
-}
-
-.page-tensor-analysis-course .pillar:hover,
-.page-tensor-analysis-course .resource-card:hover,
-.page-tensor-analysis-course .chapter:hover {
-	transform: translateY(-3px);
-	border-color: rgba(var(--accent-rgb), 0.45);
-	box-shadow: 0 10px 22px rgba(var(--primary-rgb), 0.07);
 }
 
 .page-tensor-analysis-course .pillar-index {
@@ -966,7 +940,7 @@ nav#navBarBottom {
 	width: 32px;
 	height: 32px;
 	margin-bottom: 13px;
-	border-radius: 8px;
+	border-radius: var(--radius-item);
 	background: var(--accent-soft);
 	color: var(--primary-color);
 	font-family: var(--serif);
@@ -1011,7 +985,7 @@ nav#navBarBottom {
 	place-items: center;
 	width: 50px;
 	height: 50px;
-	border-radius: 10px;
+	border-radius: var(--radius-item);
 	background: var(--primary-color);
 	color: #ffffff;
 	font-family: var(--mono);
@@ -1030,7 +1004,7 @@ nav#navBarBottom {
 	width: fit-content;
 	margin-bottom: 17px;
 	padding: 4px 8px;
-	border-radius: 5px;
+	border-radius: var(--radius-item);
 	background: var(--accent-soft);
 	color: var(--accent-text);
 	font-size: 11px;
@@ -1088,7 +1062,7 @@ nav#navBarBottom {
 
 .page-tensor-analysis-course .resource-status {
 	padding: 3px 8px;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: #f1f5f9;
 	color: var(--text-muted);
 	font-size: 11px;
@@ -1113,7 +1087,7 @@ nav#navBarBottom {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	overflow: hidden;
 	border: 1px solid var(--border-color);
-	border-radius: 11px;
+	border-radius: var(--radius-item);
 	background: #ffffff;
 }
 
@@ -1142,7 +1116,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .info-table {
 	width: 100%;
 	border: 1px solid var(--border-color);
-	border-radius: 10px;
+	border-radius: var(--radius-item);
 	border-collapse: separate;
 	border-spacing: 0;
 	overflow: hidden;
@@ -1181,12 +1155,11 @@ nav#navBarBottom {
 	flex-direction: column;
 	justify-content: center;
 	padding: 26px;
-	border-radius: 11px;
+	border-radius: var(--radius-item);
 	background:
 		linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), transparent 58%),
 		var(--primary-color);
 	color: #ffffff;
-	box-shadow: 0 8px 28px rgba(var(--primary-rgb), 0.08);
 }
 
 .page-tensor-analysis-course .instructor-label {
@@ -1240,13 +1213,12 @@ nav#navBarBottom {
 	padding: 0;
 	border: 1px solid rgba(255,255,255,0.32);
 	border-radius: 50%;
-	background: rgba(var(--primary-rgb), 0.96);
+	background: var(--blue);
 	color: #ffffff !important;
 	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
-	box-shadow: 0 12px 26px rgba(var(--primary-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,0.22);
-	transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+	box-shadow: var(--shadow-section);
 }
 
 .page-tensor-analysis-course .course-return-icon {
@@ -1254,28 +1226,14 @@ nav#navBarBottom {
 	width: auto;
 	height: 27px;
 	object-fit: contain;
-	opacity: 0.92;
-	transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.page-tensor-analysis-course .course-return-button:hover {
-	border-color: rgba(255,255,255,0.46);
-	background: var(--accent-color);
-	color: #ffffff !important;
-	font-weight: 600;
-	transform: translateX(-2px);
-	box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.24), inset 0 1px 0 rgba(255,255,255,0.24);
+.page-tensor-analysis-course .course-return-button:is(:hover, :active) {
+	background: var(--blue-hover);
 }
 
-.page-tensor-analysis-course .course-return-button:hover .course-return-icon,
-.page-tensor-analysis-course .course-return-button:focus-visible .course-return-icon {
-	opacity: 1;
-	transform: translateX(-1px);
-}
-
-.page-tensor-analysis-course .course-return-button:focus-visible {
-	outline: 3px solid rgba(var(--accent-rgb), 0.34);
-	outline-offset: 4px;
+.page-tensor-analysis-course .instructor-card a:focus-visible {
+	outline-color: white;
 }
 
 @media (max-width: 1520px) and (min-width: 721px) {
@@ -1416,7 +1374,7 @@ nav#navBarBottom {
 
 .news-archive-header {
 	padding: clamp(24px, 5vw, 48px);
-	border-radius: 12px;
+	border-radius: var(--radius-section);
 	background:
 		linear-gradient(120deg, rgba(var(--accent-rgb), 0.2), transparent 48%),
 		var(--primary-color);
@@ -1468,7 +1426,7 @@ nav#navBarBottom {
 	padding: 14px 18px;
 	border: 1px solid var(--border-color);
 	border-left: 4px solid var(--accent-color);
-	border-radius: 7px;
+	border-radius: var(--radius-item);
 	background: var(--bg-light-gray);
 	color: var(--text-muted);
 	font-size: 12px;
@@ -1497,7 +1455,7 @@ nav#navBarBottom {
 	max-width: 100%;
 	height: auto;
 	margin: 22px auto;
-	border-radius: 5px;
+	border-radius: var(--radius-item);
 }
 
 .news-archive-content h1,
@@ -1543,7 +1501,7 @@ nav#navBarBottom {
 	display: block;
 	margin: 18px 0;
 	padding: 12px;
-	border-radius: 5px;
+	border-radius: var(--radius-item);
 	background: #f5f5f5;
 	color: var(--text-muted);
 	font-size: 12px;

@@ -1,12 +1,16 @@
 :root{color-scheme:light;--bg:#f4faff;--panel:#fff;--line:#c5ddeb;--inset:#eef7ff;--white:var(--ink);--muted:var(--text-muted);--soft:var(--text-muted);--accent:var(--blue);--climb:#007b64;--gold:#a95d0d;--salmon:#b74222;--sky:var(--text-muted)}
-.panel,#stage{border-color:var(--line);border-radius:6px}
+.panel,#stage{border-color:var(--edge);border-radius:var(--radius-item);box-shadow:none}
 #stage{color:#fff}
 nav .round,.switch,.actionbuttons button,#compression,dialog,.notetop{background:white;border-color:#bed7ec;color:var(--link-color)}
 .switch button,.data,.measure,.physical,.unit,.subtitle,#formula i,.mapfoot,h3 svg,.mapfoot *{color:var(--text-muted)}
-button:hover,.switch button[aria-pressed=true],.modes button[aria-pressed=true],#rates button[aria-pressed=true],.actionbuttons .primary{background:var(--blue);color:#fff;box-shadow:none}
+.switch button[aria-pressed=true],.modes button[aria-pressed=true],#rates button[aria-pressed=true],.actionbuttons .primary{background:var(--blue);color:#fff;box-shadow:none}
+.switch button:not([aria-pressed=true]):is(:hover,:active),nav .round:is(:hover,:active),
+.actionbuttons button:not(.primary):is(:hover,:active){background:var(--control-hover);color:var(--heading)}
+.actionbuttons .primary:is(:hover,:active){background:var(--blue-hover)}
+#stage button:focus-visible{outline-color:white}
 dialog,.notetop{color:var(--ink)}
 #app{padding-inline:14px}
-.energy,.track,.transport,#instruments article{background:#fff;border-color:#c9ddec}
+.energy,.track,.transport,#instruments article{background:#fff;border-color:var(--edge);border-radius:var(--radius-item)}
 #chapters button,#chapters button span{color:var(--text-muted)}
 #chapters button[aria-current=step],#chapters button:hover {color:var(--blue);background:#edf7ff}
 #mapWind svg{color:#157abc}

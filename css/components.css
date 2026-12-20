@@ -1,0 +1,50 @@
+/* Shared surfaces. Changing the visual edge should not move surrounding content. */
+:root {
+    --radius-page: 12px;
+    --radius-section: 8px;
+    --radius-item: 6px;
+    --radius-pill: 999px;
+    --paper-edge: #e4eef8;
+    --edge: #d3e3f3;
+    --edge-hover: #74b4e6;
+    --control-hover: #e6f1ff;
+    --shadow-page: 0 6px 18px rgba(15, 58, 94, .055);
+    --shadow-section: 0 2px 8px rgba(32, 48, 54, .045);
+    --focus-ring: 3px solid var(--blue);
+}
+
+@media (max-width: 760px) {
+    :root {
+        --radius-page: 10px;
+        --radius-section: 6px;
+    }
+}
+
+:where(a[href], button, summary, [tabindex="0"]):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+}
+
+/* Image links have no text to underline. Draw the edge outside the image. */
+:is(.photo, .story) > a:first-child,
+a.graduate-thumb {
+    display: block;
+    border-radius: var(--radius-item);
+}
+:is(.photo, .story) a img,
+a.graduate-thumb,
+.cert-item .cert-thumb-container {
+    box-shadow: 0 0 0 1px var(--edge);
+}
+:is(.photo, .story) a:active img,
+.cert-item a:active .cert-thumb-container,
+a.graduate-thumb:active {
+    box-shadow: 0 0 0 2px var(--edge-hover);
+}
+@media (hover: hover) {
+    :is(.photo, .story) a:hover img,
+    .cert-item a:hover .cert-thumb-container,
+    a.graduate-thumb:hover {
+        box-shadow: 0 0 0 2px var(--edge-hover);
+    }
+}

@@ -62,7 +62,8 @@
 #navBarTop a:is(:hover, :focus-visible, .active-nav) {
 	box-shadow: inset 0 -3px white;
 }
-#navBarTop a:hover { background: var(--blue-hover); }
+#navBarTop :is(a, button):is(:hover, :active),
+#navBarTop .menu-button[aria-expanded=true] { background: var(--blue-hover); }
 #navBarTop :focus-visible { outline: 2px solid white; outline-offset: -4px; }
 #navBarTop .mobile-home, #navBarTop .menu-button { display: none; }
 
@@ -76,10 +77,10 @@
 	#navBarTop a, #navBarTop button { min-height: 44px; }
 	#navBarTop.has-menu .mobile-home, #navBarTop.has-menu .menu-button {
 		display: flex;
-		width: 40px;
+		width: 44px;
 		font-size: 22px;
 	}
-	#navBarTop .menu-button { justify-content: flex-end; }
+	#navBarTop .menu-button { justify-content: flex-end; border-radius: var(--radius-item); }
 
 	/* Without JavaScript all destinations remain reachable in normal flow. */
 	#navBarTop:not(.has-menu) { position: static; flex-direction: column; }

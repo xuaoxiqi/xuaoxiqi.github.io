@@ -31,6 +31,7 @@
     <link rel="license" type="text/html" href="{{ page.license | default: 'https://creativecommons.org/licenses/by-sa/3.0/' }}" />
 
     <link rel="stylesheet" href="{{ '/css/typography.css' | relative_url }}?v={{ version }}">
+    <link rel="stylesheet" href="{{ '/css/components.css' | relative_url }}?v={{ version }}">
     {% if primary %}
     <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}?v={{ version }}">
     <link rel="stylesheet" href="{{ page_class | prepend: '/css/' | append: '.css' | relative_url }}?v={{ version }}">

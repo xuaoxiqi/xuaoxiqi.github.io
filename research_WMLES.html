@@ -7,12 +7,13 @@
 <meta name="description" content="WMLES 入门教学笔记：从 N–S 离散、近壁动量通量到壁面应力闭合。">
 <title>理解 WMLES：从 N–S 离散到壁面应力模型</title>
 <link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/components.css">
 <style>
 :root{--line:#e4e9ed;--soft:#f6f9fb;--mild:#f8fafb}
 *{box-sizing:border-box}
 html{font-size:16px}
 body{background:#f4f6f7;color:var(--ink);font:var(--type-body-zh);margin:0;letter-spacing:.007em}
-article{max-width:960px;margin:40px auto 65px;padding:62px 74px 74px;background:#fff;border:1px solid #e9edf0;box-shadow:0 6px 25px rgba(25,53,72,.055)}
+article{max-width:960px;margin:40px auto 65px;padding:62px 74px 74px;background:#fff;border:1px solid var(--paper-edge);border-radius:var(--radius-page);box-shadow:var(--shadow-page)}
 h1{font-size:32px;line-height:1.4;margin:0 0 8px;letter-spacing:.005em;font-weight:700;color:var(--blue)}
 .subtitle{font-size:16px;color:var(--text-muted);margin:0 0 29px;padding-bottom:25px;border-bottom:1px solid var(--line)}
 h2{font-size:24px;font-weight:600;line-height:1.55;border-bottom:1px solid var(--line);padding-bottom:11px;margin:58px 0 var(--space-section);color:var(--blue)}
@@ -24,19 +25,19 @@ article > p:not(.subtitle),.method-card p{text-align:var(--prose-align)}
 math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.05em}
 math[display="block"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:12px 6px;margin:15px auto 18px;font-size:1.18em;text-align:center}
 .diagram{margin:25px 0 29px}
-.diagram-frame{padding:14px 14px 10px;border:1px solid #dce6ec;border-radius:9px;background:#fcfdfe}
+.diagram-frame{padding:14px 14px 10px;border:1px solid var(--edge);border-radius:var(--radius-section);background:#fcfdfe}
 .diagram svg{display:block;width:100%;height:auto}
 .diagram figcaption{font-size:var(--size-detail);color:var(--text-muted);text-align:center;max-width:735px;margin:10px auto 0;line-height:1.65}
 .paired-formulas{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:26px 0}
-.formula-panel{border:1px solid #dce5eb;border-radius:8px;padding:18px 21px 16px;background:#fafbfd}
+.formula-panel{border:1px solid var(--edge);border-radius:var(--radius-section);padding:18px 21px 16px;background:#fafbfd}
 .formula-panel p{margin:5px 0 7px}
 .formula-panel .mini{font-size:14px;color:var(--text-muted);margin-top:9px}
 .formula-panel math[display="block"]{margin:8px auto 10px}
 .simple-flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:7px;align-items:center;margin:24px 0 28px}
-.simple-flow>div{text-align:center;border:1px solid #dce5eb;background:#f8fafc;border-radius:6px;padding:14px 10px;font-size:14px;line-height:1.85}
+.simple-flow>div{text-align:center;border:1px solid var(--edge);background:#f8fafc;border-radius:var(--radius-item);padding:14px 10px;font-size:14px;line-height:1.85}
 .simple-flow>span{text-align:center;font-size:21px;color:var(--text-muted)}.simple-flow strong{font-size:16px}
 .method-compare{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:24px 0}
-.method-card{padding:20px 22px;border:1px solid #dae5eb;border-radius:8px;background:#f9fbfc;min-width:0}
+.method-card{padding:20px 22px;border:1px solid var(--edge);border-radius:var(--radius-section);background:#f9fbfc;min-width:0}
 .method-card p{font-size:15px;margin:9px 0}
 .method-card math[display="block"]{font-size:1.1em;margin:12px 0}
 table{border-collapse:collapse;width:100%;margin:20px 0 25px;font-size:15px}

@@ -29,7 +29,6 @@
     font-weight: inherit;
     text-underline-offset: 3px;
 }
-#articlePost.page-teaching a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 #articlePost.page-teaching a:hover { text-decoration: underline; }
 .page-teaching .back-top .icon { transform: rotate(-90deg); }
 .page-teaching .institution { margin-left: 11px; padding-left: 15px; border-left: 1px solid #8eaec8; }
@@ -55,12 +54,9 @@
 .page-teaching .student-card, .page-teaching .graduate-item {
     min-width: 0;
     background: white;
-    border: 1px solid var(--teaching-rule);
-    border-radius: 7px;
-    box-shadow: 0 2px 4px rgba(32, 61, 93, .05);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-item);
 }
-.page-teaching .student-card { padding: 16px 12px 16px 17px; border-left: 4px solid #2978c8; }
-.page-teaching #master-students .student-card { border-left-color: #219b99; }
 .page-teaching .student-name { display: block; font-size: var(--size-body); font-weight: 600; line-height: 1.45; }
 .page-teaching :is(.student-name-cn, .graduate-name-cn) { font-size: 14px; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
 .page-teaching a .graduate-name-cn { color: inherit; }
@@ -72,7 +68,7 @@
     font-weight: 500;
     color: var(--text-muted);
     background: #f2f6fb;
-    border-radius: 4px;
+    border-radius: var(--radius-item);
 }
 .page-teaching #master-students .student-time { color: var(--text-muted); background: #eff8f7; }
 .page-teaching .graduate-list { display: grid; gap: 14px; }
@@ -84,8 +80,7 @@
     padding: 16px 22px 16px 16px;
     overflow-wrap: anywhere;
 }
-.page-teaching .graduate-item:is(:hover, :focus-within) { box-shadow: 0 5px 15px rgba(0,0,0,.08); }
-.page-teaching .graduate-thumb { width: 100%; aspect-ratio: 4 / 3; background: #f0f4f8; border-radius: 4px; overflow: hidden; }
+.page-teaching .graduate-thumb { width: 100%; aspect-ratio: 4 / 3; background: #f0f4f8; border-radius: var(--radius-item); overflow: hidden; }
 .page-teaching .graduate-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .page-teaching .placeholder-thumb {
     display: flex;
@@ -130,7 +125,7 @@
 .page-teaching .portrait-certs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 44px; }
 .page-teaching .student-certs { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 30px; }
 .page-teaching .cert-item a { display: block; }
-.page-teaching .cert-thumb-container { aspect-ratio: 1.406; box-shadow: 0 3px 13px rgba(22,39,53,.13); outline: 1px solid #13243214; }
+.page-teaching .cert-thumb-container { aspect-ratio: 1.406; }
 .page-teaching .portrait-certs .cert-thumb-container { aspect-ratio: 1 / 1.416; }
 .page-teaching .cert-thumb-container img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .page-teaching .cert-caption { text-align: center; margin-top: 13px; font-weight: 600; color: var(--ink); }
@@ -176,7 +171,6 @@
     color: var(--ink);
 }
 .page-teaching .modern-table th { padding-block: 14px; color: var(--heading); background: #e5eef7; font-weight: 600; }
-.page-teaching .modern-table tbody tr:hover { background: var(--accent-soft); }
 .page-teaching .course-code-col, .page-teaching .graduate-courses-table th:first-child { width: 13%; }
 .page-teaching .course-name-col, .page-teaching .graduate-courses-table th:nth-child(2) { width: 35%; }
 .page-teaching .course-remarks-col { width: 23%; }
@@ -362,9 +356,6 @@
     --teaching-rule: #d7e3ec;
 }
 .page-teaching .student-grid,.page-teaching .graduate-list { padding-left: 0; }
-.content .page-teaching :is(.student-card,.graduate-item) { box-shadow: none; }
-.content .page-teaching .student-card { border-left: 3px solid #1883ce; }
-.content .page-teaching #master-students .student-card { border-left-color: #49a7cf; }
 @media (max-width:760px) {
     .content .page-teaching .teaching-count { margin-left: 6px; }
 }
@@ -375,10 +366,7 @@
 #teaching .page-teaching .sheet { min-width: 0; }
 #teaching .page-teaching .heading-line { display: block; }
 #teaching .page-teaching .student-card {
-    border-left: 1px solid var(--edge);
     background: #f5faff;
-    border-color: #dfedf8;
-    border-radius: 5px;
     padding: 15px 14px;
 }
 #teaching .page-teaching .student-time { padding: 0; background: transparent; }
