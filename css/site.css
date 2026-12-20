@@ -153,7 +153,7 @@ footer svg { transform: rotate(-90deg); margin-left: 5px; }
 .content [id] { scroll-margin-top: 90px; }
 .content a { color: #0069bb; text-decoration: none; }
 .content a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.content h3 { color: #18445e; font: var(--type-group); letter-spacing: -.01em; margin: 0 0 14px; }
+.content h3 { color: #18445e; font: var(--type-group); letter-spacing: -.01em; margin: 0 0 var(--space-group); }
 .content h3 small { display: inline-block; margin-left: 18px; color: var(--muted); font: var(--type-detail); }
 .content ul { list-style: none; }
 .head-inner .intro em { color: inherit; }
@@ -236,7 +236,7 @@ footer svg { transform: rotate(-90deg); margin-left: 5px; }
     letter-spacing: -.012em;
     color: var(--blue);
     text-wrap: pretty;
-    margin: 0 0 21px !important;
+    margin: 0 0 var(--space-section);
 }
 .paper main .sheet h2::after { display: none; }
 .paper .sheet > :last-child { margin-bottom: 0; }
@@ -259,7 +259,7 @@ footer svg { transform: rotate(-90deg); margin-left: 5px; }
     .site-page { --outer-gap: 10px; --inset: 12px; --sheet-x: 16px; --sheet-y: 18px; --sheet-gap: 15px; }
     .paper { margin: 12px auto 20px; border-radius: 10px; }
     .paper main.container .sheet { border-radius: 6px; scroll-margin-top: calc(var(--nav-height) + 12px); }
-    .paper main .sheet h2 { font-size: 27px; margin: 0 0 16px !important; }
+    .paper main .sheet h2 { font-size: 27px; }
     #facilities .facts,#about .facts { gap: 16px 10px; padding: 14px; }
 }
 @media (max-width:480px) {

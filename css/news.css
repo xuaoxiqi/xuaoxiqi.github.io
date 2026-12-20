@@ -7,7 +7,7 @@
 .story + .story { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 24px; }
 .story .meta { gap: 20px; }
 #news .story h2 {
-    margin: 6px 0 8px !important;
+    margin: 6px 0 var(--space-summary);
     color: #183d59;
     font: var(--type-group);
     letter-spacing: -.01em;

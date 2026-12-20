@@ -1,4 +1,4 @@
-.content .biography p+p { margin-top: 18px; }
+.content .biography p+p { margin-top: var(--space-paragraph); }
 .content .contact dl { display: flex; gap: 16px 55px; flex-wrap: wrap; margin-top: 24px; }
 .content .contact dt { color: var(--muted); font-size: 15px; }
 .content .contact dd { font-weight: 600; }
@@ -12,7 +12,7 @@
     text-wrap: pretty;
 }
 #about .biography[lang=zh-CN] strong { color: #104c77; font-weight: 600; }
-#about .biography[lang=zh-CN] p+p { margin-top: 24px; }
+#about .biography[lang=zh-CN] p.teaching { margin-top: var(--space-topic); }
 #about .biography[lang=zh-CN] em { font-family: var(--serif); }
 @media (max-width:760px) {
     #about .biography[lang=zh-CN] p { text-wrap: wrap; overflow-wrap: break-word; }

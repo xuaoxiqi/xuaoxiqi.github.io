@@ -13,7 +13,7 @@
 }
 
 .page-publications .stats-panel-title {
-	margin: 0 0 16px;
+	margin: 0 0 var(--space-group);
 	color: var(--primary-color);
 	font: var(--type-entry);
 }
@@ -264,7 +264,7 @@
 .content ol.pub-list li { counter-increment: ord -1; }
 .content ol.pub-list li:before { content: counter(ord,decimal-leading-zero); font: 400 23px/1.2 var(--serif); color: var(--blue); }
 .content .pub-content { display: flex; flex-direction: column; min-width: 0; flex: 1; font: var(--type-citation); overflow-wrap: anywhere; }
-.content .pub-title { order: -1; color: #143956; font: var(--type-entry); margin-bottom: 6px; }
+.content .pub-title { order: -1; color: #143956; font: var(--type-entry); margin-bottom: var(--space-citation); }
 .content .pub-authors { color: #354c5e; }
 .content .pub-venue { color: #435d71; }
 .content .pub-links-row { display: flex; gap: 3px 17px; flex-wrap: wrap; margin-top: 7px; font: var(--type-detail); }

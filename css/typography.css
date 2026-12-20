@@ -17,6 +17,15 @@
     --leading-zh: 1.9;
     --prose-align: justify;
 
+    /* Vertical spacing by content role. Card geometry lives in site.css. */
+    --space-citation: 6px;
+    --space-summary: 8px;
+    --space-subheading: 12px;
+    --space-paragraph: 16px;
+    --space-group: 16px;
+    --space-topic: 20px;
+    --space-section: 21px;
+
     --type-direction: 600 var(--size-direction)/1.35 var(--ui);
     --type-group: 600 var(--size-group)/1.35 var(--ui);
     --type-entry: 600 var(--size-entry)/1.45 var(--ui);
@@ -41,6 +50,21 @@
         --prose-align: left;
     }
 }
+
+/* Match the compact card layout breakpoint. */
+@media (max-width: 760px) {
+    :root {
+        --space-subheading: 10px;
+        --space-paragraph: 14px;
+        --space-group: 14px;
+        --space-topic: 16px;
+        --space-section: 16px;
+    }
+}
+
+/* Reading notes in the standalone and embedded flight demos. */
+dialog .notebody h3 { margin-bottom: var(--space-subheading); }
+dialog .notebody p + p { margin-top: var(--space-paragraph); }
 
 /* Apply alignment to reading text, not headings, captions or list metadata. */
 .hero-copy p,

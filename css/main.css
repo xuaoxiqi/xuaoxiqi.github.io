@@ -328,9 +328,21 @@ div.div0 {
 }
 #articlePost:not(.course-page) h2 {
 	font: var(--type-group);
+	margin-bottom: var(--space-section);
 }
 #articlePost:not(.course-page) h3 {
 	font: var(--type-entry);
+	margin-bottom: var(--space-subheading);
+}
+#articlePost:not(.course-page) > p,
+.page-tensor-analysis-course .course-positioning > p,
+.news-archive-content p {
+	margin-block: var(--space-paragraph);
+}
+/* Let the heading control the gap even next to a block with a default margin. */
+#articlePost:not(.course-page) > :is(h2, h3) + :is(h3, p, ul, ol, pre),
+.news-archive-content :is(h1, h2, h3, h4) + p {
+	margin-top: 0;
 }
 #articlePost:not(.course-page) :is(pre, code) {
 	font: var(--size-detail)/1.5 var(--mono);
@@ -820,7 +832,7 @@ nav#navBarBottom {
 	align-items: end;
 	justify-content: space-between;
 	gap: 24px;
-	margin-bottom: 22px;
+	margin-bottom: var(--space-section);
 	padding-bottom: 10px;
 	border-bottom: 3px solid var(--primary-color);
 }
@@ -966,7 +978,7 @@ nav#navBarBottom {
 .page-tensor-analysis-course .resource-card h3,
 .page-tensor-analysis-course .chapter h3,
 .page-tensor-analysis-course .workflow-step h3 {
-	margin: 0 0 7px;
+	margin: 0 0 var(--space-subheading);
 	color: var(--primary-color);
 	font: var(--type-entry);
 }
@@ -1493,11 +1505,13 @@ nav#navBarBottom {
 .news-archive-content h2,
 .news-archive-content h3,
 .news-archive-content h4 {
-	margin: 1.7em 0 0.7em;
+	margin: 1.7em 0 var(--space-subheading);
 	color: var(--primary-color);
 	line-height: 1.45;
 	text-align: left;
 }
+
+.news-archive-content :is(h1, h2) { margin-bottom: var(--space-section); }
 
 .news-archive-content blockquote {
 	margin: 24px 0;

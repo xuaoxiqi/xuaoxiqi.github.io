@@ -183,7 +183,7 @@ body.page-home {
     overflow: hidden;
 }
 .hero-copy { padding: 24px 0 24px 32px; align-self: center; }
-.hero-copy p { margin: 12px 0 16px; font: var(--type-body); color: #29425c; }
+.hero-copy p { margin: var(--space-subheading) 0 var(--space-paragraph); font: var(--type-body); color: #29425c; }
 .interest-tags { display: flex; flex-wrap: wrap; gap: 8px; max-width: 500px; }
 .interest-tags a {
     padding: 5px 11px 6px;
@@ -309,7 +309,7 @@ body.page-home {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 26px;
-    margin-top: 17px;
+    margin-top: var(--space-group);
 }
 .edu-list li {
     display: flex;
@@ -324,7 +324,7 @@ body.page-home {
 .edu-list strong { font-size: 16px; color: #153553; }
 .year { color: var(--home-link); font: var(--type-note); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .edu-list a { text-wrap: balance; }
-.honors .award-list { margin-top: 7px; }
+.honors .award-list { margin-top: var(--space-group); }
 .award-list li {
     display: grid;
     grid-template-columns: 89px 1fr;
@@ -333,6 +333,7 @@ body.page-home {
     border-bottom: 1px solid #e3ecf5;
     font: var(--type-citation);
 }
+.award-list li:first-child { padding-top: 0; }
 .award-list li:last-child { border: none; padding-bottom: 0; }
 
 @media (max-width: 1500px) {
@@ -417,7 +418,6 @@ body.page-home {
     .profiles h2 { font-size: 20px; }
     .research-hero { display: block; }
     .hero-copy { padding: 20px 19px 16px; }
-    .hero-copy p { margin: 8px 0 13px; }
     .interest-tags { max-width: none; gap: 6px; }
     .interest-tags a { padding: 5px 9px; }
     .actions { margin-top: 16px; gap: 10px 22px; }
@@ -430,7 +430,7 @@ body.page-home {
     .hero-figure:not(.trajectory) img { left: 50%; width: 96%; top: 51%; }
     .hero-figure:not(.trajectory)::after { background: none; }
     .hero-controls { top: 8px; left: 12px; }
-    .education .edu-list { grid-template-columns: 1fr; margin-top: 14px; }
+    .education .edu-list { grid-template-columns: 1fr; }
     .edu-list li { gap: 2px; font-size: 14px; }
     .award-list li { grid-template-columns: 64px 1fr; gap: 8px; }
 }
