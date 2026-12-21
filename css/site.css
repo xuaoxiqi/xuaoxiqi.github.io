@@ -50,6 +50,9 @@ footer .container {
     font: var(--type-footer);
 }
 .back-top .icon { transform: rotate(-90deg); }
+@media (max-width: 720px) {
+    footer .footer-emails { order: 1; flex-basis: 100%; justify-content: flex-start; }
+}
 
 /* Page title and in-page links */
 .head-inner {

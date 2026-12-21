@@ -20,6 +20,10 @@
         appendCount(heading, labelCount(count, 'student'));
     });
 
+    const currentStudents = page.querySelectorAll('#phd-students .student-card, #master-students .student-card');
+    document.getElementById('current-graduate-students').textContent =
+        labelCount(currentStudents.length, 'graduate student');
+
     function summarizeAwards(group, heading) {
         // Count each certificate or scholarship year, including repeat winners.
         const awards = group.querySelectorAll('.cert-item, .scholarship-recipients time').length;

@@ -493,6 +493,19 @@ nav#navBarBottom {
 
 #navBarBottom .navBarListRight { color: inherit; }
 
+@media (max-width: 1140px) {
+	body { padding-bottom: 0; }
+	nav#navBarBottom {
+		position: static;
+		height: auto;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 20px;
+		padding-block: 8px;
+	}
+	#navBarBottom .navBarListLeft { flex-basis: 100%; justify-content: center; text-align: center; }
+}
+
 @media (min-width: 1000px) {
 	nav#navBarBottom { padding-inline: 28px; }
 }

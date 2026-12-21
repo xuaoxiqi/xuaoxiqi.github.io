@@ -1,3 +1,8 @@
+#about .head-inner h1 { word-break: keep-all; }
+@media (max-width: 410px) {
+    #about .head-inner h1 { font-size: 9.5vw; }
+}
+
 .content .biography p+p { margin-top: var(--space-paragraph); }
 .content .contact dl { display: flex; gap: 16px 55px; flex-wrap: wrap; margin-top: 24px; }
 .content .contact dt { color: var(--text-muted); font-size: 15px; }

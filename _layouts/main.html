@@ -81,6 +81,12 @@
         </button>
     </nav>
 
+    {% capture footer_emails %}
+        <span class="footer-emails">
+            <a href="mailto:{{ site.personal_email }}">{{ site.personal_email }}</a>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </span>
+    {% endcapture %}
     {% if primary %}
     <div id="{{ page_class }}"{% unless page_class == 'home' %} class="paper"{% endunless %}>
         {{ content }}
@@ -88,7 +94,7 @@
     <footer>
         <div class="container">
             <span>© 2013–{{ site.time | date: '%Y' }} Ao Xu (<span lang="zh-CN">徐翱</span>)</span>
-            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            {{ footer_emails }}
             <a class="icon-link back-top" href="#top">Back to top <svg aria-hidden="true" class="icon"><use href="#icon-arrow-right"></use></svg></a>
         </div>
     </footer>
@@ -101,6 +107,7 @@
             </div>
         </div>
 
+        {{ footer_emails }}
         <div class="navBarListRight">
             <div>
                 Last updated: <b>{{ site.time | date: '%B %Y' }}</b>

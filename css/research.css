@@ -385,14 +385,25 @@
 }
 .project-publications {
     grid-column: 2/4;
-    display: grid;
-    grid-template-columns: 106px minmax(0,1fr);
-    padding-top: 5px;
     color: var(--ink);
     font: var(--type-detail);
 }
-.project-publications h5 { font-size: inherit; color: var(--heading); font-weight: 600; }
-.detail-content { overflow-wrap: anywhere; max-width: 840px; }
+.project-publications summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    min-height: 32px;
+    color: var(--link-color);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.project-publications summary::-webkit-details-marker { display: none; }
+.project-publications summary:hover { text-decoration: underline; }
+.project-publications summary .icon { width: 16px; height: 16px; }
+.project-publications[open] summary .icon { transform: rotate(90deg); }
+.project-publications .detail-content { margin: 4px 0 0 20px; overflow-wrap: anywhere; max-width: 840px; }
 .archive-count,.publisher-count { font-weight: 400; font-size: 15px; color: var(--text-muted); margin-left: 7px; }
 .research-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .conf-stats { display: inline-flex; gap: 6px; align-items: center; color: var(--icon-award); font-size: 14px; }
@@ -464,7 +475,8 @@
     .rd-kicker { font-size: 11px; }
     .rd-base h4,.rd-card h4 { font-size: 20px; }
     .rd-wrap h4 { text-wrap: pretty; }
-    .editor-list,.publisher-card,.project-card,.project-publications { display: block; }
+    .editor-list,.publisher-card,.project-card { display: block; }
+    .project-publications summary { min-height: 40px; }
     .project-card { padding-block: 15px; }
     .project-header { flex-direction: row; gap: 14px; margin-bottom: 6px; }
     .project-funder,.project-meta,.project-publications { margin-top: 4px; }

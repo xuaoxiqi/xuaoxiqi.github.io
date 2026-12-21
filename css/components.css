@@ -37,6 +37,12 @@
     gap: 4px;
     max-width: 100%;
 }
+.footer-emails {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+}
 .icon-link > .icon {
     width: var(--icon-inline);
     height: var(--icon-inline);
