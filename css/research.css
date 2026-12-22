@@ -410,7 +410,7 @@
 .conf-stats .icon { width: var(--icon-inline); height: var(--icon-inline); }
 .conf-entry {
     display: grid;
-    grid-template-columns: 172px minmax(0,1fr) 90px 42px;
+    grid-template-columns: 172px minmax(0,1fr) 90px;
     gap: 20px;
     padding: 14px 0;
     align-items: start;
@@ -422,7 +422,8 @@
 .conf-venue { line-height: 1.42; }
 .badge-conf { font-size: 14px; color: var(--text-muted); }
 .badge-invite,.badge-keynote { color: #a45812; font-weight: 500; }
-.conf-link { font-weight: 600; font-size: 14px; text-align: right; }
+.badge-conf[href] { text-decoration: underline; text-underline-offset: 3px; }
+.badge-conf[href]:hover { color: var(--link-color); }
 .editor-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
 .editor-list h3 { grid-column: 1/-1; }
 .editor-journal { font: 400 19px/1.5 var(--serif); margin-bottom: 7px; }
@@ -459,7 +460,7 @@
     .rd-application { display: grid; min-height: 78px; gap: 1px; padding-inline: 12px; font-size: 14px; }
     .project-card { grid-template-columns: 145px 1fr; }
     .project-meta,.project-publications { grid-area: auto/2; align-items: start; text-align: left; }
-    .conf-entry { grid-template-columns: 125px 1fr 54px 36px; gap: 10px; }
+    .conf-entry { grid-template-columns: 125px minmax(0,1fr) 72px; gap: 10px; }
     .publisher-card { grid-template-columns: 190px 1fr; }
 }
 @media (max-width:760px) {
