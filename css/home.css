@@ -225,7 +225,7 @@ body.page-home {
     user-select: none;
     pointer-events: none;
 }
-.hero-figure::after {
+.hero-figure:not(.thermal)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -249,8 +249,64 @@ body.page-home {
 }
 .convection { --content-height: .71; }
 .particles { --content-height: .62; }
-.hero-figure:not(.trajectory)::after {
+.hero-figure:not(.trajectory, .thermal)::after {
     background: linear-gradient(90deg, white, rgba(255,255,255,.85) 4%, rgba(255,255,255,.15) 11%, transparent 20%);
+}
+
+/* The overview has no white margins or mask. */
+.thermal .thermal-zoom {
+    position: absolute;
+    inset: 56px 16px 47px;
+    cursor: zoom-in;
+}
+.thermal-scene { display: block; width: 100%; height: auto; }
+.thermal-zoom .thermal-scene { height: 100%; pointer-events: none; }
+.thermal .thermal-zoom .icon {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 35px;
+    height: 35px;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+}
+.thermal-zoom:hover .icon, .thermal-close:hover { background: var(--control-hover); }
+.thermal figcaption a { flex-wrap: nowrap; }
+.thermal-zoom .thermal-labels, #thermal-detail .thermal-summary,
+#thermal-detail[lang="en"] .thermal-labels [lang="zh-CN"],
+#thermal-detail[lang="zh-CN"] .thermal-labels [lang="en"] {
+    display: none;
+}
+#thermal-detail {
+    width: min(96%, 1500px, calc(250dvh - 200px));
+    max-width: none;
+    border: 0;
+    padding: 0;
+    border-radius: var(--radius-section);
+    color: var(--heading);
+}
+#thermal-detail::backdrop { background: rgba(7, 28, 48, .65); }
+.thermal-toolbar { display: flex; align-items: center; gap: 4px; padding: 6px 10px; }
+.thermal-toolbar button {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 12px;
+    font: var(--type-note);
+    font-weight: 600;
+    border-radius: var(--radius-item);
+}
+.thermal-toolbar button[aria-pressed="true"] { background: var(--control-hover); color: var(--link-color); }
+.thermal-toolbar .icon { font-size: 20px; }
+.thermal-toolbar .thermal-magnify { margin-left: auto; }
+.thermal-viewport { overflow-x: auto; }
+.thermal-magnify[aria-pressed="true"] .plus { display: none; }
+@media (min-width: 820px) {
+    .thermal-toolbar .thermal-magnify { display: none; }
+    .thermal-toolbar .thermal-close { margin-left: auto; }
+}
+@media (max-width: 819px) {
+    .thermal-viewport.magnified .thermal-scene { min-width: 800px; }
 }
 .hero-controls {
     position: absolute;
@@ -345,6 +401,7 @@ body.page-home {
     .home-container { margin-top: 22px; }
     .hero-copy { padding: 21px 0 21px 22px; }
     .hero-controls { top: 10px; left: 10px; }
+    .thermal .thermal-zoom { inset: 52px 10px 46px; }
     .hero-figure figcaption { right: 10px; bottom: 10px; max-width: calc(100% - 19px); }
     .hero-figure a { font-size: 12px; gap: 2px 4px; }
     .actions { column-gap: 18px; font-size: 14px; }
@@ -462,4 +519,6 @@ body.page-home {
 
 @media (pointer: coarse) {
     .hero-controls button { width: 44px; height: 44px; }
+    .thermal .thermal-zoom { top: 64px; }
+    .thermal .thermal-zoom .icon { top: -52px; width: 44px; height: 44px; padding: 11px; }
 }

@@ -94,11 +94,24 @@ featured_papers:
                 </div>
             </div>
 
-            <div class="hero-art" role="region" aria-roledescription="carousel" aria-label="Selected Journal of Fluid Mechanics papers">
+            <div class="hero-art" role="region" aria-roledescription="carousel" aria-label="Research overview and Journal of Fluid Mechanics papers">
                 <div id="featured-papers" aria-live="polite" aria-atomic="true">
+                    <figure class="hero-figure thermal">
+                        <button type="button" class="thermal-zoom" aria-haspopup="dialog" aria-controls="thermal-detail"
+                                aria-label="Enlarge the atmospheric convection diagram" title="Enlarge diagram">
+                            {% include home-convection.html %}
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6m0-6-7 7M3 21l7-7m-1 7H3v-6"/></svg>
+                        </button>
+                        <figcaption>
+                            <a href="./research.html#atmospheric-flight">
+                                Atmospheric convection and thermal soaring
+                                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                            </a>
+                        </figcaption>
+                    </figure>
                     {% for paper in page.featured_papers %}
-                    <figure class="hero-figure {{ paper.view }}"{% unless forloop.first %} hidden{% endunless %}>
-                        <img src="./images/abstract/{{ paper.image }}" alt="{{ paper.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+                    <figure class="hero-figure {{ paper.view }}" hidden>
+                        <img src="./images/abstract/{{ paper.image }}" alt="{{ paper.alt | escape }}" loading="lazy">
                         <figcaption>
                             <a href="{{ paper.link }}" rel="noopener noreferrer"
                                title="{{ paper.title | escape }}" aria-label="{{ paper.title | escape }}, Journal of Fluid Mechanics, {{ paper.year }}{% if paper.accepted %}, accepted, preprint{% endif %}">
@@ -113,15 +126,30 @@ featured_papers:
                     {% endfor %}
                 </div>
                 <div class="hero-controls" hidden>
-                    <button type="button" class="hero-prev" aria-label="Previous graphical abstract" aria-controls="featured-papers">
+                    <button type="button" class="hero-prev" aria-label="Previous figure" aria-controls="featured-papers">
                         <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
                     </button>
                     <span class="count" aria-hidden="true"></span>
-                    <button type="button" class="hero-next" aria-label="Next graphical abstract" aria-controls="featured-papers">
+                    <button type="button" class="hero-next" aria-label="Next figure" aria-controls="featured-papers">
                         <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
                     </button>
                 </div>
             </div>
+            <dialog id="thermal-detail" aria-label="Atmospheric convection" lang="en">
+                <div class="thermal-toolbar">
+                    <button type="button" lang="en" aria-pressed="true">English</button>
+                    <button type="button" lang="zh-CN" aria-pressed="false">中文</button>
+                    <button type="button" class="thermal-magnify" aria-label="Magnify diagram" title="Magnify" aria-pressed="false">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M8 11h6"/><path class="plus" d="M11 8v6"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="thermal-close" aria-label="Close diagram" title="Close" autofocus>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="thermal-viewport"></div>
+            </dialog>
         </section>
 
         <section class="education">
