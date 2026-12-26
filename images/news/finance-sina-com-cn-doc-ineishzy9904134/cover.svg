@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">陕西省级人才计划拟入选名单公示</title>
+  <desc id="desc">Editorial text cover for the February 7, 2025 notice from 西部网. The article has no cover image.</desc>
+  <rect width="960" height="640" fill="#204963"/>
+  <g fill="#fff" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="480" y="204" font-size="33" letter-spacing="5" fill="#b2e3de">三秦英才特殊支持计划</text>
+    <text x="480" y="348" font-size="91" font-weight="bold">拟入选公示</text>
+    <path d="M392 395h176" stroke="#80ccc3" stroke-width="4"/>
+    <text x="480" y="468" font-size="31">西部网 · 2025.02.07</text>
+  </g>
+</svg>

@@ -49,6 +49,10 @@ function parseNews(source) {
       if (report.cover_url && !normalizedRemoteUrl(report.cover_url, report.url)) {
         throw new Error('Invalid cover_url: ' + report.url);
       }
+      if (report.pdf_page !== undefined && (!Number.isInteger(report.pdf_page) || report.pdf_page < 1 ||
+          new URL(report.url).hash !== '#page=' + report.pdf_page)) {
+        throw new Error('pdf_page must match the original PDF page link: ' + report.url);
+      }
       if (report.archive !== articleSlug(report.url)) throw new Error('Archive name does not match URL: ' + report.url);
       if (urls.has(report.url) || slugs.has(report.archive)) throw new Error('Duplicate report or archive: ' + report.url);
       urls.add(report.url);
@@ -162,10 +166,17 @@ function extractDivContent(html, markerPattern) {
 function extractMainContent(html) {
   const detail = thePaperDetail(html);
   if (detail) return detail.content.replace(/\\"/g, '"');
+  const sina = extractDivContent(html, /id=["']artibody["']/i);
+  if (sina) {
+    // The Sina Finance app QR code is inside the article wrapper.
+    return sina.split(/<!--\s*文末二维码\s*start\s*-->|<div\b[^>]*class=["'][^"']*\bappendQr_wrap\b/i)[0]
+      .replace(/<!--[\s\S]*?-->/g, '');
+  }
   const selectors = [
     /id=["']js_content["']/i,
     /id=["']vsb_content(?:_\d+)?["']/i,
     /id=["']articleDiv["']/i,
+    /class=["']article-cont["']/i,
     /class=["'][^"']*\bv_news_content\b[^"']*["']/i
   ];
   for (const selector of selectors) {
@@ -478,6 +489,29 @@ async function archiveItem(item, refresh) {
     };
   }
   process.stdout.write('[archive] ' + item.datetime + ' ' + item.title + '\n');
+  if (item.pdf_page) {
+    const pdf = Buffer.from(await (await fetchResponse(item.url)).arrayBuffer());
+    if (!pdf.subarray(0, 5).equals(Buffer.from('%PDF-')) || !pdf.subarray(-1024).includes('%%EOF')) {
+      throw new Error('Expected a complete PDF for ' + item.url);
+    }
+    // Keep the complete report inside its own ZIP and render only the cited page as a cover.
+    const preview = childProcess.spawnSync('pdftoppm', [
+      '-f', String(item.pdf_page), '-l', String(item.pdf_page), '-singlefile', '-scale-to', '960', '-jpeg', '-'
+    ], { input: pdf, maxBuffer: 8 * 1024 * 1024 });
+    if (preview.error) throw preview.error;
+    if (preview.status !== 0 || !imageDimensions(preview.stdout, 'jpg').width) {
+      throw new Error('Could not render PDF page ' + item.pdf_page);
+    }
+    const file = './images/news/' + slug + '/original.pdf#page=' + item.pdf_page;
+    const body = '<p><a href="' + file + '">Open archived PDF · page ' + item.pdf_page + '</a></p>';
+    fs.mkdirSync(directory, { recursive: true });
+    fs.mkdirSync(archiveRoot, { recursive: true });
+    fs.writeFileSync(path.join(directory, 'original.pdf'), pdf);
+    fs.writeFileSync(path.join(directory, 'cover.jpg'), preview.stdout);
+    fs.writeFileSync(archivePath, archivePage(item, body, new Date().toISOString().slice(0, 10)), 'utf8');
+    return { coverPath: './images/news/' + slug + '/cover.jpg', archiveSlug: slug, imageCount: 0,
+      failedImages: 0, bytes: pdf.length + preview.stdout.length, coverDownloaded: true, reused: false };
+  }
   const html = await fetchText(item.url);
   const body = extractMainContent(html);
   const localized = await localizeImages(body, slug, directory, item.url, item.cover_index);

@@ -45,6 +45,13 @@ test('all site reports remain mapped to their original archive metadata and avai
     assert.equal(article.image, archive.cover);
     assert.ok(fs.existsSync(path.join(root, article.image)));
     assert.ok(fs.existsSync(path.join(root, archive.package)));
+    if (article.local_copy) {
+      const restored = fs.readFileSync(path.join(root, 'news-archive', 'restored', article.archive + '.html'), 'utf8');
+      assert.ok(restored.includes(article.url), 'Restored article should retain the original URL');
+      for (const [, image] of restored.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)) {
+        assert.ok(image.startsWith('./images/news/') && fs.existsSync(path.join(root, image)), image);
+      }
+    }
   }
 });
 
@@ -80,4 +87,26 @@ test('PKU articleDiv extraction excludes its similarly named style element and p
     '<style id="articleDivCss">.gpCmsArticle00{}</style>' +
     '<div id="articleDiv" class="gpCmsArticle00">' + body + '</div></div><div>Footer</div>';
   assert.equal(extractMainContent(html), body);
+});
+
+test('PKU College of Engineering reports retain images and omit navigation', function () {
+  const body = '<p>Forum</p><div><img src="/group.jpg"></div>';
+  assert.equal(extractMainContent('<div class="article-page"><div class="article-cont">' +
+    body + '</div><div>Footer</div></div>'), body);
+});
+
+test('Sina notices keep the list without hidden adverts or the app QR code', function () {
+  const notice = '<p>青年拔尖人才</p><p>徐 翱</p>';
+  const html = '<div id="artibody"><!--article_adlist[<img src="ad.jpg">]-->' + notice +
+    '<div class="clearfix appendQr_wrap"><img src="qr.png"></div></div>';
+  assert.equal(extractMainContent(html), notice);
+});
+
+test('archived PDF preview and original link identify the same page', function () {
+  const report = { ...fixtureReport('society', '2024-01-02', 'Society'),
+    url: 'https://example.org/society.pdf#page=67', pdf_page: 67 };
+  const story = { title: 'Profile', summary: 'Annual report', category: 'Recognition', reports: [report] };
+  assert.equal(parseNews(JSON.stringify([story]))[0].reports[0].pdf_page, 67);
+  report.pdf_page = 66;
+  assert.throws(() => parseNews(JSON.stringify([story])), /pdf_page/);
 });

@@ -129,6 +129,16 @@ using that date. Additional reports keep their own publication dates and links.
 Stories about distinct events remain separate even when their research topics
 overlap. Merging cards does not merge or delete source ZIPs.
 
+For PDF reports, set `pdf_page` to the page number in the URL's `#page=N`
+fragment. Initial capture and refresh use Poppler's `pdftoppm` to render the
+cited page. The ZIP stores the entire PDF. The 2022 CSTAM annual report uses
+the file's January 2, 2024 upload date.
+
+When an original URL stops working, keep it in `url` and set `local_copy` to
+`true` after placing a verified, readable copy in
+`news-archive/restored/<archive>.html`. Keep the original URL on that page and
+use permanent image paths. Routine repacking leaves this subdirectory intact.
+
 The hero calculates Stories, Reports, Sources (unique source names across all
 reports), and Archive span from this data. Archive and cover-audit scripts use
 the same file. Report ZIP names and restore commands remain unchanged.

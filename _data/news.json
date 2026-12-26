@@ -106,7 +106,8 @@
         "source": "极端力学研究院",
         "image": "./images/news/b7q4Zvi_FGOgggnsBG62SQ/cover.jpg",
         "archive": "b7q4Zvi_FGOgggnsBG62SQ",
-        "url": "https://mp.weixin.qq.com/s/b7q4Zvi_FGOgggnsBG62SQ"
+        "url": "https://mp.weixin.qq.com/s/b7q4Zvi_FGOgggnsBG62SQ",
+        "label": "微信"
       },
       {
         "date": "January 17, 2026",
@@ -260,6 +261,34 @@
     ]
   },
   {
+    "category": "Recognition",
+    "title": "荣誉表彰｜陕西省三秦英才特殊支持计划青年拔尖人才公示",
+    "title_en": "Honors & Awards | Young Top Talents Shortlist for Shaanxi’s Sanqin Talent Special Support Plan",
+    "summary": "Shaanxi named Ao Xu among the 100 candidates on its provisional list of Young Top Talents for the 2024 program.",
+    "reports": [
+      {
+        "date": "February 8, 2025",
+        "datetime": "2025-02-08",
+        "title": "陕西省级人才计划拟入选名单公示",
+        "source": "陕西发布",
+        "source_note": "新浪财经",
+        "image": "./images/news/finance-sina-com-cn-doc-ineitvch9203918/cover.jpg",
+        "archive": "finance-sina-com-cn-doc-ineitvch9203918",
+        "url": "https://finance.sina.com.cn/wm/2025-02-08/doc-ineitvch9203918.shtml"
+      },
+      {
+        "date": "February 7, 2025",
+        "datetime": "2025-02-07",
+        "title": "陕西省级人才计划拟入选名单公示",
+        "source": "西部网",
+        "source_note": "新浪财经",
+        "image": "./images/news/finance-sina-com-cn-doc-ineishzy9904134/cover.svg",
+        "archive": "finance-sina-com-cn-doc-ineishzy9904134",
+        "url": "https://finance.sina.com.cn/jjxw/2025-02-07/doc-ineishzy9904134.shtml"
+      }
+    ]
+  },
+  {
     "category": "Research Highlight",
     "title": "科研进展｜剪切热湍流中的颗粒输运与沉积（JFM）",
     "title_en": "Research Highlights | Particle Transport and Deposition in Wall-Sheared Thermal Turbulence (JFM)",
@@ -272,7 +301,18 @@
         "source": "极端力学研究院",
         "image": "./images/news/tqAhiOmihYyunfXE7uznfg/cover.jpg",
         "archive": "tqAhiOmihYyunfXE7uznfg",
-        "url": "https://mp.weixin.qq.com/s/tqAhiOmihYyunfXE7uznfg"
+        "url": "https://mp.weixin.qq.com/s/tqAhiOmihYyunfXE7uznfg",
+        "label": "微信"
+      },
+      {
+        "date": "November 12, 2024",
+        "datetime": "2024-11-12",
+        "title": "西工大航空学院/极端力学研究院徐翱在JFM发表论文揭示剪切热湍流中颗粒的输运与沉积规律",
+        "source": "极端力学研究院",
+        "label": "官网",
+        "image": "./images/news/iem-nwpu-edu-cn-3273/cover.png",
+        "archive": "iem-nwpu-edu-cn-3273",
+        "url": "https://iem.nwpu.edu.cn/info/1011/3273.htm"
       }
     ]
   },
@@ -326,6 +366,16 @@
         "image": "./images/news/-VCymU5-pRtxrZvI5akZIQ/cover.jpg",
         "archive": "-VCymU5-pRtxrZvI5akZIQ",
         "url": "https://mp.weixin.qq.com/s/-VCymU5-pRtxrZvI5akZIQ"
+      },
+      {
+        "date": "May 6, 2024",
+        "datetime": "2024-05-06",
+        "title": "“力学与交叉学科发展论坛”成功举办",
+        "source": "北京大学工学院",
+        "cover_index": 10,
+        "image": "./images/news/coe-pku-edu-cn-13541/cover.png",
+        "archive": "coe-pku-edu-cn-13541",
+        "url": "https://www.coe.pku.edu.cn/newsfocus/fast/13541.html"
       }
     ]
   },
@@ -361,6 +411,26 @@
         "image": "./images/news/OjdMGGONJjAuN7306tRVjQ/cover.jpg",
         "archive": "OjdMGGONJjAuN7306tRVjQ",
         "url": "https://mp.weixin.qq.com/s/OjdMGGONJjAuN7306tRVjQ"
+      },
+      {
+        "date": "December 29, 2023",
+        "datetime": "2023-12-29",
+        "title": "我校14位教师入选中国科协第九届青年人才托举工程",
+        "source": "西北工业大学科研院",
+        "cover_index": 9,
+        "image": "./images/news/kyy-nwpu-edu-cn-31321/cover.jpg",
+        "archive": "kyy-nwpu-edu-cn-31321",
+        "url": "https://kyy.nwpu.edu.cn/info/1011/31321.htm"
+      },
+      {
+        "date": "January 2, 2024",
+        "datetime": "2024-01-02",
+        "title": "喜报：航空学院徐翱老师入选第九届青年人才托举工程",
+        "source": "西北工业大学航空学院",
+        "cover_index": 1,
+        "image": "./images/news/hangkong-nwpu-edu-cn-30704/cover.jpg",
+        "archive": "hangkong-nwpu-edu-cn-30704",
+        "url": "https://hangkong.nwpu.edu.cn/info/1064/30704.htm"
       }
     ]
   },
@@ -477,7 +547,29 @@
         "source": "极端力学研究院",
         "image": "./images/news/87_cTWxmphxgdF8p-WLlEQ/cover.jpg",
         "archive": "87_cTWxmphxgdF8p-WLlEQ",
-        "url": "https://mp.weixin.qq.com/s/87_cTWxmphxgdF8p-WLlEQ"
+        "url": "https://mp.weixin.qq.com/s/87_cTWxmphxgdF8p-WLlEQ",
+        "label": "微信"
+      },
+      {
+        "date": "April 11, 2023",
+        "datetime": "2023-04-11",
+        "title": "西工大航空学院/极端力学研究院徐翱副教授在JFM发表论文揭示剪切热湍流中传热强化机制",
+        "source": "极端力学研究院",
+        "label": "中文官网",
+        "image": "./images/news/iem-nwpu-edu-cn-1593/cover.png",
+        "archive": "iem-nwpu-edu-cn-1593",
+        "url": "https://iem.nwpu.edu.cn/info/1011/1593.htm"
+      },
+      {
+        "date": "June 10, 2023",
+        "datetime": "2023-06-10",
+        "title": "Associate Professor Xu Ao Revealing Heat Transfer Enhancement Mechanisms in Shear Thermal Turbulence",
+        "source": "极端力学研究院",
+        "label": "英文官网",
+        "cover_index": 1,
+        "image": "./images/news/eniem-nwpu-edu-cn-1031/cover.jpg",
+        "archive": "eniem-nwpu-edu-cn-1031",
+        "url": "https://eniem.nwpu.edu.cn/info/1051/1031.htm"
       }
     ]
   },
@@ -494,7 +586,29 @@
         "source": "极端力学研究院",
         "image": "./images/news/rJ0k9pfX0rrDpZuTX0jxvA/cover.jpg",
         "archive": "rJ0k9pfX0rrDpZuTX0jxvA",
-        "url": "https://mp.weixin.qq.com/s/rJ0k9pfX0rrDpZuTX0jxvA"
+        "url": "https://mp.weixin.qq.com/s/rJ0k9pfX0rrDpZuTX0jxvA",
+        "label": "微信"
+      },
+      {
+        "date": "March 13, 2023",
+        "datetime": "2023-03-13",
+        "title": "西工大航空学院/极端力学研究院徐翱副教授在Physical Review Fluids发表论文揭示热湍流场中颗粒节能推进的机制",
+        "source": "极端力学研究院",
+        "label": "中文官网",
+        "image": "./images/news/iem-nwpu-edu-cn-1553/cover.png",
+        "archive": "iem-nwpu-edu-cn-1553",
+        "url": "https://iem.nwpu.edu.cn/info/1011/1553.htm"
+      },
+      {
+        "date": "June 10, 2023",
+        "datetime": "2023-06-10",
+        "title": "Learning to patrol in a thermal turbulent environment",
+        "source": "极端力学研究院",
+        "label": "英文官网",
+        "cover_index": 1,
+        "image": "./images/news/eniem-nwpu-edu-cn-1021/cover.jpg",
+        "archive": "eniem-nwpu-edu-cn-1021",
+        "url": "https://eniem.nwpu.edu.cn/info/1051/1021.htm"
       }
     ]
   },
@@ -545,7 +659,19 @@
         "source": "中国力学学会",
         "image": "./images/news/-M13VBah0espRS4-ZUTl-g/cover.jpg",
         "archive": "-M13VBah0espRS4-ZUTl-g",
-        "url": "https://mp.weixin.qq.com/s/-M13VBah0espRS4-ZUTl-g"
+        "url": "https://mp.weixin.qq.com/s/-M13VBah0espRS4-ZUTl-g",
+        "label": "微信"
+      },
+      {
+        "date": "January 2, 2024",
+        "datetime": "2024-01-02",
+        "title": "中国力学学会2022年报｜青年人才蓄水池项目入选名单（第67页）",
+        "source": "中国力学学会",
+        "label": "2022年报 · 第67页",
+        "pdf_page": 67,
+        "image": "./images/news/cstam-org-cn-b5dca73f-0352-4d91-9fe7-aba17a46f44b/cover.jpg",
+        "archive": "cstam-org-cn-b5dca73f-0352-4d91-9fe7-aba17a46f44b",
+        "url": "https://www.cstam.org.cn/upload/zglixuexuehui/profile/2024/01/02/b5dca73f-0352-4d91-9fe7-aba17a46f44b.pdf#page=67"
       }
     ]
   },
@@ -605,7 +731,19 @@
         "source": "极端力学研究院",
         "image": "./images/news/N6SFkS9MazieM3NoxlrBaA/cover.png",
         "archive": "N6SFkS9MazieM3NoxlrBaA",
-        "url": "https://mp.weixin.qq.com/s/N6SFkS9MazieM3NoxlrBaA"
+        "url": "https://mp.weixin.qq.com/s/N6SFkS9MazieM3NoxlrBaA",
+        "label": "微信"
+      },
+      {
+        "date": "January 23, 2021",
+        "datetime": "2021-01-23",
+        "title": "极端力学研究院郗恒东团队揭示热湍流中大尺度环流反转的机制",
+        "source": "极端力学研究院",
+        "label": "官网存档",
+        "local_copy": true,
+        "image": "./images/news/iem-nwpu-edu-cn-1046/cover.png",
+        "archive": "iem-nwpu-edu-cn-1046",
+        "url": "https://iem.nwpu.edu.cn/info/1033/1046.htm"
       }
     ]
   },

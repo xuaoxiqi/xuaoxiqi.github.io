@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-04T08:58:28Z",
+    "updatedAt":  "2026-12-26T00:59:24Z",
     "archives":  [
                      {
                          "slug":  "yPToDLUhRimgOhTh3Ffo8g",
@@ -224,6 +224,32 @@
                          "sha256":  "5afe8076e9d4a10e97e0f5789986f3900b2b1c55fc6620f985f569bb75b011b9"
                      },
                      {
+                         "slug":  "finance-sina-com-cn-doc-ineitvch9203918",
+                         "title":  "陕西省级人才计划拟入选名单公示",
+                         "source":  "陕西发布",
+                         "publishedAt":  "2025-02-08",
+                         "originalUrl":  "https://finance.sina.com.cn/wm/2025-02-08/doc-ineitvch9203918.shtml",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/finance-sina-com-cn-doc-ineitvch9203918.zip",
+                         "cover":  "./images/news/finance-sina-com-cn-doc-ineitvch9203918/cover.jpg",
+                         "bytes":  6318,
+                         "files":  1,
+                         "sha256":  "42f58be2a936e6c152ff887b6a760d61de788f34237b558993698b1fcb1c51f5"
+                     },
+                     {
+                         "slug":  "finance-sina-com-cn-doc-ineishzy9904134",
+                         "title":  "陕西省级人才计划拟入选名单公示",
+                         "source":  "西部网",
+                         "publishedAt":  "2025-02-07",
+                         "originalUrl":  "https://finance.sina.com.cn/jjxw/2025-02-07/doc-ineishzy9904134.shtml",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/finance-sina-com-cn-doc-ineishzy9904134.zip",
+                         "cover":  "./images/news/finance-sina-com-cn-doc-ineishzy9904134/cover.svg",
+                         "bytes":  6140,
+                         "files":  1,
+                         "sha256":  "ea2024858918bab60623f1cb61253b50e35a1897859eca21491de6fa3b5440f3"
+                     },
+                     {
                          "slug":  "tqAhiOmihYyunfXE7uznfg",
                          "title":  "西工大航空学院/极端力学研究院徐翱在JFM发表论文揭示剪切热湍流中颗粒的输运与沉积规律",
                          "source":  "极端力学研究院",
@@ -235,6 +261,19 @@
                          "bytes":  428889,
                          "files":  3,
                          "sha256":  "aafbbcf2898d828f3c376cfd411e2fc412758756c2fcbee28d9a1beb8e18fdab"
+                     },
+                     {
+                         "slug":  "iem-nwpu-edu-cn-3273",
+                         "title":  "西工大航空学院/极端力学研究院徐翱在JFM发表论文揭示剪切热湍流中颗粒的输运与沉积规律",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2024-11-12",
+                         "originalUrl":  "https://iem.nwpu.edu.cn/info/1011/3273.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/iem-nwpu-edu-cn-3273.zip",
+                         "cover":  "./images/news/iem-nwpu-edu-cn-3273/cover.png",
+                         "bytes":  221347,
+                         "files":  3,
+                         "sha256":  "91ca44382fd0a9abf1fc2310f0613f8d00526ce3e8087bdfca3bfd1fc1590d2d"
                      },
                      {
                          "slug":  "math-tyut-edu-cn-8093",
@@ -276,6 +315,19 @@
                          "sha256":  "f0643d7c131a6dd7ad95edb717df4f2da697680a36c3788f4732d1b10feef290"
                      },
                      {
+                         "slug":  "coe-pku-edu-cn-13541",
+                         "title":  "“力学与交叉学科发展论坛”成功举办",
+                         "source":  "北京大学工学院",
+                         "publishedAt":  "2024-05-06",
+                         "originalUrl":  "https://www.coe.pku.edu.cn/newsfocus/fast/13541.html",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/coe-pku-edu-cn-13541.zip",
+                         "cover":  "./images/news/coe-pku-edu-cn-13541/cover.png",
+                         "bytes":  3845589,
+                         "files":  11,
+                         "sha256":  "e128c5e7753232cdc3b2c4757ddc4b175b085a487b31e16f5fe4b2d7c7883707"
+                     },
+                     {
                          "slug":  "9aoDYyWzW9UYblQEAVAbcw",
                          "title":  "祝贺中国力学学会9位青年人才入选第九届中国科协青年人才托举工程",
                          "source":  "中国力学学会",
@@ -313,6 +365,32 @@
                          "bytes":  2474698,
                          "files":  6,
                          "sha256":  "1ac6b1ccfa83d67e2dd79a3e154f505ba85dac88bac915fa91c3df1f0800c712"
+                     },
+                     {
+                         "slug":  "kyy-nwpu-edu-cn-31321",
+                         "title":  "我校14位教师入选中国科协第九届青年人才托举工程",
+                         "source":  "西北工业大学科研院",
+                         "publishedAt":  "2023-12-29",
+                         "originalUrl":  "https://kyy.nwpu.edu.cn/info/1011/31321.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/kyy-nwpu-edu-cn-31321.zip",
+                         "cover":  "./images/news/kyy-nwpu-edu-cn-31321/cover.jpg",
+                         "bytes":  1923774,
+                         "files":  15,
+                         "sha256":  "18bd6875bdd99d886460de6fc814a8158e553ad0c8aaba5fedca6e97d7354fe3"
+                     },
+                     {
+                         "slug":  "hangkong-nwpu-edu-cn-30704",
+                         "title":  "喜报：航空学院徐翱老师入选第九届青年人才托举工程",
+                         "source":  "西北工业大学航空学院",
+                         "publishedAt":  "2024-01-02",
+                         "originalUrl":  "https://hangkong.nwpu.edu.cn/info/1064/30704.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/hangkong-nwpu-edu-cn-30704.zip",
+                         "cover":  "./images/news/hangkong-nwpu-edu-cn-30704/cover.jpg",
+                         "bytes":  17019,
+                         "files":  2,
+                         "sha256":  "8d5a3e2159b3e1bb37fff72d7ed9a1b31668416c1beaba7cd3717d888b324f0e"
                      },
                      {
                          "slug":  "zybpDrXdsrJ6nPbml1jEfg",
@@ -419,6 +497,32 @@
                          "sha256":  "19c0156b9f306362a6823b72b6d206a87e7c45ee948221a785e05e4bf24091a2"
                      },
                      {
+                         "slug":  "iem-nwpu-edu-cn-1593",
+                         "title":  "西工大航空学院/极端力学研究院徐翱副教授在JFM发表论文揭示剪切热湍流中传热强化机制",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2023-04-11",
+                         "originalUrl":  "https://iem.nwpu.edu.cn/info/1011/1593.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/iem-nwpu-edu-cn-1593.zip",
+                         "cover":  "./images/news/iem-nwpu-edu-cn-1593/cover.png",
+                         "bytes":  309645,
+                         "files":  3,
+                         "sha256":  "a6395cd5961ab067f34c36c4edc2cc06a439c13248e07a2c049b9d122a87c794"
+                     },
+                     {
+                         "slug":  "eniem-nwpu-edu-cn-1031",
+                         "title":  "Associate Professor Xu Ao Revealing Heat Transfer Enhancement Mechanisms in Shear Thermal Turbulence",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2023-06-10",
+                         "originalUrl":  "https://eniem.nwpu.edu.cn/info/1051/1031.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/eniem-nwpu-edu-cn-1031.zip",
+                         "cover":  "./images/news/eniem-nwpu-edu-cn-1031/cover.jpg",
+                         "bytes":  111764,
+                         "files":  3,
+                         "sha256":  "0ac5fae5b4a903cfa8814f6fa10d403016be2fb548ed38ff1ec32ad228ab4092"
+                     },
+                     {
                          "slug":  "rJ0k9pfX0rrDpZuTX0jxvA",
                          "title":  "西工大航空学院/极端力学研究院徐翱副教授在Physical Review Fluids发表论文揭示热湍流场中颗粒节能推进的机制",
                          "source":  "极端力学研究院",
@@ -430,6 +534,32 @@
                          "bytes":  589650,
                          "files":  2,
                          "sha256":  "0f37609d58a774ddae3fe6d5e6e12dbbdb8881be9d61ee87f63d0285a2fa13aa"
+                     },
+                     {
+                         "slug":  "iem-nwpu-edu-cn-1553",
+                         "title":  "西工大航空学院/极端力学研究院徐翱副教授在Physical Review Fluids发表论文揭示热湍流场中颗粒节能推进的机制",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2023-03-13",
+                         "originalUrl":  "https://iem.nwpu.edu.cn/info/1011/1553.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/iem-nwpu-edu-cn-1553.zip",
+                         "cover":  "./images/news/iem-nwpu-edu-cn-1553/cover.png",
+                         "bytes":  529678,
+                         "files":  2,
+                         "sha256":  "5598b94aa71ad7834c27730ee917fdd6fa796741fbe6440f9794ede95a8bbc4d"
+                     },
+                     {
+                         "slug":  "eniem-nwpu-edu-cn-1021",
+                         "title":  "Learning to patrol in a thermal turbulent environment",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2023-06-10",
+                         "originalUrl":  "https://eniem.nwpu.edu.cn/info/1051/1021.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/eniem-nwpu-edu-cn-1021.zip",
+                         "cover":  "./images/news/eniem-nwpu-edu-cn-1021/cover.jpg",
+                         "bytes":  71272,
+                         "files":  2,
+                         "sha256":  "f1201f05ed62aaa6d5b7eda74f021dd9aef54c0b213c93d295ab2ae095927aaf"
                      },
                      {
                          "slug":  "news-nwpu-edu-cn-83289",
@@ -469,6 +599,19 @@
                          "bytes":  164994,
                          "files":  2,
                          "sha256":  "b8245b8dd3203668418ee8124c8a45d9760ef5a66c3ee65ac51777af646ccdc4"
+                     },
+                     {
+                         "slug":  "cstam-org-cn-b5dca73f-0352-4d91-9fe7-aba17a46f44b",
+                         "title":  "中国力学学会2022年报｜青年人才蓄水池项目入选名单（第67页）",
+                         "source":  "中国力学学会",
+                         "publishedAt":  "2024-01-02",
+                         "originalUrl":  "https://www.cstam.org.cn/upload/zglixuexuehui/profile/2024/01/02/b5dca73f-0352-4d91-9fe7-aba17a46f44b.pdf#page=67",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/cstam-org-cn-b5dca73f-0352-4d91-9fe7-aba17a46f44b.zip",
+                         "cover":  "./images/news/cstam-org-cn-b5dca73f-0352-4d91-9fe7-aba17a46f44b/cover.jpg",
+                         "bytes":  11682473,
+                         "files":  2,
+                         "sha256":  "6416af2790e6149c7daabc6bf2a3251539a3d9a41bd74a081f8188ec610db715"
                      },
                      {
                          "slug":  "G6ISn67VMumkkoWrLwi1gQ",
@@ -521,6 +664,19 @@
                          "bytes":  302347,
                          "files":  2,
                          "sha256":  "1c9a58e7122535a378ddeecae4031da43b88a1021f23d3a430bef70c4499c16f"
+                     },
+                     {
+                         "slug":  "iem-nwpu-edu-cn-1046",
+                         "title":  "极端力学研究院郗恒东团队揭示热湍流中大尺度环流反转的机制",
+                         "source":  "极端力学研究院",
+                         "publishedAt":  "2021-01-23",
+                         "originalUrl":  "https://iem.nwpu.edu.cn/info/1033/1046.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/iem-nwpu-edu-cn-1046.zip",
+                         "cover":  "./images/news/iem-nwpu-edu-cn-1046/cover.png",
+                         "bytes":  421462,
+                         "files":  2,
+                         "sha256":  "75fe689ce33a4b1b17136820382ecd4cd9db47f51854750858475d3420a2939d"
                      },
                      {
                          "slug":  "maths-hust-edu-cn-6781",
