@@ -245,7 +245,57 @@
 .rd-card p { max-width: none; }
 .rd-label { font-weight: 500; }
 .rd-application { font-size: 15px; color: var(--ink); gap: 4px 15px; padding: 11px 24px; }
-.overview-copy { padding: 8px 0 25px; }
+.overview-copy {
+    display: grid;
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+.overview-copy p { text-wrap: pretty; }
+.overview-copy p + p { margin-top: 10px; }
+.overview-copy .thermal-scene { display: block; width: 100%; height: auto; border-radius: var(--radius-item); }
+.overview-copy .thermal-summary, .overview-copy .thermal-labels [lang="zh-CN"] { display: none; }
+.convection-view { position: relative; }
+.convection-motion { display: none; }
+@media screen {
+    .convection-view.animated :is(#th-static-flight, #th-static-glider, #th-flight-guide) { display: none; }
+    .convection-view.animated .convection-motion { display: inline; }
+    .convection-view.animated :is(#th-cloud, use[href="#th-cloud"]) { opacity: .25; }
+    .convection-view.animated .th-climb-label { transform: translateX(23px); }
+    .convection-view.animated .th-right-plume { transform: translate(29px, 49px); }
+}
+.convection-toggle {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+    color: var(--heading);
+    background: rgba(255, 255, 255, .94);
+}
+.convection-toggle:is(:hover, :focus-visible) { background: var(--control-hover); }
+.convection-toggle .icon { width: 16px; height: 16px; fill: currentColor; }
+.convection-toggle.playing .play, .convection-toggle:not(.playing) .pause { display: none; }
+@media print {
+    .convection-view .convection-toggle { display: none; }
+}
+@media (max-width: 1050px) {
+    .overview-copy { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 20px; }
+}
+@media (max-width: 660px) {
+    .overview-copy .thermal-summary { display: block; }
+    .overview-copy .thermal-labels { display: none; }
+    .overview-copy { position: relative; }
+    .overview-copy h3 { padding-right: 44px; }
+    .convection-view { position: static; }
+    .convection-toggle { inset: -3px 0 auto auto; }
+}
 .overview-copy h3,.grants h3,.research-archive h3 { font: var(--type-group); letter-spacing: -.01em; color: var(--heading); }
 .overview-copy h3 { margin-bottom: var(--space-subheading); }
 .overview-copy p,.research-direction-summary,.research-flight-application p { font: var(--type-body); color: var(--ink); }
@@ -499,8 +549,7 @@
     .rd-base h4,.rd-card h4 { font-size: 19px; }
 }
 
-#research .research-directions,#research .overview-copy { max-width: none; margin-inline: auto; width: 100%; }
-#research .overview-copy { margin: 0; padding: 0; }
+#research .research-directions { max-width: none; margin-inline: auto; width: 100%; }
 #research .map .rd-wrap { margin: 0; }
 #research .research-direction-label { font: 600 14px/1.5 var(--ui); letter-spacing: 0; text-transform: none; }
 #research .research-direction-label span { font-size: 13px; height: 21px; width: 21px; }
@@ -510,7 +559,7 @@
     grid-template-columns: minmax(0,.8fr) minmax(0,1.5fr);
     gap: 32px;
 }
-#research .research-at-a-glance,#research .research-details,#research .overview-copy {
+#research .research-at-a-glance,#research .research-details {
     margin-top: 24px;
     padding-top: 23px;
     border-top: 1px solid var(--edge);
@@ -548,7 +597,7 @@
 @media (max-width:760px) {
     #research .rd-wrap .rd-base { padding: 14px 12px 8px; }
     #research .rd-wrap .rd-card { padding-inline: 0; }
-    #research .research-at-a-glance,#research .research-details,#research .overview-copy { margin-top: 18px; padding-top: 17px; }
+    #research .research-at-a-glance,#research .research-details { margin-top: 18px; padding-top: 17px; }
     #research .project-card { grid-template-columns: minmax(0,1fr); }
     #research .project-card > * { max-width: 100%; min-width: 0; }
     #research .research-representative-label:after { display: none; }

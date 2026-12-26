@@ -175,7 +175,7 @@
   </g>
 
   <!-- The flight path passes in front of and behind the rising thermal. -->
-  <g fill="none">
+  <g id="th-static-flight" fill="none">
     <defs>
       <path id="th-spiral" d="M1052 443C978 410 1061 358 1213 358
       C1354 358 1154 400 1058 344C988 302 1118 265 1228 270
@@ -188,7 +188,8 @@
     </g>
     <path d="M1207 425Q1220 381 1206 345" stroke="#c94e1d" stroke-width="5" marker-end="url(#th-rise)"/>
   </g>
-  <g transform="translate(1188 179) rotate(-11)" fill="url(#th-wing)" stroke="#113d56" stroke-width="2.7">
+  <g id="th-static-glider" transform="translate(1188 179) rotate(-11)">
+  <g id="th-glider" fill="url(#th-wing)" stroke="#113d56" stroke-width="2.7">
     <path d="M-17 3-98-72H-75L9-3Z"/>
     <path d="m-88-61 22-2 10 8-23 2Z" fill="#e75c22" stroke="none"/>
     <path d="M-79 2-104-27Q-92-34-86-27L-64 1Z"/>
@@ -200,6 +201,8 @@
     <path d="m-86 60 14-10 25 1-14 10Z" fill="#e75c22" stroke="none"/>
     <path d="M-67 61-12 20" stroke-width="1.4" opacity=".6"/>
   </g>
+  </g>
+  {% if page.title == 'Research' %}{% include research-convection-motion.html %}{% endif %}
 
   <!-- A short set of labels stays legible at carousel size. -->
   <g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" stroke="#fff"
@@ -210,12 +213,12 @@
       <text x="219" y="419" fill="#864418">Dust</text>
       <text x="760" y="338" fill="#13628c">Downdraft</text>
       <text x="1386" y="139">Glider</text>
-      <text x="1354" y="416" fill="#af4316">Updraft</text>
+      <text class="th-right-plume" x="1354" y="416" fill="#af4316">Updraft</text>
       <text x="750" y="571" fill="#803f11" stroke="none">Uneven surface heating</text>
     </g>
     <g class="thermal-labels" font-size="27">
       <g fill="none" stroke="#245367" stroke-width="2">
-        <path d="M1288 158 1336 129M1265 316 1314 291"/>
+        <path id="th-flight-guide" d="M1288 158 1336 129M1265 316 1314 291"/>
         <path d="M307 210 330 239M274 421 306 437" stroke="#9e461c"/>
       </g>
       <g lang="en">
@@ -227,8 +230,8 @@
         <text x="554" y="290">Large-scale<tspan x="554" dy="32">circulation</tspan></text>
         <text x="760" y="332" fill="#156894">Downdraft</text>
         <text x="1360" y="120">Uncrewed glider</text>
-        <text x="1382" y="279" fill="#006886">Spiral climb</text>
-        <text x="1358" y="425" fill="#b74616">Thermal plume</text>
+        <text class="th-climb-label" x="1382" y="279" fill="#006886">Spiral climb</text>
+        <text class="th-right-plume" x="1358" y="425" fill="#b74616">Thermal plume</text>
         <text x="750" y="569" fill="#803f11" stroke="none">Uneven surface heating</text>
       </g>
       <g lang="zh-CN" font-family="Microsoft YaHei, PingFang SC, sans-serif">

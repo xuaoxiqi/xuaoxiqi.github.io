@@ -18,17 +18,33 @@ contents:
 <main class="container page-research">
     <section class="sheet map" aria-labelledby="research-interests">
         <h2 id="research-interests">Research Interests</h2>
-        {% include research-framework.html %}
         <section class="overview-copy" aria-labelledby="turbulence-transport">
-        <h3 id="turbulence-transport">Turbulence and Transport</h3>
-        <p class="interest-text">
-            As an associate professor at Northwestern Polytechnical University, I study
-            <strong>turbulence organization and transport in thermally driven and wall-sheared flows</strong>.
-            My research connects three themes: how shear and buoyancy shape coherent structures and heat and momentum
-            transport; how these structures govern inertial-particle deposition and residence time; and how autonomous
-            agents sense and exploit them for energy-efficient navigation.
-        </p>
+            <div>
+                <h3 id="turbulence-transport">Turbulence and Transport</h3>
+                <p>
+                    Where will turbulence carry a grain of dust? How can a glider harness the same turbulence
+                    to reach its destination?
+                </p>
+                <p>
+                    These seemingly different questions share a common physical foundation. My research explores
+                    how coherent structures emerge in turbulent flows, how they govern the transport and trapping
+                    of particles, and how autonomous agents can sense and exploit these structures to navigate efficiently.
+                </p>
+            </div>
+            <figure class="convection-view">
+                {% include home-convection.html %}
+                <button type="button" class="convection-toggle" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="play" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+                        <g class="pause">
+                            <rect x="14" y="3" width="5" height="18" rx="1"/>
+                            <rect x="5" y="3" width="5" height="18" rx="1"/>
+                        </g>
+                    </svg>
+                </button>
+            </figure>
         </section>
+        {% include research-framework.html %}
     </section>
 
     <div class="research-directions">

@@ -2,6 +2,44 @@
     const page = document.querySelector('main.page-research');
     if (!page) return;
 
+    const view = page.querySelector('.convection-view');
+    const scene = view?.querySelector('.thermal-scene');
+    if (scene?.pauseAnimations && 'IntersectionObserver' in window) {
+        const toggle = view.querySelector('.convection-toggle');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        let playing = !reducedMotion.matches;
+        let visible = false;
+
+        // One SVG timeline keeps the glider, particles and flow in sync across pauses.
+        function syncMotion() {
+            if (playing && visible && !document.hidden) {
+                view.classList.add('animated');
+                scene.unpauseAnimations();
+            } else {
+                scene.pauseAnimations();
+            }
+            toggle.classList.toggle('playing', playing);
+            toggle.title = playing ? 'Pause animation' : 'Play animation';
+            toggle.setAttribute('aria-label', toggle.title);
+        }
+
+        toggle.addEventListener('click', () => {
+            playing = !playing;
+            syncMotion();
+        });
+        reducedMotion.addEventListener('change', () => {
+            playing = !reducedMotion.matches;
+            syncMotion();
+        });
+        document.addEventListener('visibilitychange', syncMotion);
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            syncMotion();
+        }).observe(view);
+        syncMotion();
+        toggle.hidden = false;
+    }
+
     const soaringFrame = page.querySelector('.thermal-soaring-frame');
     if (soaringFrame) {
         const buttons = page.querySelectorAll('.demo-ctrl button');

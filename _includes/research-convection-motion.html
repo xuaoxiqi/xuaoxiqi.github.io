@@ -1,0 +1,71 @@
+<g class="convection-motion" fill="none" aria-hidden="true">
+  <!-- Mirroring the same clockwise streamlines gives the second cell its opposite rotation. -->
+  <defs>
+    <g id="th-tracers" stroke="url(#th-stream)" stroke-width="4.5">
+      <rect x="395" y="156" width="319" height="291" rx="141" pathLength="100" stroke-dasharray="6 19">
+        <animate attributeName="stroke-dashoffset" from="0" to="-25" dur="2.7s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="423" y="182" width="263" height="239" rx="112" pathLength="100" stroke-dasharray="4 16">
+        <animate attributeName="stroke-dashoffset" from="9" to="-11" dur="2.6s" repeatCount="indefinite"/>
+      </rect>
+      <path d="M334 480Q368 373 341 314T373 183" stroke="#fff1c4" stroke-width="5"
+            stroke-dasharray="27 73" opacity=".65">
+        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="1.8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <path id="th-drift" d="M228 497C383 439 291 326 332 231S554 97 660 196Q698 228 711 291"/>
+  </defs>
+  <use href="#th-tracers"/>
+  <use href="#th-tracers" transform="translate(1520 0) scale(-1 1)"/>
+  <g stroke="#d5f6ff" stroke-width="3.5">
+    <path d="M353 69H1426" stroke-dasharray="38 132">
+      <animate attributeName="stroke-dashoffset" from="0" to="-170" dur="1.45s" repeatCount="indefinite"/>
+    </path>
+    <path d="M760 165Q755 227 759 268" stroke-dasharray="15 43">
+      <animate attributeName="stroke-dashoffset" from="0" to="-58" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Stagger the dust packets so grains enter at the ground and disperse aloft. -->
+  <g fill="#974115">
+    {% for i in (0..11) %}
+    {% assign phase = i | times: -0.8 %}
+    <g>
+      <animateMotion dur="9.6s" begin="{{ phase }}s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#th-drift"/>
+      </animateMotion>
+      <animate attributeName="opacity" values="0;1;.86;0" keyTimes="0;.08;.72;1"
+               dur="9.6s" begin="{{ phase }}s" repeatCount="indefinite"/>
+      <use href="#th-grains" transform="rotate({{ i | times: 79 }}) scale(1.24)"/>
+    </g>
+    {% endfor %}
+  </g>
+
+  <!-- Project both the turn and the aircraft from the same inclined plane.
+       Motion follows the unprojected path, so the glider turns without flipping. -->
+  <g transform="translate(157 423) scale(.84 .51)">
+    <defs>
+      <path id="th-ascent" d="M1042 0
+        C1042 -72 1089 -133 1147 -147
+        C1205 -161 1252 -128 1252 -84
+        C1252 -40 1205 -7 1147 -21
+        C1089 -35 1042 -96 1042 -168
+        C1042 -240 1089 -301 1147 -316
+        C1205 -330 1252 -297 1252 -253
+        C1252 -209 1205 -176 1147 -190
+        C1089 -204 1042 -265 1042 -337
+        C1042 -409 1089 -470 1147 -484
+        C1165 -489 1184 -488 1200 -484"/>
+    </defs>
+    <use href="#th-ascent" stroke="white" stroke-width="10"/>
+    <use href="#th-ascent" stroke="#006886" stroke-width="5" stroke-dasharray="11 8"/>
+    <g>
+      <animateMotion dur="16s" begin="-14s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#th-ascent"/>
+      </animateMotion>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.96;1"
+               dur="16s" begin="-14s" repeatCount="indefinite"/>
+      <use href="#th-glider" transform="scale(.76 .88)"/>
+    </g>
+  </g>
+</g>
