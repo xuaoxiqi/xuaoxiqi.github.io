@@ -83,6 +83,24 @@ test("dry-run reports blocks without changing research.html", t => {
   assert.match(result.stdout, /Checked 2 funding block/);
 });
 
+test("the Pages build fails without overwriting statistics when no papers match", t => {
+  const env = fixture(t);
+  const result = env.node("--require-matches");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /No papers matched any funding block/);
+  assert.equal(env.read(), researchHtml);
+});
+
+test("an unreadable PDF stops the Pages build before writing", t => {
+  const env = fixture(t);
+  fs.writeFileSync(path.join(env.root, "publications.html"),
+    '<ol class="pub-list"><li class="pub-item"><a href="publications/missing.pdf">PDF</a></li></ol>');
+  const result = env.node("--require-matches");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Failed to read 1 PDF/);
+  assert.equal(env.read(), researchHtml);
+});
+
 function runPapers(t, html, files) {
   const env = fixture(t);
   fs.writeFileSync(path.join(env.root, "publications.html"), html);
@@ -94,7 +112,7 @@ function runPapers(t, html, files) {
   const stub = path.join(env.root, "mock-pdftotext.cjs");
   fs.writeFileSync(stub, `require("node:child_process").execFileSync = (_, args) =>
     require("node:fs").readFileSync(args[1], "utf8");`);
-  const result = spawnSync(process.execPath, ["--require", stub, "scripts/update-funding.js", "--verbose"],
+  const result = spawnSync(process.execPath, ["--require", stub, "scripts/update-funding.js", "--verbose", "--require-matches"],
     { cwd: env.root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   return { html: env.read(), log: result.stdout };

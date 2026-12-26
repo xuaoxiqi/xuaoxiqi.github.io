@@ -317,8 +317,10 @@ function updateResearch(results) {
   const lfOnlyCount = (html.match(/(?<!\r)\n/g) || []).length;
   const eol = crlfCount >= lfOnlyCount ? "\r\n" : "\n";
   let replacements = 0;
+  let hasPapers = false;
   const updated = html.replace(fundingBlockPattern, (match, indent, projectId, status) => {
     replacements += 1;
+    if (results[projectId]?.[status]?.length) hasPapers = true;
     return [
       `${indent}<!-- funding:auto:start project=${projectId} status=${status} -->`,
       renderBlock(projectId, status, indent, results, eol),
@@ -328,6 +330,9 @@ function updateResearch(results) {
 
   if (replacements === 0) {
     throw new Error("No funding:auto markers found in research.html.");
+  }
+  if (args.has("--require-matches") && !hasPapers) {
+    throw new Error("No papers matched any funding block. Check publications.html, PDFs and grant IDs before publishing.");
   }
 
   if (!dryRun) {
@@ -349,9 +354,10 @@ function printSummary(results) {
 }
 
 try {
-  const unknownArgs = [...args].filter((arg) => arg !== "--dry-run" && arg !== "--verbose");
+  const supportedArgs = ["--dry-run", "--verbose", "--require-matches"];
+  const unknownArgs = [...args].filter((arg) => !supportedArgs.includes(arg));
   if (unknownArgs.length > 0) {
-    throw new Error(`Unknown argument(s): ${unknownArgs.join(", ")}. Supported options: --dry-run, --verbose.`);
+    throw new Error(`Unknown argument(s): ${unknownArgs.join(", ")}. Supported options: ${supportedArgs.join(", ")}.`);
   }
   validateFundingConfiguration(fs.readFileSync(RESEARCH_PATH, "utf8"));
   const entries = parsePublications();

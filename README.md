@@ -17,8 +17,19 @@ Research HTML directly with `file://` does not render Liquid templates.
 
 ## Funding Statistics
 
-Update the project publication counts and lists in `research.html` from the local
-PDFs linked in `publications.html`. Run these commands from the repository root.
+GitHub Pages refreshes the project publication counts and lists **before every
+Jekyll build**. Push the updated `publications.html` and any new PDFs under
+`publications/` together. Each paper needs a link to a local PDF containing its
+funding acknowledgements; DOI and external arXiv links alone are not scanned.
+For an existing paper, changing its status in `publications.html` is enough.
+
+The workflow runs `node scripts/update-funding.js --require-matches` on the
+build copy of `research.html`. It never commits generated results back to Git.
+If no papers match any marked block, the build stops rather than publishing
+all-zero statistics. Individual projects can still have zero papers. Check
+**Sync Research project publications** in the Pages workflow log for details.
+
+To preview or refresh the local source manually, run these commands from the repository root.
 Node.js and `pdftotext` must be available on `PATH`; `pdftotextCommand` in
 `data/funding-projects.json` can also specify the executable's absolute path.
 
