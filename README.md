@@ -67,6 +67,8 @@ An empty result is rendered as `0 papers`, without a placeholder publication.
   acknowledgements. Both versions together count as one paper per matching project.
 - Publication labels come from the PDF filename, without its numeric prefix or
   `_arXiv` suffix. Renaming a PDF changes its generated label on the next run.
+  Each list counts down with circled numbers and bolds only the journal and
+  year (for example, ① **IJHMT2023**\_MultiGPUThermal\_R3).
 - `R1`, `R2`, etc. indicate the order of recognized funding IDs in the PDF's funding
   or acknowledgements section, with a full-text fallback when no section is found.
   For example, `1+4+2` means one first-ranked, four second-ranked and two third-ranked

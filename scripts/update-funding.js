@@ -268,31 +268,17 @@ function countSummary(entries) {
   return counts.join("+");
 }
 
-function roman(value) {
-  const map = [
-    [1000, "m"],
-    [900, "cm"],
-    [500, "d"],
-    [400, "cd"],
-    [100, "c"],
-    [90, "xc"],
-    [50, "l"],
-    [40, "xl"],
-    [10, "x"],
-    [9, "ix"],
-    [5, "v"],
-    [4, "iv"],
-    [1, "i"]
-  ];
-  let remaining = value;
-  let result = "";
-  for (const [amount, symbol] of map) {
-    while (remaining >= amount) {
-      result += symbol;
-      remaining -= amount;
-    }
-  }
-  return result;
+function circledNumber(value) {
+  // Unicode splits circled numbers into three ranges, ending at 50.
+  if (value <= 20) return String.fromCodePoint(0x2460 + value - 1);
+  if (value <= 35) return String.fromCodePoint(0x3251 + value - 21);
+  if (value <= 50) return String.fromCodePoint(0x32b1 + value - 36);
+  return `(${value})`;
+}
+
+function renderPaperLabel(label) {
+  return label.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replace(/^[A-Za-z][A-Za-z0-9.-]*\d{4}(?=_|$)/, "<strong>$&</strong>");
 }
 
 function renderBlock(projectId, status, indent, results, eol = "\n") {
@@ -303,7 +289,7 @@ function renderBlock(projectId, status, indent, results, eol = "\n") {
   if (entries.length > 0) {
     const total = entries.length;
     const items = entries
-      .map((entry, index) => `${roman(total - index)}) ${entry.label}_R${entry.rank}`)
+      .map((entry, index) => `${circledNumber(total - index)}&nbsp;${renderPaperLabel(entry.label)}_R${entry.rank}`)
       .join("; ");
     lines.push(`${indent}${items};`);
   }

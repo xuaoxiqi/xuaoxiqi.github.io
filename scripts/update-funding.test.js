@@ -70,7 +70,7 @@ for (const [name, eol] of [["LF", "\n"], ["CRLF", "\r\n"]]) {
     const result = env.node();
     assert.equal(result.status, 0, result.stderr);
     assert.equal(env.read(), expectedEmptyResult(html));
-    assert.doesNotMatch(env.read(), /i\) _R/);
+    assert.doesNotMatch(env.read(), /_R\d/);
     assert.match(result.stdout, /Updated 2 funding block/);
   });
 }
@@ -131,8 +131,17 @@ test("publication status takes precedence over the linked PDF format", t => {
     <ol class="pub-list" reversed>
       <li class="pub-item"><a href="./publications/Published_arXiv.pdf">PDF</a></li>
     </ol>`, ["Review.pdf", "Preprint_arXiv.pdf", "Accepted_arXiv.pdf", "Published_arXiv.pdf"]);
-  assert.match(html, /\(Completed\) 2 papers:<br>\s+ii\) Accepted_R1; i\) Published_R1;/);
-  assert.match(html, /\(Coming\.\.\) 2 papers:<br>\s+ii\) Review_R1; i\) Preprint_R1;/);
+  assert.match(html, /\(Completed\) 2 papers:<br>\s+②&nbsp;Accepted_R1; ①&nbsp;Published_R1;/);
+  assert.match(html, /\(Coming\.\.\) 2 papers:<br>\s+②&nbsp;Review_R1; ①&nbsp;Preprint_R1;/);
+});
+
+test("project lists number papers in reverse and emphasize only the journal and year", t => {
+  const files = Array.from({ length: 21 }, (_, i) => `IJHMT2023_Study${i + 1}.pdf`);
+  const items = files.map(file => `<li class="pub-item"><a href="publications/${file}">PDF</a></li>`);
+  const { html } = runPapers(t, `<ol class="pub-list">${items.join("")}</ol>`, files);
+  assert.ok(html.includes("㉑&nbsp;<strong>IJHMT2023</strong>_Study1_R1; ⑳&nbsp;<strong>IJHMT2023</strong>_Study2_R1;"));
+  assert.ok(html.includes("①&nbsp;<strong>IJHMT2023</strong>_Study21_R1;"));
+  assert.match(html, /\(Coming\.\.\) 0 papers:/);
 });
 
 test("a final PDF is preferred and a duplicate preprint counts only once", t => {
@@ -141,7 +150,7 @@ test("a final PDF is preferred and a duplicate preprint counts only once", t => 
     <ol class="pub-list"><li class="pub-item"><a href="./publications/Paper_arXiv.pdf">PDF</a></li></ol>`,
     ["Paper_arXiv.pdf", "Paper.pdf"]);
   assert.match(log, /Paper \[completed, .*Paper\.pdf\]/);
-  assert.match(html, /\(Completed\) 1 papers:<br>\s+i\) Paper_R1;/);
+  assert.match(html, /\(Completed\) 1 papers:<br>\s+①&nbsp;Paper_R1;/);
   assert.match(html, /\(Coming\.\.\) 0 papers:/);
 });
 
