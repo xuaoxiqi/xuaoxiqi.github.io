@@ -70,28 +70,25 @@ function normalizeHref(href) {
 }
 
 function runPdftotext(pdfPath) {
-  return execFileSync(config.pdftotextCommand || "pdftotext", ["-layout", pdfPath, "-"], {
+  // Read down each column. With -layout a continuation at top right can precede its heading.
+  return execFileSync(config.pdftotextCommand || "pdftotext", ["-enc", "UTF-8", pdfPath, "-"], {
     cwd: ROOT,
     encoding: "utf8",
     maxBuffer: 20 * 1024 * 1024,
     stdio: ["ignore", "pipe", "pipe"]
-  });
+  }).normalize("NFKC");
 }
 
 function extractFundingText(text) {
-  const markerPattern = /\b(?:Funding\s*[\.:]|Acknowledgements?\.?|Acknowledgments?\.?|ACKNOWLEDGMENTS)\b/gi;
+  // Some PDFs space out the heading ("Acknowled gement s"). Ignore CRediT's "Funding acquisition".
+  const markerPattern = /\b(?:Funding(?=[ \t]*[.:]|\s+Data\b|[ \t]*\r?\n)|Acknowled\s*ge?ment(?:\s*s)?\b)/gi;
   const markers = [...text.matchAll(markerPattern)];
-  if (markers.length === 0) return "";
-
-  const start = markers[markers.length - 1].index;
-  let chunk = text.slice(start, start + 3500);
   const stopPattern =
-    /\b(?:Declaration of interests|Conflict of interest|Author ORCIDs|Data availability|AUTHOR DECLARATIONS|DATA AVAILABILITY|APPENDIX|Appendix|REFERENCES|References|Supplementary materials)\b/i;
-  const stop = chunk.slice(1).search(stopPattern);
-  if (stop >= 0) {
-    chunk = chunk.slice(0, stop + 1);
-  }
-  return chunk;
+    /\b(?:Declaration of interests|Conflict of interest|Author ORCIDs|Data availability|Author declarations|Appendix|References|Supplementary materials)\b/i;
+  return markers.map(({ index }, i) => {
+    const end = Math.min(index + 3500, markers[i + 1]?.index ?? text.length);
+    return text.slice(index, end).split(stopPattern, 1)[0];
+  }).join("\n");
 }
 
 function findToken(text, token) {
@@ -142,6 +139,7 @@ function parsePublications() {
   const itemPattern = /<li class="pub-item\b[^"]*"[^>]*>([\s\S]*?)<\/li>/g;
   const candidatesByLabel = new Map();
   const readErrors = [];
+  let withoutPdf = 0;
   let order = 0;
 
   function addCandidate(relativePdfPath, itemOrder, status) {
@@ -165,7 +163,9 @@ function parsePublications() {
     for (const [, block] of content.matchAll(itemPattern)) {
       const status = publicationStatus(block, tag);
       const itemOrder = order++;
-      for (const [, href] of block.matchAll(/<a\b[^>]*href="((?:\.\/)?publications\/[^"]+\.pdf)"/gi)) {
+      const links = [...block.matchAll(/<a\b[^>]*href="((?:\.\/)?publications\/[^"]+\.pdf)"/gi)];
+      if (!links.length) withoutPdf++;
+      for (const [, href] of links) {
         const relativePdfPath = normalizeHref(href);
         addCandidate(relativePdfPath, itemOrder, status);
 
@@ -177,6 +177,10 @@ function parsePublications() {
         }
       }
     }
+  }
+
+  if (withoutPdf) {
+    console.warn(`Skipped ${withoutPdf} publication(s) with no local PDF; funding not verified.`);
   }
 
   const entries = [];
@@ -191,7 +195,11 @@ function parsePublications() {
     try {
       const pdfText = runPdftotext(chosen.absolutePdfPath);
       const fundingText = extractFundingText(pdfText);
-      fundingOrder = extractFundingOrder(fundingText || pdfText);
+      fundingOrder = extractFundingOrder(fundingText);
+      const outside = extractFundingOrder(pdfText).filter(id => !fundingOrder.includes(id));
+      if (outside.length) {
+        console.warn(`${label}: check IDs outside funding sections (not counted): ${outside.join(", ")}`);
+      }
       if (verbose) {
         console.log(`${label} [${status}, ${chosen.relativePdfPath}]: ${fundingOrder.join(", ") || "no funding tokens found"}`);
       }
@@ -285,7 +293,8 @@ function renderBlock(projectId, status, indent, results, eol = "\n") {
   const entries = results[projectId]?.[status] || [];
   const label = config.statusLabels?.[status] || `(${status})`;
   const labelPrefix = status === "coming" ? "<br>" : "";
-  const lines = [`${indent}${labelPrefix}${label} ${countSummary(entries)} papers:${entries.length > 0 ? "<br>" : ""}`];
+  const unit = entries.length === 1 ? "paper" : "papers";
+  const lines = [`${indent}${labelPrefix}${label} ${countSummary(entries)} ${unit}:${entries.length > 0 ? "<br>" : ""}`];
   if (entries.length > 0) {
     const total = entries.length;
     const items = entries

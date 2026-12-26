@@ -7,13 +7,15 @@
     { "id": "12272311", "patterns": ["12272311"] },
     { "id": "12388101", "patterns": ["12388101"] },
     { "id": "2023QNRC001", "patterns": ["2023QNRC001"] },
+    { "id": "2021M702077" },
+    { "id": "2024RS-CXTD-15" },
     { "id": "12125204", "patterns": ["12125204"] },
     { "id": "11772259", "patterns": ["11772259"] },
     { "id": "51906044", "patterns": ["51906044"] },
     { "id": "B17037", "patterns": ["B17037"] },
     { "id": "IADL20200301", "patterns": ["IADL20200301"] },
     { "id": "GJXM92579", "patterns": ["GJXM92579"] },
-    { "id": "D5000200570", "patterns": ["D5000200570"] },
+    { "id": "D5000200570", "patterns": ["D5000200570", "G2019KY05101"] },
     { "id": "3102019PJ002", "patterns": ["3102019PJ002"] },
     { "id": "GC300502-39", "patterns": ["GC300502-39"] },
     { "id": "614220119030103", "patterns": ["614220119030103"] }
@@ -58,6 +60,11 @@
       "id": "11902268",
       "grantIds": ["11902268"],
       "title": "NSFC Young Scientists Fund"
+    },
+    {
+      "id": "614220119030103",
+      "grantIds": ["614220119030103"],
+      "title": "Foundation of National Key Laboratory"
     },
     {
       "id": "D5000200570",

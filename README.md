@@ -69,10 +69,19 @@ An empty result is rendered as `0 papers`, without a placeholder publication.
   `_arXiv` suffix. Renaming a PDF changes its generated label on the next run.
   Each list counts down with circled numbers and bolds only the journal and
   year (for example, ① **IJHMT2023**\_MultiGPUThermal\_R3).
-- `R1`, `R2`, etc. indicate the order of recognized funding IDs in the PDF's funding
-  or acknowledgements section, with a full-text fallback when no section is found.
-  For example, `1+4+2` means one first-ranked, four second-ranked and two third-ranked
-  acknowledgements. Funding IDs absent from `rankTokens` do not participate in ranking.
+- The script reads PDFs in column reading order and combines Funding and
+  Acknowledgements sections. IDs found only outside those sections are reported
+  for review, not counted. The log also reports publications without local PDFs;
+  `0 papers` means no verified matches, not necessarily no submitted manuscripts.
+- `R1`, `R2`, etc. follow the first occurrence of each recognized grant in the
+  acknowledgements. For example, `1+4+2` means one first-ranked, four second-ranked
+  and two third-ranked acknowledgements. Include external grants such as
+  `2021M702077` in `rankTokens` even if they have no project card. A new grant
+  not yet in `rankTokens` cannot contribute to the rank.
+- For two numbers identifying one grant, put both under one token's `patterns`
+  and use its canonical ID in `projects` and the page markers. For example,
+  `G2019KY05101` and `D5000200570` both match `D5000200570`. A paper mentioning
+  both counts once, at their earliest position, without shifting later ranks.
 - Missing project configuration, missing ranking tokens, invalid markers or PDF
   extraction failures stop the update with a nonzero exit code before any write.
 

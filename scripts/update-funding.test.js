@@ -101,22 +101,63 @@ test("an unreadable PDF stops the Pages build before writing", t => {
   assert.equal(env.read(), researchHtml);
 });
 
-function runPapers(t, html, files) {
-  const env = fixture(t);
+function runPapers(t, html, files, options = {}) {
+  const env = fixture(t, options);
   fs.writeFileSync(path.join(env.root, "publications.html"), html);
   fs.mkdirSync(path.join(env.root, "publications"));
   for (const name of files) {
-    fs.writeFileSync(path.join(env.root, "publications", name), "Acknowledgements: " + projectId);
+    const text = options.texts?.[name] ?? "Acknowledgements: " + projectId;
+    fs.writeFileSync(path.join(env.root, "publications", name), text);
   }
   // Use plain-text fixtures instead of depending on a PDF renderer or platform-specific shell.
   const stub = path.join(env.root, "mock-pdftotext.cjs");
-  fs.writeFileSync(stub, `require("node:child_process").execFileSync = (_, args) =>
-    require("node:fs").readFileSync(args[1], "utf8");`);
+  fs.writeFileSync(stub, `require("node:child_process").execFileSync = (_, args) => {
+    if (args.includes("-layout")) throw new Error("Expected reading order for multicolumn PDFs");
+    return require("node:fs").readFileSync(args.at(-2), "utf8");
+  };`);
   const result = spawnSync(process.execPath, ["--require", stub, "scripts/update-funding.js", "--verbose", "--require-matches"],
     { cwd: env.root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
-  return { html: env.read(), log: result.stdout };
+  return { html: env.read(), log: result.stdout, warnings: result.stderr };
 }
+
+test("grant aliases share one rank and external grants count before project IDs", t => {
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/funding-projects.json"), "utf8"));
+  const blocks = ["D5000200570", "614220119030103", "2023QNRC001"]
+    .map(id => researchHtml.replaceAll(projectId, id)).join("");
+  const texts = {
+    "Old.pdf": "ACKNOWLEDGMENTS\n11902268 and 11772259, G2019KY05101 and 3102019PJ002.",
+    "New.pdf": "Acknowled gement s\n11902268, 51906044\n\fChina (Grant No. D5000200570).",
+    "Both.pdf": "Funding. G2019KY05101, D5000200570.\nAcknowledgements: 2023QNRC001",
+    "Postdoc.pdf": "Funding. 12125204, 12388101, 2021M702077, 2023QNRC001.\nReferences",
+    "Lab.pdf": "Acknowledgments\n51906044 and 11902268, GC300502-39, 614220119030103."
+  };
+  const files = Object.keys(texts);
+  const items = files.map(name => `<li class="pub-item"><a href="publications/${name}">PDF</a></li>`);
+  const { html, warnings } = runPapers(t, `<ol class="pub-list">${items.join("")}</ol>`, files,
+    { config, html: blocks, texts });
+  assert.equal(warnings, "");
+  assert.match(html, /1\+0\+2 papers:<br>\s+③&nbsp;Old_R3; ②&nbsp;New_R3; ①&nbsp;Both_R1;/);
+  assert.match(html, /0\+1\+0\+1 papers:<br>\s+②&nbsp;Both_R2; ①&nbsp;Postdoc_R4;/);
+  assert.match(html, /0\+0\+0\+1 paper:<br>\s+①&nbsp;Lab_R4;/);
+});
+
+test("IDs outside funding sections and papers without local PDFs are flagged, not counted", t => {
+  const { html, warnings } = runPapers(t, `<ol class="pub-list">
+    <li class="pub-item"><a href="publications/Real.pdf">PDF</a></li>
+    <li class="pub-item"><a href="publications/Body.pdf">PDF</a></li>
+    <li class="pub-item"><a href="publications/Ref.pdf">PDF</a></li>
+    <li class="pub-item">Submitted</li>
+  </ol>`, ["Real.pdf", "Body.pdf", "Ref.pdf"], { texts: {
+    "Body.pdf": "Background: " + projectId,
+    "Ref.pdf": "Funding: none.\nReferences\n" + projectId
+  } });
+  assert.match(html, /1 paper:<br>\s+①&nbsp;Real_R1;/);
+  assert.doesNotMatch(html, /Body_R|Ref_R/);
+  assert.match(warnings, /Body: .*outside funding sections/);
+  assert.match(warnings, /Ref: .*outside funding sections/);
+  assert.match(warnings, /Skipped 1 publication/);
+});
 
 test("publication status takes precedence over the linked PDF format", t => {
   const { html } = runPapers(t, `
@@ -150,7 +191,7 @@ test("a final PDF is preferred and a duplicate preprint counts only once", t => 
     <ol class="pub-list"><li class="pub-item"><a href="./publications/Paper_arXiv.pdf">PDF</a></li></ol>`,
     ["Paper_arXiv.pdf", "Paper.pdf"]);
   assert.match(log, /Paper \[completed, .*Paper\.pdf\]/);
-  assert.match(html, /\(Completed\) 1 papers:<br>\s+①&nbsp;Paper_R1;/);
+  assert.match(html, /\(Completed\) 1 paper:<br>\s+①&nbsp;Paper_R1;/);
   assert.match(html, /\(Coming\.\.\) 0 papers:/);
 });
 
