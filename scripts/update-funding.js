@@ -124,21 +124,34 @@ function extractFundingOrder(fundingText) {
     .map((hit) => hit.id);
 }
 
+function publicationStatus(block, listTag) {
+  // Match the published/submitted lists used by js/publications.js, not the PDF version.
+  const venue = block.match(/<div class="pub-venue"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || "";
+  const text = venue.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ");
+  if (/\b(?:accepted|in\s+press)\b/i.test(text)) return "completed";
+  if (/\b(?:submitted|under\s+review)\b/i.test(text)) return "coming";
+  if (!listTag) return null;
+  return listTag === "ol" ? "completed" : "coming";
+}
+
 function parsePublications() {
-  const html = fs.readFileSync(PUBLICATIONS_PATH, "utf8");
-  const itemPattern = /<!--\s*([^]*?)\s*-->\s*<li class="pub-item[^"]*"[^>]*>([\s\S]*?)<\/li>/g;
+  const html = fs.readFileSync(PUBLICATIONS_PATH, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const listPattern = /<(ol|ul)\b[^>]*\bclass="pub-list\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/g;
+  const lists = Array.from(html.matchAll(listPattern), ([, tag, content]) => ({ tag, content }));
+  if (!lists.length) lists.push({ content: html });
+  const itemPattern = /<li class="pub-item\b[^"]*"[^>]*>([\s\S]*?)<\/li>/g;
   const candidatesByLabel = new Map();
   const readErrors = [];
-  let match;
   let order = 0;
 
-  function addCandidate(relativePdfPath, itemOrder) {
+  function addCandidate(relativePdfPath, itemOrder, status) {
     const stem = path.basename(relativePdfPath, ".pdf");
     const label = defaultLabelFromStem(stem);
     const isArxiv = /_arXiv$/i.test(stem);
     const candidate = {
       label,
       isArxiv,
+      status,
       relativePdfPath,
       absolutePdfPath: path.join(ROOT, relativePdfPath),
       order: itemOrder
@@ -148,22 +161,19 @@ function parsePublications() {
     candidatesByLabel.set(label, candidates);
   }
 
-  while ((match = itemPattern.exec(html)) !== null) {
-    const block = match[2];
-    const hrefs = [...block.matchAll(/<a\b[^>]*href="([^"]+\.pdf)"/gi)]
-      .map((hrefMatch) => hrefMatch[1])
-      .filter((href) => /(?:^|\/)publications\//.test(href.replace(/^\.\//, "")));
-    if (hrefs.length === 0) continue;
+  for (const { tag, content } of lists) {
+    for (const [, block] of content.matchAll(itemPattern)) {
+      const status = publicationStatus(block, tag);
+      const itemOrder = order++;
+      for (const [, href] of block.matchAll(/<a\b[^>]*href="((?:\.\/)?publications\/[^"]+\.pdf)"/gi)) {
+        const relativePdfPath = normalizeHref(href);
+        addCandidate(relativePdfPath, itemOrder, status);
 
-    const itemOrder = order++;
-    for (const href of hrefs) {
-      const relativePdfPath = normalizeHref(href);
-      addCandidate(relativePdfPath, itemOrder);
-
-      if (/_arXiv\.pdf$/i.test(relativePdfPath)) {
-        const finalPdfPath = relativePdfPath.replace(/_arXiv\.pdf$/i, ".pdf");
-        if (fs.existsSync(path.join(ROOT, finalPdfPath))) {
-          addCandidate(finalPdfPath, itemOrder);
+        if (/_arXiv\.pdf$/i.test(relativePdfPath)) {
+          const finalPdfPath = relativePdfPath.replace(/_arXiv\.pdf$/i, ".pdf");
+          if (fs.existsSync(path.join(ROOT, finalPdfPath))) {
+            addCandidate(finalPdfPath, itemOrder, status);
+          }
         }
       }
     }
@@ -173,7 +183,9 @@ function parsePublications() {
   for (const [label, candidates] of candidatesByLabel.entries()) {
     candidates.sort((a, b) => a.order - b.order || Number(a.isArxiv) - Number(b.isArxiv));
     const chosen = candidates.find((candidate) => !candidate.isArxiv) || candidates[0];
-    const status = chosen.isArxiv ? "coming" : "completed";
+    const status = candidates.some((candidate) => candidate.status === "completed")
+      ? "completed"
+      : chosen.status || (chosen.isArxiv ? "coming" : "completed");
 
     let fundingOrder = [];
     try {

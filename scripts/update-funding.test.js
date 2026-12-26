@@ -83,6 +83,50 @@ test("dry-run reports blocks without changing research.html", t => {
   assert.match(result.stdout, /Checked 2 funding block/);
 });
 
+function runPapers(t, html, files) {
+  const env = fixture(t);
+  fs.writeFileSync(path.join(env.root, "publications.html"), html);
+  fs.mkdirSync(path.join(env.root, "publications"));
+  for (const name of files) {
+    fs.writeFileSync(path.join(env.root, "publications", name), "Acknowledgements: " + projectId);
+  }
+  // Use plain-text fixtures instead of depending on a PDF renderer or platform-specific shell.
+  const stub = path.join(env.root, "mock-pdftotext.cjs");
+  fs.writeFileSync(stub, `require("node:child_process").execFileSync = (_, args) =>
+    require("node:fs").readFileSync(args[1], "utf8");`);
+  const result = spawnSync(process.execPath, ["--require", stub, "scripts/update-funding.js", "--verbose"],
+    { cwd: env.root, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  return { html: env.read(), log: result.stdout };
+}
+
+test("publication status takes precedence over the linked PDF format", t => {
+  const { html } = runPapers(t, `
+    <ul class="pub-list">
+      <li class="pub-item recent"><div class="pub-venue"><i>Under review</i></div>
+        <a href="./publications/Review.pdf">PDF</a></li>
+      <li class="pub-item"><div class="pub-title">Accepted trajectories</div>
+        <a href="./publications/Preprint_arXiv.pdf">PDF</a></li>
+      <li class="pub-item"><div class="pub-venue">Journal, <i>accepted for publication</i>.
+        <div><a href="./publications/Accepted_arXiv.pdf">PDF</a></div></div></li>
+    </ul>
+    <ol class="pub-list" reversed>
+      <li class="pub-item"><a href="./publications/Published_arXiv.pdf">PDF</a></li>
+    </ol>`, ["Review.pdf", "Preprint_arXiv.pdf", "Accepted_arXiv.pdf", "Published_arXiv.pdf"]);
+  assert.match(html, /\(Completed\) 2 papers:<br>\s+ii\) Accepted_R1; i\) Published_R1;/);
+  assert.match(html, /\(Coming\.\.\) 2 papers:<br>\s+ii\) Review_R1; i\) Preprint_R1;/);
+});
+
+test("a final PDF is preferred and a duplicate preprint counts only once", t => {
+  const { html, log } = runPapers(t, `
+    <ul class="pub-list"><li class="pub-item"><a href="./publications/Paper_arXiv.pdf">PDF</a></li></ul>
+    <ol class="pub-list"><li class="pub-item"><a href="./publications/Paper_arXiv.pdf">PDF</a></li></ol>`,
+    ["Paper_arXiv.pdf", "Paper.pdf"]);
+  assert.match(log, /Paper \[completed, .*Paper\.pdf\]/);
+  assert.match(html, /\(Completed\) 1 papers:<br>\s+i\) Paper_R1;/);
+  assert.match(html, /\(Coming\.\.\) 0 papers:/);
+});
+
 const invalidCases = [
   {
     name: "project missing from configuration",

@@ -46,9 +46,14 @@ Only the content between `funding:auto:start` and `funding:auto:end` comments is
 regenerated. Project titles, funding amounts, targets and page layout are preserved.
 An empty result is rendered as `0 papers`, without a placeholder publication.
 
-- PDF filenames ending in `_arXiv.pdf` are classified as `coming`; other PDFs are
-  classified as `completed`. When a matching final PDF exists beside an arXiv PDF,
-  the final version takes precedence. Publication status is not checked online.
+- Status comes from `publications.html`: a venue marked accepted or in press
+  counts as `completed`, even if only an `_arXiv.pdf` is available. Submitted or
+  under-review papers count as `coming`. Otherwise the Published list
+  (`ol.pub-list`) and Submitted list (`ul.pub-list`) determine the status.
+  Only when both signals are absent does the script fall back to the filename
+  (`_arXiv.pdf` means `coming`). Publication status is not checked online.
+- A matching final PDF is preferred over the arXiv version for reading funding
+  acknowledgements. Both versions together count as one paper per matching project.
 - Publication labels come from the PDF filename, without its numeric prefix or
   `_arXiv` suffix. Renaming a PDF changes its generated label on the next run.
 - `R1`, `R2`, etc. indicate the order of recognized funding IDs in the PDF's funding
