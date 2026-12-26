@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">西北工业大学2021年教师教学创新竞赛三等奖</title>
+  <desc id="desc">Editorial cover for the 2021 NPU Teaching Innovation Competition results. The university published a table without a cover image.</desc>
+  <rect width="960" height="640" fill="#233f5c"/>
+  <g fill="none" stroke="#bed9ee" opacity=".11" stroke-width="3">
+    <path d="M-60 485Q233 406 480 583Q727 406 1020 485"/>
+    <path d="M-60 523Q233 444 480 599Q727 444 1020 523"/>
+    <path d="M-60 561Q233 482 480 615Q727 482 1020 561"/>
+  </g>
+  <g text-anchor="middle" fill="#bed9ee" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="480" y="190" font-size="48" font-weight="bold" letter-spacing="7" font-family="Arial, sans-serif">2021</text>
+    <path d="M258 172h98m248 0h98" stroke="#bed9ee" stroke-width="3"/>
+    <text x="480" y="304" font-size="78" font-weight="bold" fill="#fff">教学创新竞赛</text>
+    <text x="480" y="427" font-size="93" font-weight="bold" fill="#fff">三等奖</text>
+    <text x="480" y="505" font-size="36" letter-spacing="5">西北工业大学</text>
+  </g>
+</svg>

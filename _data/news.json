@@ -203,6 +203,8 @@
         "datetime": "2025-08-23",
         "title": "第一届大西南应用数学和力学研讨会成功举办",
         "source": "西南交通大学力学与航空航天学院",
+        "label": "站内存档",
+        "local_copy": true,
         "image": "./images/news/lixue-swjtu-edu-cn-15023/cover.png",
         "archive": "lixue-swjtu-edu-cn-15023",
         "url": "https://lixue.swjtu.edu.cn/info/1059/15023.htm"
@@ -462,6 +464,8 @@
         "datetime": "2023-10-12",
         "title": "喜讯丨航空学院18位学者入选2023年“全球前2%顶尖科学家榜单”",
         "source": "西北工业大学航空学院",
+        "label": "站内存档",
+        "local_copy": true,
         "image": "./images/news/hangkong-nwpu-edu-cn-25884/cover.png",
         "archive": "hangkong-nwpu-edu-cn-25884",
         "url": "https://hangkong.nwpu.edu.cn/info/1603/25884.htm"
@@ -613,6 +617,23 @@
     ]
   },
   {
+    "category": "Recognition",
+    "title": "荣誉表彰｜获西工大2022年教师教学创新竞赛三等奖",
+    "title_en": "Honors & Awards | Third Prize in the 2022 NPU Teaching Innovation Competition",
+    "summary": "In May 2022, Ao Xu of the School of Aeronautics won third prize in NPU’s university-wide teaching innovation competition for the second consecutive year.",
+    "reports": [
+      {
+        "date": "January 4, 2023",
+        "datetime": "2023-01-04",
+        "title": "2022年教师教学竞赛获奖情况",
+        "source": "西北工业大学高等教育研究中心",
+        "image": "./images/news/jfzx-nwpu-edu-cn-4721/cover.svg",
+        "archive": "jfzx-nwpu-edu-cn-4721",
+        "url": "https://jfzx.nwpu.edu.cn/info/1232/4721.htm"
+      }
+    ]
+  },
+  {
     "category": "Academic Event",
     "title": "会议交流｜西工大力学学科发展与极端力学前沿论坛",
     "title_en": "Conferences & Exchanges | NPU Forum on the Development of Mechanics and Frontiers in Extreme Mechanics",
@@ -623,6 +644,8 @@
         "datetime": "2022-10-28",
         "title": "西工大举办力学学科发展与极端力学前沿论坛",
         "source": "西北工业大学新闻网",
+        "label": "站内存档",
+        "local_copy": true,
         "image": "./images/news/news-nwpu-edu-cn-83289/cover.jpg",
         "archive": "news-nwpu-edu-cn-83289",
         "url": "https://news.nwpu.edu.cn/info/1002/83289.htm"
@@ -643,6 +666,23 @@
         "image": "./images/news/txAtRp9q7FBMMSnfCDliUg/cover.jpg",
         "archive": "txAtRp9q7FBMMSnfCDliUg",
         "url": "https://mp.weixin.qq.com/s/txAtRp9q7FBMMSnfCDliUg"
+      }
+    ]
+  },
+  {
+    "category": "Recognition",
+    "title": "荣誉表彰｜获西工大2021年教师教学创新竞赛三等奖",
+    "title_en": "Honors & Awards | Third Prize in the 2021 NPU Teaching Innovation Competition",
+    "summary": "Ao Xu represented the School of Aeronautics and won third prize in Northwestern Polytechnical University’s teaching innovation competition in July 2021.",
+    "reports": [
+      {
+        "date": "May 12, 2022",
+        "datetime": "2022-05-12",
+        "title": "2021年各类竞赛获奖情况",
+        "source": "西北工业大学高等教育研究中心",
+        "image": "./images/news/jfzx-nwpu-edu-cn-3268/cover.svg",
+        "archive": "jfzx-nwpu-edu-cn-3268",
+        "url": "https://jfzx.nwpu.edu.cn/info/1232/3268.htm"
       }
     ]
   },

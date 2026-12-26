@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-26T00:59:24Z",
+    "updatedAt":  "2026-12-26T01:12:58Z",
     "archives":  [
                      {
                          "slug":  "yPToDLUhRimgOhTh3Ffo8g",
@@ -562,6 +562,19 @@
                          "sha256":  "f1201f05ed62aaa6d5b7eda74f021dd9aef54c0b213c93d295ab2ae095927aaf"
                      },
                      {
+                         "slug":  "jfzx-nwpu-edu-cn-4721",
+                         "title":  "2022年教师教学竞赛获奖情况",
+                         "source":  "西北工业大学高等教育研究中心",
+                         "publishedAt":  "2023-01-04",
+                         "originalUrl":  "https://jfzx.nwpu.edu.cn/info/1232/4721.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/jfzx-nwpu-edu-cn-4721.zip",
+                         "cover":  "./images/news/jfzx-nwpu-edu-cn-4721/cover.svg",
+                         "bytes":  3343,
+                         "files":  1,
+                         "sha256":  "8a2e5cf5ca3392acd14841f835d5417964ee6a03e34f85b1e7b32df3ead425ae"
+                     },
+                     {
                          "slug":  "news-nwpu-edu-cn-83289",
                          "title":  "西工大举办力学学科发展与极端力学前沿论坛",
                          "source":  "西北工业大学新闻网",
@@ -586,6 +599,19 @@
                          "bytes":  5944282,
                          "files":  9,
                          "sha256":  "b8e24676d30ee915efe19681b937bcd296adf133dddfe301394c110f5bd5d186"
+                     },
+                     {
+                         "slug":  "jfzx-nwpu-edu-cn-3268",
+                         "title":  "2021年各类竞赛获奖情况",
+                         "source":  "西北工业大学高等教育研究中心",
+                         "publishedAt":  "2022-05-12",
+                         "originalUrl":  "https://jfzx.nwpu.edu.cn/info/1232/3268.htm",
+                         "archivedAt":  "2026-12-26",
+                         "package":  "./news-backups/jfzx-nwpu-edu-cn-3268.zip",
+                         "cover":  "./images/news/jfzx-nwpu-edu-cn-3268/cover.svg",
+                         "bytes":  2829,
+                         "files":  1,
+                         "sha256":  "34f4b5217b10f4dc003c4a7f5a39978a1b764d2b8faffe49d6d0adc2604508ae"
                      },
                      {
                          "slug":  "-M13VBah0espRS4-ZUTl-g",

@@ -8,6 +8,7 @@ hero_intro: Selected coverage of our research, people, and academic activities.
 ---
 
 {% assign news = site.data.news %}
+{% assign restored_dir = './news-archive/restored/' %}
 {% assign reports = "" | split: "," %}
 {% for item in news %}{% assign reports = reports | concat: item.reports %}{% endfor %}
 {% capture collection_stats %}
@@ -21,9 +22,11 @@ hero_intro: Selected coverage of our research, people, and academic activities.
     <section class="sheet news-list" aria-label="News stories">
         {% for item in news %}
         {% assign primary = item.reports | first %}
+            {% assign primary_url = primary.url %}
+            {% if primary.local_copy %}{% assign primary_url = restored_dir | append: primary.archive | append: '.html' %}{% endif %}
         {% assign earliest = item.reports | sort: 'datetime' | first %}
         <article class="story" itemscope itemtype="https://schema.org/NewsArticle">
-            <a href="{{ primary.url | escape }}" aria-label="{{ primary.title | escape }}" lang="zh-CN">
+                <a href="{{ primary_url | escape }}" aria-label="{{ primary.title | escape }}" lang="zh-CN">
                 <img src="{{ primary.image | escape }}" itemprop="image" alt="" loading="lazy" referrerpolicy="no-referrer">
             </a>
             <div>
@@ -31,12 +34,12 @@ hero_intro: Selected coverage of our research, people, and academic activities.
                     <time itemprop="datePublished" datetime="{{ earliest.datetime }}">{{ earliest.date }}</time>
                     <span>{{ item.category | escape }}</span>
                 </div>
-                <h2 itemprop="headline"><a href="{{ primary.url | escape }}" title="{{ item.title | escape }}">{{ item.title_en | split: ' | ' | last | escape }}</a></h2>
+                <h2 itemprop="headline"><a href="{{ primary_url | escape }}" title="{{ item.title | escape }}">{{ item.title_en | split: ' | ' | last | escape }}</a></h2>
                 <p itemprop="description">{{ item.summary | escape }}</p>
                 <div class="reports" lang="zh-CN">
                     {% for report in item.reports %}
                     {% assign report_url = report.url %}
-                    {% if report.local_copy %}{% assign report_url = './news-archive/restored/' | append: report.archive | append: '.html' %}{% endif %}
+                    {% if report.local_copy %}{% assign report_url = restored_dir | append: report.archive | append: '.html' %}{% endif %}
                     <a class="icon-link" href="{{ report_url | escape }}" title="{{ report.title | escape }}" aria-label="{{ report.source | escape }}{% if report.label %} · {{ report.label | escape }}{% endif %} — {{ report.title | escape }} — {{ report.date }}">
                         <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ report.source | escape }}</span>{% if report.label %} · {{ report.label | escape }}{% endif %}</span><svg aria-hidden="true" class="icon"><use href="#icon-arrow-up-right"></use></svg>
                     </a>
